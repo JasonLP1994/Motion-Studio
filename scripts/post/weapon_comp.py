@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 CFG = dict(
     lime=(199, 249, 68),
+    drop_from=640, drop_full=750, drop_px=40, shrink=0.07,
     line=(240, 240, 236), line_w=2, dot_r=4, ring_r=11,
     draw_frames=9, type_cps=2.2, fade_frames=6, label_size=22, label_track=3,
     font_mono="public/fonts/LiberationMono-Bold.ttf", font_head="public/fonts/Inter-Bold.otf",
@@ -120,6 +121,13 @@ for f in range(F0, F1 + 1):
     if not os.path.exists(src): continue
     img = Image.open(src)
     if img.size != (1920, 1080): img = img.resize((1920, 1080), Image.LANCZOS)
+    if f >= CFG["drop_from"]:                                             # ease the emblem down so the ring clears the top edge
+        k = min(1.0, (f - CFG["drop_from"]) / (CFG["drop_full"] - CFG["drop_from"])); k = k * k * (3 - 2 * k)
+        off = int(round(CFG["drop_px"] * k))
+        k2 = min(1.0, max(0.0, (f - 751) / 149)); sc = 1 - CFG["shrink"] * k2      # counter the final push-in
+        w2, h2 = int(img.width * sc), int(img.height * sc)
+        small = img.resize((w2, h2), Image.LANCZOS) if sc < 1 else img
+        moved = Image.new("RGB", img.size, (0, 0, 0)); moved.paste(small, ((img.width - w2) // 2, (img.height - h2) // 2 + off)); img = moved
     img = cards(annotate(grade(img, f), f), f)
     img.save(os.path.join(OUT, f"f_{f:04d}.png"))
 print("comp done ->", OUT)
