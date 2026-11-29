@@ -14,14 +14,18 @@ CFG = dict(
     scan=(728, 740, 752),                               # lines over the emblem from, scan starts, scan ends (= lime hit)
     drop_from=640, drop_full=750, drop_px=40, shrink=0.07,   # must match weapon_comp.py so lines stay aligned
     flicker=0.05, dip_chance=0.035, dip=0.78, scan_period=3, scan_dark=0.86, weave_px=1.6,
+    look_dir="renders/frames/weapons-look-v1",
+    # edit list: (src first, src last, output frames, kaleidoscope or None). Stretched segments play slower.
+    segments=[(1, 180, 180, None), (181, 210, 75, dict(n=8, rot=0.9, zoom=(0.85, 0.6), phase=-11, off=(120, 0), ramp_in=14, ramp_out=18)),
+              (211, 569, 359, None), (570, 600, 93, dict(n=6, rot=0.55, zoom=(0.9, 0.65), phase=-15, off=(430, 40), ramp_in=16, ramp_out=20)), (601, 900, 300, None)],
     jitter_chance=0.06, jitter_px=10, roll_period=120, roll_gain=0.05, grain=5.0, vignette=0.38, corner_r=60, seed=3,
 )
 COMP, LINES, OUT = sys.argv[1:4]
-F0, F1 = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (1, 900)
+F0, F1 = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (1, 99999)
 os.makedirs(OUT, exist_ok=True)
 W, H = 1920, 1080
 rng = np.random.RandomState(CFG["seed"])
-NF = 901
+NF = 1200
 flick = 1 + CFG["flicker"] * np.convolve(rng.randn(NF + 8), np.ones(3) / 3, "same")[:NF]
 dips = rng.rand(NF) < CFG["dip_chance"]; flick[dips] *= CFG["dip"]
 weave = np.cumsum(rng.randn(NF, 2), 0); weave -= np.convolve(weave[:, 0], np.ones(15) / 15, "same")[:, None] * 0
@@ -58,22 +62,67 @@ def line_amount(f):
     return lines
 
 
-for f in range(F0, F1 + 1):
-    cp = os.path.join(COMP, f"f_{f:04d}.png")
-    if not os.path.exists(cp): continue
-    img = np.asarray(Image.open(cp).convert("RGB")).astype(np.float32) / 255
-    lp = os.path.join(LINES, f"l_{f:04d}.png")
-    ln = np.asarray(emblem_transform(Image.open(lp).convert("RGB"), f)).astype(np.float32)[..., :1] / 255 if os.path.exists(lp) else np.zeros((H, W, 1), np.float32)
-    l = line_amount(f)
+dxc, dyc = xx - W / 2, yy - H / 2; RR = np.sqrt(dxc ** 2 + dyc ** 2).astype(np.float32); TH = np.arctan2(dyc, dxc).astype(np.float32)
+
+
+def kaleido(img, n, rot, zoom, phase=0.0, off=(0, 0)):
+    """mirror n wedges into a mandala that turns by rot; each wedge samples around angle `phase` from point centre+off"""
+    wedge = 2 * np.pi / n; t = np.mod(TH - rot, wedge); t = np.where(t > wedge / 2, wedge - t, t) + phase
+    sx = W / 2 + off[0] + RR * zoom * np.cos(t); sy = H / 2 + off[1] + RR * zoom * np.sin(t)
+    sx = np.abs(sx); sx = np.where(sx > W - 1, 2 * (W - 1) - sx, sx); sy = np.abs(sy); sy = np.where(sy > H - 1, 2 * (H - 1) - sy, sy)
+    return img[np.clip(sy, 0, H - 1).astype(np.int32), np.clip(sx, 0, W - 1).astype(np.int32)]
+
+
+def load(dirp, pre, f):
+    pth = os.path.join(dirp, f"{pre}_{f:04d}.png")
+    return Image.open(pth).convert("RGB") if os.path.exists(pth) else None
+
+
+def overlaid(sf):
+    """comp frame sf with the line overlay for that frame (footage never dimmed)"""
+    img = np.asarray(load(COMP, "f", sf)).astype(np.float32) / 255
+    li = load(LINES, "l", sf)
+    ln = np.asarray(emblem_transform(li, sf)).astype(np.float32)[..., :1] / 255 if li is not None else np.zeros((H, W, 1), np.float32)
     a0, a1, a2 = CFG["scan"]
-    if a0 <= f < a2:                                    # lines over the emblem; a bright scan line wipes them away
-        sx = -1 if f < a1 else int(W * (f - a1) / (a2 - a1))
-        keep = (xx >= sx)[..., None].astype(np.float32) * min(1, (f - a0 + 1) / 6)
+    if a0 <= sf < a2:                                   # lines over the emblem; a bright scan line wipes them away
+        sx = -1 if sf < a1 else int(W * (sf - a1) / (a2 - a1))
+        keep = (xx >= sx)[..., None].astype(np.float32) * min(1, (sf - a0 + 1) / 6)
         img = img + ln * 0.85 * keep
-        if sx >= 0:
-            img = img + np.exp(-((xx - sx) / 6.0) ** 2)[..., None].astype(np.float32) * 0.9
+        if sx >= 0: img = img + np.exp(-((xx - sx) / 6.0) ** 2)[..., None].astype(np.float32) * 0.9
     else:
-        img = img + ln * l
+        img = img + ln * line_amount(sf)
+    return np.clip(img, 0, 1), ln
+
+
+def clean(sf, ln):
+    """kaleidoscope source: the graded look frame WITHOUT annotations/cards (no mirrored text), plus the lines"""
+    lk = load(CFG["look_dir"], "f", sf)
+    g = np.asarray(lk.convert("L")).astype(np.float32)[..., None] / 255
+    return np.clip(np.repeat(g, 3, 2) + ln * line_amount(sf), 0, 1)
+
+
+edit = []                                               # output frame -> (src float, kaleido params, amount, local t)
+for a0, a1, nout, kp in CFG["segments"]:
+    for i in range(nout):
+        src = a0 + (a1 - a0) * i / max(1, nout - 1)
+        amt = 0.0
+        if kp:
+            amt = min(1.0, i / kp["ramp_in"], (nout - 1 - i) / kp["ramp_out"]); amt = amt * amt * (3 - 2 * amt)
+        edit.append((src, kp, amt, i / max(1, nout - 1)))
+TOTAL = len(edit); print("output frames:", TOTAL)
+F1 = min(F1, TOTAL)
+for f in range(F0, F1 + 1):
+    src, kp, amt, tl = edit[f - 1]
+    s0 = int(np.floor(src)); s1 = min(900, s0 + 1); fr = src - s0
+    img, ln = overlaid(s0)
+    if fr > 1e-3:                                       # slowed segments: footage holds whole frames (no ghosted labels)
+        _, ln2 = overlaid(s1); ln = ln * (1 - fr) + ln2 * fr
+    if kp and amt > 0:
+        base = clean(s0, ln)
+        if fr > 1e-3: base = base * (1 - fr) + clean(s1, ln) * fr
+        z = kp["zoom"][0] + (kp["zoom"][1] - kp["zoom"][0]) * tl
+        k = kaleido(base, kp["n"], np.radians(kp["rot"]) * (f - 1), z, np.radians(kp["phase"]), kp["off"])
+        img = img * (1 - amt) + k * amt
     img = np.clip(img, 0, 1)
     # ---- old TV
     if jit[f]:

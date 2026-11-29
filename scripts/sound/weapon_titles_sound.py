@@ -7,7 +7,17 @@ import sys, subprocess, wave
 import numpy as np
 from scipy import signal
 
-SR, FPS, NF = 48000, 30, 900
+SR, FPS = 48000, 30
+# the final edit stretches two sections for the kaleidoscopes (must match scripts/post/weapon_tv.py segments)
+SEGMENTS = [(1, 180, 180), (181, 210, 75), (211, 569, 359), (570, 600, 93), (601, 900, 300)]
+def OUT(f):
+    """source frame -> output frame in the stretched edit"""
+    o = 1
+    for a0, a1, n in SEGMENTS:
+        if f <= a1: return o + (f - a0) * (n - 1) / max(1, a1 - a0) if f >= a0 else o
+        o += n
+    return o + (f - 900)
+NF = sum(n for _, _, n in SEGMENTS)
 LIB = ".claude/skills/sound-effects/sfx/"
 N = int(SR * NF / FPS) + SR * 3
 MIX = np.zeros((N, 2)); rng = np.random.RandomState(5)
@@ -60,7 +70,7 @@ def proc(x, rate=1.0, lp=None, hp=None, rev=0.0, rev_t=1.6, trim=None, fade=0.01
 
 
 def place(x, frame, db=0.0, pan=0.0, align="start"):
-    t = (frame - 1) / FPS
+    t = (OUT(frame) - 1) / FPS
     if align == "peak": t -= np.argmax(np.abs(x).sum(1)) / SR
     elif align == "end": t -= len(x) / SR
     i = int(t * SR)
@@ -75,7 +85,7 @@ def cue(key, frame, db=0.0, pan=0.0, align="start", **kw): place(proc(load(key),
 
 # bed: room tone two octaves down, dips to near silence before the lime hit
 amb = proc(load("amb"), rate=0.25, lp=600); bed = np.vstack([amb] * (N // len(amb) + 1))[:N]
-env = np.interp(np.arange(N) / SR * FPS + 1, [1, 30, 600, 740, 750, 752, 800, 900, 940], [0, 0.8, 1.0, 1.0, 0.1, 0.1, 0.7, 0.6, 0])
+env = np.interp(np.arange(N) / SR * FPS + 1, [OUT(x) for x in (1, 30, 600, 740, 750, 752, 800, 900)] + [NF + 40], [0, 0.8, 1.0, 1.0, 0.1, 0.1, 0.7, 0.6, 0])
 MIX += bed * env[:, None] * 10 ** (-7 / 20)
 
 # annotation ticks: a small precise click as each leader starts to draw, and soft key ticks while the label types
@@ -116,6 +126,15 @@ if os.environ.get("TV") == "1":
         cue(("noise0", "noise1", "noise2")[f % 3], f, -17, trim=(0, 0.22), hp=600, fade=0.08, pan=rng.uniform(-0.3, 0.3))
     for f in [646 + 5 * i for i in range(7)]: cue("glitch", f, -24, trim=(0, 0.08), hp=900)
     cue("rise_echo", 752, -14, align="end", trim=(4.6, None), hp=400, fade=0.005)
+# kaleidoscopes (frames given in OUTPUT frames: place via KO so they are not remapped)
+def KO(o, key, db, **kw):
+    x = proc(load(key), **{k: v for k, v in kw.items() if k not in ("align", "pan")}); t = (o - 1) / FPS
+    if kw.get("align") == "end": t -= len(x) / SR
+    i = max(0, int(t * SR)); j = min(N, i + len(x)); g = 10 ** (db / 20); MIX[i:j] += x[: j - i] * g
+for k0, k1 in ((181, 255), (615, 707)):
+    KO(k0 + 22, "rise_echo", -15, align="end", rate=1.4, hp=900, rev=0.5, trim=(3.0, None))   # shimmer into the mandala
+    KO(k0 + 6, "tri", -22, rate=0.7, hp=800, rev=0.7, rev_t=3.0)
+    KO(k1 - 22, "holo", -14)                                                              # glitch swish back out
 
 mix = MIX[: int(SR * NF / FPS) + SR // 2]
 mix = mix / np.abs(mix).max() * 0.7
