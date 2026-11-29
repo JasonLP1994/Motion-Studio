@@ -109,6 +109,14 @@ cue("lfx1", 752, -2, align="peak", decay=1.4); cue("bay", 752, -4, align="peak",
 cue("tri", 754, -16, rate=0.5, hp=300, rev=0.6, rev_t=3.0)
 cue("select", 792, -20, rev=0.4)
 
+# old-TV layer (TV=1): a burst of static as each shot opens as a blueprint, a sweep under the scan line
+import os
+if os.environ.get("TV") == "1":
+    for f in [1, 91, 151, 211, 271, 331, 451]:
+        cue(("noise0", "noise1", "noise2")[f % 3], f, -17, trim=(0, 0.22), hp=600, fade=0.08, pan=rng.uniform(-0.3, 0.3))
+    for f in [646 + 5 * i for i in range(7)]: cue("glitch", f, -24, trim=(0, 0.08), hp=900)
+    cue("rise_echo", 752, -14, align="end", trim=(4.6, None), hp=400, fade=0.005)
+
 mix = MIX[: int(SR * NF / FPS) + SR // 2]
 mix = mix / np.abs(mix).max() * 0.7
 with wave.open(sys.argv[1], "wb") as w:
