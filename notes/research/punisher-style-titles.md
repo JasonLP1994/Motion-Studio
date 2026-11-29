@@ -26,3 +26,9 @@ Note: artofvfx.com, stashmedia.tv and promax.org are blocked on this network; fa
 - Hero 3D → Blender Cycles (user prefers render-engine realism; checks.md). Fast recipe: oidn_render at pct 50,
   low spp → RIFE fill → upscale → finish_look. B&W grade = LUT/numpy pass after render.
 - Gun models: the user supplies them (Drive "Models" folder) or free CC0/CC-BY models; procedural guns look toy-like.
+
+## Assets found (CC0, Poly Haven, in git-ignored tools/models/polyhaven/)
+service_pistol, bolt_action_rifle_7_62 (scope + bullets), ammo_box, fish_knife, stick_grenade. Also available:
+machete, ornate_medieval_dagger, old_military_crate, wooden_military_crate, vintage_radio_transceiver, metal_jerrycan_green,
+modular_chainlink_fence. No modern assault rifle on Poly Haven. Bullets, casings, chain, dog tags: model procedurally.
+Look-dev: scripts/blender/weapon_lookdev.py (black void, hidden strip softboxes from behind, 85 mm f/1.8); first test reads well.
