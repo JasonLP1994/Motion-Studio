@@ -1,6 +1,4 @@
-"""Weapon titles final pass: mix the line (blueprint) render into chosen sections, then an old-TV finish over everything.
-Line overlay: each shot opens as a blueprint and the beauty fades in through it; a faint ghost during the swirl;
-a flash on each rifle lock; full blueprint before the lime hit, revealed by a bright scan line.
+"""Weapon titles final pass: the line (blueprint) render laid ON TOP of the footage in chosen sections only (the footage\nis never dimmed): cartridge, bullet flight and rifle shots, a faint layer in the swirl, a flash on each rifle lock, and\nlines over the emblem that a bright scan line wipes away as the lime hits. Then an old-TV finish over everything.
 Old TV: brightness flicker with dips, scanlines, gate weave, line-jitter bands, a slow rolling bar, grain, curved
 corners + vignette. Lime survives (all effects scale RGB together). All numbers in CFG.
   tools/ai-venv/bin/python scripts/post/weapon_tv.py <comp_dir> <lines_dir> <out_dir> [first last]
@@ -10,10 +8,10 @@ import numpy as np
 from PIL import Image
 
 CFG = dict(
-    shots=[1, 91, 151, 211, 271, 331, 451],
-    open_lines=6, open_fade=12, open_ghost=26,          # blueprint hold, crossfade to beauty, line ghost tail (frames)
+    overlays=[(91, 150, 0.85), (151, 210, 0.6), (211, 270, 0.7)],   # (first, last, peak opacity): lines ON TOP of the footage
+    ramp=8,                                             # fade in/out frames for each overlay section
     swirl=(560, 640, 0.30), locks=[646 + 5 * i for i in range(7)], lock_flash=0.9, lock_decay=5,
-    scan=(728, 740, 752),                               # blueprint from, scan starts, scan ends (= lime hit)
+    scan=(728, 740, 752),                               # lines over the emblem from, scan starts, scan ends (= lime hit)
     drop_from=640, drop_full=750, drop_px=40, shrink=0.07,   # must match weapon_comp.py so lines stay aligned
     flicker=0.05, dip_chance=0.035, dip=0.78, scan_period=3, scan_dark=0.86, weave_px=1.6,
     jitter_chance=0.06, jitter_px=10, roll_period=120, roll_gain=0.05, grain=5.0, vignette=0.38, corner_r=60, seed=3,
@@ -49,20 +47,15 @@ def emblem_transform(img, f):
 
 
 def line_amount(f):
-    """returns (beauty weight, line weight added on top)"""
-    beauty, lines = 1.0, 0.0
-    for s in CFG["shots"]:
-        a = f - s
-        if 0 <= a < CFG["open_lines"]: beauty, lines = 0.08, 1.0
-        elif CFG["open_lines"] <= a < CFG["open_lines"] + CFG["open_fade"]:
-            t = (a - CFG["open_lines"]) / CFG["open_fade"]; beauty, lines = 0.08 + 0.92 * t, 1.0 - 0.6 * t
-        elif CFG["open_lines"] + CFG["open_fade"] <= a < CFG["open_ghost"] + CFG["open_lines"] + CFG["open_fade"]:
-            t = (a - CFG["open_lines"] - CFG["open_fade"]) / CFG["open_ghost"]; lines = max(lines, 0.4 * (1 - t))
+    """opacity of the line layer added on top of the footage (the footage itself is never dimmed)"""
+    lines = 0.0
+    for a0, a1, g in CFG["overlays"]:
+        if a0 <= f <= a1: lines = max(lines, g * min(1, (f - a0 + 1) / CFG["ramp"], (a1 - f + 1) / CFG["ramp"]))
     s0, s1, g = CFG["swirl"]
     if s0 <= f < s1: lines = max(lines, g * min(1, (f - s0) / 15, (s1 - f) / 10))
     for lf in CFG["locks"]:
         if 0 <= f - lf < CFG["lock_decay"]: lines = max(lines, CFG["lock_flash"] * (1 - (f - lf) / CFG["lock_decay"]))
-    return beauty, lines
+    return lines
 
 
 for f in range(F0, F1 + 1):
@@ -71,17 +64,16 @@ for f in range(F0, F1 + 1):
     img = np.asarray(Image.open(cp).convert("RGB")).astype(np.float32) / 255
     lp = os.path.join(LINES, f"l_{f:04d}.png")
     ln = np.asarray(emblem_transform(Image.open(lp).convert("RGB"), f)).astype(np.float32)[..., :1] / 255 if os.path.exists(lp) else np.zeros((H, W, 1), np.float32)
-    b, l = line_amount(f)
+    l = line_amount(f)
     a0, a1, a2 = CFG["scan"]
-    if a0 <= f < a2:                                    # blueprint, then a bright scan line reveals the beauty
+    if a0 <= f < a2:                                    # lines over the emblem; a bright scan line wipes them away
         sx = -1 if f < a1 else int(W * (f - a1) / (a2 - a1))
-        mask = (xx < sx)[..., None].astype(np.float32)
-        img = img * (0.08 + 0.92 * mask) + ln * (1 - mask * 0.75)
+        keep = (xx >= sx)[..., None].astype(np.float32) * min(1, (f - a0 + 1) / 6)
+        img = img + ln * 0.85 * keep
         if sx >= 0:
-            band = np.exp(-((xx - sx) / 6.0) ** 2)[..., None].astype(np.float32)
-            img = img + band * 0.9
+            img = img + np.exp(-((xx - sx) / 6.0) ** 2)[..., None].astype(np.float32) * 0.9
     else:
-        img = img * b + ln * l
+        img = img + ln * l
     img = np.clip(img, 0, 1)
     # ---- old TV
     if jit[f]:

@@ -112,7 +112,7 @@ cue("select", 792, -20, rev=0.4)
 # old-TV layer (TV=1): a burst of static as each shot opens as a blueprint, a sweep under the scan line
 import os
 if os.environ.get("TV") == "1":
-    for f in [1, 91, 151, 211, 271, 331, 451]:
+    for f in [91, 151, 211, 560, 728]:                   # where the line overlay comes in
         cue(("noise0", "noise1", "noise2")[f % 3], f, -17, trim=(0, 0.22), hp=600, fade=0.08, pan=rng.uniform(-0.3, 0.3))
     for f in [646 + 5 * i for i in range(7)]: cue("glitch", f, -24, trim=(0, 0.08), hp=900)
     cue("rise_echo", 752, -14, align="end", trim=(4.6, None), hp=400, fade=0.005)
