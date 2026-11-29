@@ -13,7 +13,7 @@ M = "tools/models/polyhaven/"
 CFG = dict(
     frames=900, fps=30, res=(1920, 1080),
     shots=[  # name, first frame (markers bind cameras)
-        ("A_PISTOL", 1), ("B_BULLETS", 91), ("C1_SCOPE", 211), ("C2_KNIFE", 271), ("D_GRENADE", 331),
+        ("A_PISTOL", 1), ("B1_ROUND", 91), ("B2_FLIGHT", 151), ("C1_SCOPE", 211), ("C2_KNIFE", 271), ("D_GRENADE", 331),
         ("E_DRIFT", 451), ("F_LOCK", 601), ("G_EMBLEM", 751)],
     emblem=dict(origin=(100.0, 0.0, 0.0), ring_r=1.22, rifles=7, glyph="p.", glyph_h=1.20, glyph_tilt=-8.0,
                 glyph_font="public/fonts/Inter-Bold.otf", spacing=0.038, lock=(640, 742), settle=6),
@@ -85,6 +85,31 @@ def cartridge(name, with_bullet=True):
 
 CART = cartridge("C_cartridge"); CASE = cartridge("C_casing", with_bullet=False)
 
+
+def bullet_only(name):
+    """a fired bullet: flat-based copper slug with an ogive nose, tip along +Z"""
+    col = bpy.data.collections.new(name); cu_m = mat("copper2", (0.78, 0.42, 0.28), 1.0, 0.18)
+    bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.0039, depth=0.019, location=(0, 0, 0.0095))
+    a = bpy.context.active_object; a.data.materials.append(cu_m); bpy.ops.object.shade_smooth()
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=0.0039, location=(0, 0, 0.0185))   # its lower half stays inside the body
+    b = bpy.context.active_object; b.scale = (1, 1, 4.6); b.data.materials.append(cu_m); bpy.ops.object.shade_smooth()
+    for o in (a, b):
+        for c in list(o.users_collection): c.objects.unlink(o)
+        col.objects.link(o)
+    return col
+
+
+SLUG = bullet_only("C_bullet")
+
+
+def ann(aid, point, f0, f1, label, dx=120, dy=-80, parent=None):
+    """an annotation anchor: the comp pass draws a dot here, a thin leader (dx, dy px) and the label"""
+    e = bpy.data.objects.new("ANN_" + aid, None); S.collection.objects.link(e); e.location = point
+    e["f0"], e["f1"], e["label"], e["dx"], e["dy"] = f0, f1, label, dx, dy
+    if parent is not None:
+        VL.update(); mw = e.matrix_world.copy(); e.parent = parent; e.matrix_world = mw
+    return e
+
 # ---------------- world, film
 w = bpy.data.worlds.new("void"); S.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[1].default_value = 0.0
 S.render.engine = "CYCLES"; S.cycles.device = "CPU"; S.cycles.samples = 48
@@ -150,25 +175,33 @@ cams["A_PISTOL"] = camera("A_PISTOL", 100, 2.0,
     [(1, top + Vector((0.20, -0.30, 0.03)), top + Vector((0.06, 0, 0))), (90, top + Vector((-0.02, -0.27, 0.05)), top + Vector((-0.06, 0, 0)))],
     [(1, top + Vector((0.14, 0, 0))), (30, top + Vector((0.12, 0, 0))), (78, top + Vector((-0.13, 0, 0)))])
 
-# ---------------- B: bullets tumble in the void, casings fall past the lens, rack focus to the rifle bolt behind
-PB = Vector((20, 0, 0)); rig(PB, 0.7)
-for i in range(16):
-    p = PB + Vector((random.uniform(-0.28, 0.28), random.uniform(-0.15, 0.25), random.uniform(-0.12, 0.16)))
-    e = inst(CART, p, (random.uniform(0, 360), random.uniform(0, 360), random.uniform(0, 360)), name=f"B_cart{i}")
-    r0 = e.rotation_euler.copy(); key(e, 91, loc=p, rot=r0)
-    key(e, 210, loc=p + Vector((random.uniform(-0.02, 0.02), 0, -0.07)), rot=Euler([r0.x + random.uniform(0.6, 1.6), r0.y + random.uniform(0.3, 1.2), r0.z]))
-for i in range(10):
-    x = random.uniform(-0.18, 0.18); y = random.uniform(-0.42, -0.22); f0 = 95 + i * 11
-    e = inst(CASE, PB + Vector((x, y, 0.32)), (random.uniform(0, 360),) * 3, name=f"B_case{i}")
-    key(e, f0, loc=PB + Vector((x, y, 0.32)), rot=e.rotation_euler.copy())
-    key(e, f0 + 22, loc=PB + Vector((x * 1.2, y, -0.32)), rot=Euler([e.rotation_euler.x + 6, e.rotation_euler.y + 3, 0]))
-for o in [o for o in S.objects if o.name.startswith("B_case")]:
-    for fc in o.animation_data.action.fcurves:
+# ---------------- B1: one cartridge in extreme macro, turning on its axis; the lens glides base -> tip
+PB = Vector((20, 0, 0)); rig(PB, 0.35, e=0.8)
+hero = inst(CART, PB + Vector((-0.038, 0, 0)), name="B1_round"); hero.rotation_mode = "ZYX"
+key(hero, 91, rot=Euler((0, math.radians(90), 0), "ZYX")); key(hero, 150, rot=Euler((0, math.radians(90), math.radians(140)), "ZYX"))
+for fc in hero.animation_data.action.fcurves:
+    for k in fc.keyframe_points: k.interpolation = "LINEAR"
+sweep("B1_sweep", PB + Vector((-0.25, -0.08, 0.15)), PB + Vector((0.25, -0.08, 0.15)), 91, 150, (35, 0, 0), (0.015, 0.25), 6)
+cams["B1_ROUND"] = camera("B1_ROUND", 100, 2.0,
+    [(91, PB + Vector((-0.045, -0.15, 0.012)), PB + Vector((-0.025, 0, 0))), (150, PB + Vector((0.035, -0.14, 0.016)), PB + Vector((0.028, 0, 0)))],
+    [(91, PB + Vector((-0.025, -0.006, 0))), (150, PB + Vector((0.028, -0.004, 0)))])
+
+# ---------------- B2: the bullet in flight, extreme slow motion, side-tracking; thin shock rings peel off behind it
+PB2 = Vector((30, 0, 0)); rig(PB2, 0.5, e=1.4)
+sweep("B2_sweep", PB2 + Vector((-0.5, -0.06, 0.12)), PB2 + Vector((0.5, -0.06, 0.12)), 151, 210, (30, 0, 0), (0.02, 0.2), 10)
+slug = inst(SLUG, PB2, scale=1.3, name="B2_slug"); slug.rotation_mode = "ZYX"
+x0, x1 = -0.42, 0.42
+key(slug, 151, loc=PB2 + Vector((x0, 0, 0)), rot=Euler((0, math.radians(90), 0), "ZYX"))
+key(slug, 210, loc=PB2 + Vector((x1, 0, 0)), rot=Euler((0, math.radians(90), math.radians(4 * 360)), "ZYX"))
+for fc in slug.animation_data.action.fcurves:
+    for k in fc.keyframe_points: k.interpolation = "LINEAR"
+bx = lambda f: x0 + (x1 - x0) * (f - 151) / 59
+cams["B2_FLIGHT"] = camera("B2_FLIGHT", 100, 2.4,
+    [(f, PB2 + Vector((bx(f) + 0.01, -0.24, 0.016)), PB2 + Vector((bx(f) + 0.024, 0, 0))) for f in range(151, 211, 10)] + [(210, PB2 + Vector((bx(210) + 0.01, -0.24, 0.016)), PB2 + Vector((bx(210) + 0.024, 0, 0)))],
+    [(f, PB2 + Vector((bx(f) + 0.02, 0, 0))) for f in range(151, 211, 10)] + [(210, PB2 + Vector((bx(210) + 0.02, 0, 0)))])
+for ob in (cams["B2_FLIGHT"], bpy.data.objects["B2_FLIGHT_aim"], bpy.data.objects["B2_FLIGHT_focus"]):
+    for fc in ob.animation_data.action.fcurves:
         for k in fc.keyframe_points: k.interpolation = "LINEAR"
-rifleB = inst(A["bolt_action_rifle_7_62"], PB + Vector((0.1, 0.55, 0.0)))
-cams["B_BULLETS"] = camera("B_BULLETS", 85, 1.8,
-    [(91, PB + Vector((0.05, -0.75, 0.04)), PB + Vector((0, 0, 0))), (210, PB + Vector((-0.04, -0.66, 0.06)), PB + Vector((0, 0.1, 0.0)))],
-    [(91, PB + Vector((0, -0.05, 0))), (165, PB + Vector((0, -0.02, 0))), (200, PB + Vector((0.1, 0.55, 0.02)))])
 
 # ---------------- C: rifle scope glide, then knife edge
 PC = Vector((40, 0, 0)); rs = Vector(A["bolt_action_rifle_7_62"]["size"])
@@ -264,12 +297,44 @@ sweep("G_sweep", O + Vector((-3.0, -1.6, 2.0)), O + Vector((3.0, -1.6, 2.0)), 76
 
 C0 = O + Vector((0, 0, 0))
 cams["E_DRIFT"] = camera("E_DRIFT", 35, 2.8, [(451, O + Vector((0.6, -2.4, 0.3)), C0 + Vector((0.4, 0, 0))), (600, O + Vector((0.1, -4.6, 0.2)), C0)], [(451, O + Vector((0.3, -0.6, 0))), (600, C0)])
-cams["F_LOCK"] = camera("F_LOCK", 40, 5.6, [(601, O + Vector((-0.5, -5.2, -0.2)), C0), (750, O + Vector((0.0, -7.4, 0.0)), C0)], [(601, C0)])
-cams["G_EMBLEM"] = camera("G_EMBLEM", 40, 5.6, [(751, O + Vector((0.0, -6.9, 0.0)), C0 + Vector((0, 0, -0.12))), (900, O + Vector((0.0, -6.4, 0.0)), C0 + Vector((0, 0, -0.12)))], [(751, C0)])
+cams["F_LOCK"] = camera("F_LOCK", 40, 5.6, [(601, O + Vector((-0.5, -5.2, -0.2)), C0), (750, O + Vector((0.0, -7.1, -0.26)), C0 + Vector((0, 0, -0.26)))], [(601, C0)])
+cams["G_EMBLEM"] = camera("G_EMBLEM", 40, 5.6, [(751, O + Vector((0.0, -7.1, -0.26)), C0 + Vector((0, 0, -0.26))), (900, O + Vector((0.0, -6.75, -0.26)), C0 + Vector((0, 0, -0.26)))], [(751, C0)])
 
 for name, f0 in CFG["shots"]:
     S.timeline_markers.new(name, frame=f0).camera = cams[name]
 S.camera = cams["A_PISTOL"]
+
+# ---------------- annotations: pick a point on screen at a frame; a ray from that camera pins the anchor to the surface hit
+ANNS = [  # id, pick frame, screen x, y (0-1, top-left origin), first, last, label, leader dx, dy (px), follow object
+    ("slide", 20, 0.42, 0.10, 12, 84, "SLIDE // 9 MM", 170, 120, None),
+    ("trigger", 40, 0.74, 0.62, 34, 84, "TRIGGER // 4.5 LB", -200, 110, None),
+    ("round", 100, 0.62, 0.45, 98, 146, "7.62 \u00d7 51 MM", 160, 150, "B1_round"),
+    ("case", 112, 0.30, 0.52, 110, 146, "BRASS CASE", -170, 120, "B1_round"),
+    ("speed", 160, 0.55, 0.50, 158, 206, "838 M/S", 160, -130, "B2_slug"),
+    ("fmj", 170, 0.47, 0.51, 168, 206, "7.62 FMJ // 9.5 G", -190, 120, "B2_slug"),
+    ("optic", 220, 0.62, 0.30, 218, 266, "OPTIC // 4\u00d7", 160, -110, None),
+    ("edge", 285, 0.86, 0.44, 280, 326, "GRIP // WALNUT", 170, 120, None),
+    ("fuse", 345, 0.80, 0.32, 340, 392, "FUSE // 4.5 S", -310, -60, None),
+    ("ammo", 415, 0.70, 0.72, 405, 446, "7.62 \u00d7 54R // 440 RDS", 200, -130, None),
+]
+marks = sorted([(m.frame, m.camera) for m in S.timeline_markers], key=lambda t: t[0])
+for aid, fp, sx, sy, f0, f1, label, dx, dy, follow in ANNS:
+    S.frame_set(fp); VL.update(); dg = bpy.context.evaluated_depsgraph_get()
+    cam = [c for fr, c in marks if fr <= fp][-1]
+    vf = [cam.matrix_world @ v for v in cam.data.view_frame(scene=S)]   # tr, br, bl, tl
+    org = cam.matrix_world.translation; hit = False
+    for rad in [0.0] + [0.02 * k for k in range(1, 16)]:              # spiral out from the pick to the nearest surface
+        for ang in ([0] if rad == 0 else range(0, 360, 30)):
+            px = min(0.97, max(0.03, sx + rad * math.cos(math.radians(ang)) * 0.5625)); py = min(0.95, max(0.05, sy + rad * math.sin(math.radians(ang))))
+            top = vf[3].lerp(vf[0], px); bot = vf[2].lerp(vf[1], px); pt = top.lerp(bot, py)
+            hit, loc, nrm, idx, obj, mtx = S.ray_cast(dg, org, (pt - org).normalized())
+            if hit: break
+        if hit: break
+    if not hit:
+        print("annotation miss:", aid); continue
+    ann(aid, loc + nrm * 0.0005, f0, f1, label, dx, dy, parent=bpy.data.objects[follow] if follow else None)
+    print("annotation", aid, "on", obj.name if obj else "?")
 S.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=OUT)
 print("saved", OUT, "objects", len(S.objects))
+
