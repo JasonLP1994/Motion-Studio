@@ -17,7 +17,8 @@ CFG = dict(
     look_dir="renders/frames/weapons-look-v1",
     # mirror transitions at shot cuts: the outgoing shot's last `tail` frames slow down to `tail_out` frames while it
     # folds into symmetry; a short dissolve; the incoming shot starts mirrored and unfolds over `unfold` frames.
-    cuts=[91, 151, 211, 271, 331], tail=20, tail_out=50, fold=30, dissolve=6, unfold=18,
+    cuts=[91, 151, 211, 271, 331], tail=20, tail_out=50, fold=30, dissolve=6, unfold=24,
+    quad_in=(20, 50), quad_out=14, spin_out=45, spin_in=45,   # 4-way kaleidoscope: tail frames it grows over, unwind frames, degrees turned
     axis_line=0.75, axis_draw=12,                       # white symmetry line opacity and draw-on frames
     jitter_chance=0.06, jitter_px=10, roll_period=120, roll_gain=0.05, grain=5.0, vignette=0.38, corner_r=60, seed=3,
 )
@@ -76,6 +77,23 @@ def mirror(orig, clean_img, axis, keep):
     return out
 
 
+def quad(clean_img, ang, kx, ky):
+    """4 reflections: fold both axes in a frame rotated by ang (the whole pattern turns); kx/ky pick the source quadrant"""
+    ca, sa = np.cos(ang), np.sin(ang)
+    u = ca * dxc + sa * dyc; v = -sa * dxc + ca * dyc
+    sx = W / 2 + np.abs(u) * (1 if kx == "right" else -1); sy = H / 2 + np.abs(v) * (1 if ky == "bottom" else -1)
+    sx = np.abs(sx); sx = np.where(sx > W - 1, 2 * (W - 1) - sx, sx); sy = np.abs(sy); sy = np.where(sy > H - 1, 2 * (H - 1) - sy, sy)
+    return clean_img[np.clip(sy, 0, H - 1).astype(np.int32), np.clip(sx, 0, W - 1).astype(np.int32)]
+
+
+def cross_lines(img, ang, a):
+    """the two symmetry lines, rotating with the pattern"""
+    ca, sa = np.cos(ang), np.sin(ang)
+    d1 = np.abs(-sa * dxc + ca * dyc); d2 = np.abs(ca * dxc + sa * dyc)
+    m = ((d1 < 1.0) | (d2 < 1.0))[..., None]
+    return np.where(m, np.maximum(img, CFG["axis_line"] * a), img)
+
+
 def load(dirp, pre, f):
     pth = os.path.join(dirp, f"{pre}_{f:04d}.png")
     return Image.open(pth).convert("RGB") if os.path.exists(pth) else None
@@ -105,61 +123,65 @@ def clean(sf, ln):
 
 
 def keep_side(sf):
-    """the half that stays original: the brighter half of the clean frame (where the subject is)"""
+    """the half that stays original (brighter half = the subject), plus the brighter top/bottom for the 4-way fold"""
     g = np.asarray(load(CFG["look_dir"], "f", sf).convert("L").resize((96, 54))).astype(np.float32)
-    return "left" if g[:, :48].mean() > g[:, 48:].mean() else "right"
+    return ("left" if g[:, :48].mean() > g[:, 48:].mean() else "right", "top" if g[:27].mean() > g[27:].mean() else "bottom")
 
 
-# edit list: each output frame is a list of layers (src frame float, mirror amount, keep side, weight)
+# edit list: each output frame is a list of layers (src frame float, mirror amount, keep sides, weight, 4-way amount, angle)
+sm = lambda t: (lambda x: x * x * (3 - 2 * x))(min(1.0, max(0.0, t)))
 edit, src, cuts = [], 1, CFG["cuts"]
 ksides = {}
+q0, q1 = CFG["quad_in"]
 for i, c in enumerate(cuts + [901]):
-    seg_end = c - 1                                     # last source frame of this shot
-    has_tail = c != 901
+    seg_end = c - 1; has_tail = c != 901
     body_end = seg_end - CFG["tail"] if has_tail else 900
     start = src
     for sf in range(start, body_end + 1):
         k = sf - start
-        layers = []
-        if i > 0 and k < CFG["unfold"]:                 # incoming shot starts mirrored and unfolds
-            amt = 1 - k / CFG["unfold"]; amt = amt * amt * (3 - 2 * amt)
+        if i > 0 and k < CFG["unfold"]:                 # incoming shot: rotating 4-way unwinds, then the mirror unfolds
             ks = ksides.setdefault(start, keep_side(start + 4))
-            layers.append((sf, amt, ks, 1.0))
-            if k < CFG["dissolve"]:                     # dissolve from the held, fully mirrored outgoing frame
-                w = 1 - (k + 1) / (CFG["dissolve"] + 1)
-                po = cuts[i - 1] - 1; pks = ksides[("out", po)]
-                layers = [(sf, amt, ks, 1 - w), (po, 1.0, pks, w)]
+            av = 1 - sm(k / CFG["unfold"]); aq = 1 - sm(k / CFG["quad_out"])
+            ang = np.radians(CFG["spin_out"] + CFG["spin_in"] * sm(k / CFG["quad_out"]))
+            layers = [(sf, av, ks, 1.0, aq, ang)]
+            if k < CFG["dissolve"]:                     # dissolve from the held outgoing frame (fully folded, still turning)
+                w = 1 - (k + 1) / (CFG["dissolve"] + 1); po = cuts[i - 1] - 1
+                layers = [(sf, av, ks, 1 - w, aq, ang), (po, 1.0, ksides[("out", po)], w, 1.0, ang)]
         else:
-            layers.append((sf, 0.0, None, 1.0))
+            layers = [(sf, 0.0, None, 1.0, 0.0, 0.0)]
         edit.append(layers)
     if has_tail:
         t0 = body_end + 1; ks = ksides.setdefault(("out", seg_end), keep_side(seg_end - 4))
         for j in range(CFG["tail_out"]):
             sfl = t0 + (seg_end - t0) * j / (CFG["tail_out"] - 1)
-            amt = min(1.0, j / CFG["fold"]); amt = amt * amt * (3 - 2 * amt)
-            edit.append([(sfl, amt, ks, 1.0)])
+            av = sm(j / CFG["fold"]); aq = sm((j - q0) / (q1 - q0)); ang = np.radians(CFG["spin_out"]) * sm((j - q0) / (q1 - q0)) ** 1.5
+            edit.append([(sfl, av, ks, 1.0, aq, ang)])
     src = c
 TOTAL = len(edit); print("output frames:", TOTAL, "keep sides:", {str(k): v for k, v in ksides.items()})
 F1 = min(F1, TOTAL)
 
 
-def render_layer(sfl, amt, ks):
+def render_layer(sfl, amt, ks, aq=0.0, ang=0.0):
     s0 = int(np.floor(sfl)); s1 = min(900, s0 + 1); fr = sfl - s0
     img, ln = overlaid(s0)
     if fr > 1e-3:
         _, ln2 = overlaid(s1); ln = ln * (1 - fr) + ln2 * fr
-    if amt > 0:
+    if amt > 0 or aq > 0:
         base = clean(s0, ln)
         if fr > 1e-3: base = base * (1 - fr) + clean(s1, ln) * fr
-        img = img * (1 - amt) + mirror(img, base, 0.5, ks) * amt
-        reach = min(1.0, amt * 1.6) * (H / 2)          # the symmetry line grows from the centre with the fold
-        y0, y1 = int(H / 2 - reach), int(H / 2 + reach); x0 = W // 2
-        img[y0:y1, x0 - 1:x0 + 1] = np.maximum(img[y0:y1, x0 - 1:x0 + 1], CFG["axis_line"] * amt)
+        if amt > 0:
+            img = img * (1 - amt) + mirror(img, base, 0.5, ks[0]) * amt
+        if aq > 0:
+            img = img * (1 - aq) + quad(base, ang, ks[0], ks[1]) * aq
+            img = cross_lines(img, ang, aq)
+        else:                                           # single vertical symmetry line growing from the centre
+            reach = min(1.0, amt * 1.6) * (H / 2); y0, y1 = int(H / 2 - reach), int(H / 2 + reach); x0 = W // 2
+            img[y0:y1, x0 - 1:x0 + 1] = np.maximum(img[y0:y1, x0 - 1:x0 + 1], CFG["axis_line"] * amt)
     return img
 
 
 for f in range(F0, F1 + 1):
-    img = sum(render_layer(sfl, amt, ks) * w for sfl, amt, ks, w in edit[f - 1])
+    img = sum(render_layer(sfl, amt, ks, aq, ang) * w for sfl, amt, ks, w, aq, ang in edit[f - 1])
     img = np.clip(img, 0, 1)
     # ---- old TV
     if jit[f]:
