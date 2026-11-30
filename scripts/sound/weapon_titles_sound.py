@@ -9,7 +9,12 @@ from scipy import signal
 
 SR, FPS = 48000, 30
 # the final edit stretches two sections for the kaleidoscopes (must match scripts/post/weapon_tv.py segments)
-SEGMENTS = [(1, 180, 180), (181, 210, 75), (211, 569, 359), (570, 600, 93), (601, 900, 300)]
+# mirror transitions: each shot's last 20 frames play over 50 (must match scripts/post/weapon_tv.py cuts/tail/tail_out)
+CUTS, TAIL, TAIL_OUT = [91, 151, 211, 271, 331], 20, 50
+SEGMENTS, _p = [], 1
+for _c in CUTS:
+    SEGMENTS += [(_p, _c - TAIL - 1, _c - TAIL - _p), (_c - TAIL, _c - 1, TAIL_OUT)]; _p = _c
+SEGMENTS.append((_p, 900, 900 - _p + 1))
 def OUT(f):
     """source frame -> output frame in the stretched edit"""
     o = 1
@@ -131,10 +136,10 @@ def KO(o, key, db, **kw):
     x = proc(load(key), **{k: v for k, v in kw.items() if k not in ("align", "pan")}); t = (o - 1) / FPS
     if kw.get("align") == "end": t -= len(x) / SR
     i = max(0, int(t * SR)); j = min(N, i + len(x)); g = 10 ** (db / 20); MIX[i:j] += x[: j - i] * g
-for k0, k1 in ((181, 255), (615, 707)):
-    KO(k0 + 22, "rise_echo", -15, align="end", rate=1.4, hp=900, rev=0.5, trim=(3.0, None))   # shimmer into the mandala
-    KO(k0 + 6, "tri", -22, rate=0.7, hp=800, rev=0.7, rev_t=3.0)
-    KO(k1 - 22, "holo", -14)                                                              # glitch swish back out
+for _c in CUTS:                                       # each fold: a rising shimmer into the cut, a swish on the cut
+    oc = OUT(_c)
+    KO(oc, "rise_echo", -17, align="end", rate=1.6, hp=900, rev=0.5, trim=(3.4, None))
+    KO(oc - 1, "holo", -16)
 
 mix = MIX[: int(SR * NF / FPS) + SR // 2]
 mix = mix / np.abs(mix).max() * 0.7

@@ -15,12 +15,9 @@ CFG = dict(
     drop_from=640, drop_full=750, drop_px=40, shrink=0.07,   # must match weapon_comp.py so lines stay aligned
     flicker=0.05, dip_chance=0.035, dip=0.78, scan_period=3, scan_dark=0.86, weave_px=1.6,
     look_dir="renders/frames/weapons-look-v1",
-    # edit list: (src first, src last, output frames, kaleidoscope or None). Stretched segments play slower.
-    # edit list: (src first, src last, output frames, mirror or None). Stretched segments play slower.
-    # mirror: axis (0-1 of width), keep ("left"/"right" half stays original), ramps in/out (frames)
-    segments=[(1, 180, 180, None), (181, 210, 75, dict(axis=0.47, keep="right", ramp_in=14, ramp_out=18)),
-              (211, 270, 60, None), (271, 330, 60, dict(axis=0.50, keep="right", ramp_in=12, ramp_out=14)),
-              (331, 569, 239, None), (570, 600, 93, dict(axis=0.50, keep="left", ramp_in=16, ramp_out=20)), (601, 900, 300, None)],
+    # mirror transitions at shot cuts: the outgoing shot's last `tail` frames slow down to `tail_out` frames while it
+    # folds into symmetry; a short dissolve; the incoming shot starts mirrored and unfolds over `unfold` frames.
+    cuts=[91, 151, 211, 271, 331], tail=20, tail_out=50, fold=30, dissolve=6, unfold=18,
     axis_line=0.75, axis_draw=12,                       # white symmetry line opacity and draw-on frames
     jitter_chance=0.06, jitter_px=10, roll_period=120, roll_gain=0.05, grain=5.0, vignette=0.38, corner_r=60, seed=3,
 )
@@ -107,30 +104,62 @@ def clean(sf, ln):
     return np.clip(np.repeat(g, 3, 2) + ln * line_amount(sf), 0, 1)
 
 
-edit = []                                               # output frame -> (src float, kaleido params, amount, local t)
-for a0, a1, nout, kp in CFG["segments"]:
-    for i in range(nout):
-        src = a0 + (a1 - a0) * i / max(1, nout - 1)
-        amt = 0.0
-        if kp:
-            amt = min(1.0, i / kp["ramp_in"], (nout - 1 - i) / kp["ramp_out"]); amt = amt * amt * (3 - 2 * amt)
-        edit.append((src, kp, amt, i / max(1, nout - 1)))
-TOTAL = len(edit); print("output frames:", TOTAL)
+def keep_side(sf):
+    """the half that stays original: the brighter half of the clean frame (where the subject is)"""
+    g = np.asarray(load(CFG["look_dir"], "f", sf).convert("L").resize((96, 54))).astype(np.float32)
+    return "left" if g[:, :48].mean() > g[:, 48:].mean() else "right"
+
+
+# edit list: each output frame is a list of layers (src frame float, mirror amount, keep side, weight)
+edit, src, cuts = [], 1, CFG["cuts"]
+ksides = {}
+for i, c in enumerate(cuts + [901]):
+    seg_end = c - 1                                     # last source frame of this shot
+    has_tail = c != 901
+    body_end = seg_end - CFG["tail"] if has_tail else 900
+    start = src
+    for sf in range(start, body_end + 1):
+        k = sf - start
+        layers = []
+        if i > 0 and k < CFG["unfold"]:                 # incoming shot starts mirrored and unfolds
+            amt = 1 - k / CFG["unfold"]; amt = amt * amt * (3 - 2 * amt)
+            ks = ksides.setdefault(start, keep_side(start + 4))
+            layers.append((sf, amt, ks, 1.0))
+            if k < CFG["dissolve"]:                     # dissolve from the held, fully mirrored outgoing frame
+                w = 1 - (k + 1) / (CFG["dissolve"] + 1)
+                po = cuts[i - 1] - 1; pks = ksides[("out", po)]
+                layers = [(sf, amt, ks, 1 - w), (po, 1.0, pks, w)]
+        else:
+            layers.append((sf, 0.0, None, 1.0))
+        edit.append(layers)
+    if has_tail:
+        t0 = body_end + 1; ks = ksides.setdefault(("out", seg_end), keep_side(seg_end - 4))
+        for j in range(CFG["tail_out"]):
+            sfl = t0 + (seg_end - t0) * j / (CFG["tail_out"] - 1)
+            amt = min(1.0, j / CFG["fold"]); amt = amt * amt * (3 - 2 * amt)
+            edit.append([(sfl, amt, ks, 1.0)])
+    src = c
+TOTAL = len(edit); print("output frames:", TOTAL, "keep sides:", {str(k): v for k, v in ksides.items()})
 F1 = min(F1, TOTAL)
-for f in range(F0, F1 + 1):
-    src, kp, amt, tl = edit[f - 1]
-    s0 = int(np.floor(src)); s1 = min(900, s0 + 1); fr = src - s0
+
+
+def render_layer(sfl, amt, ks):
+    s0 = int(np.floor(sfl)); s1 = min(900, s0 + 1); fr = sfl - s0
     img, ln = overlaid(s0)
-    if fr > 1e-3:                                       # slowed segments: footage holds whole frames (no ghosted labels)
+    if fr > 1e-3:
         _, ln2 = overlaid(s1); ln = ln * (1 - fr) + ln2 * fr
-    if kp and amt > 0:
+    if amt > 0:
         base = clean(s0, ln)
-        m = mirror(img, base, kp["axis"], kp["keep"])
-        img = img * (1 - amt) + m * amt
-        i_loc = int(round(tl * (sum(1 for e in edit if e[1] is kp) - 1)))       # frame index inside this segment
-        reach = min(1.0, i_loc / CFG["axis_draw"]) * (H / 2)
-        x0 = int(kp["axis"] * W); y0, y1 = int(H / 2 - reach), int(H / 2 + reach)
-        img[y0:y1, max(0, x0 - 1):x0 + 1] = np.maximum(img[y0:y1, max(0, x0 - 1):x0 + 1], CFG["axis_line"] * amt)
+        if fr > 1e-3: base = base * (1 - fr) + clean(s1, ln) * fr
+        img = img * (1 - amt) + mirror(img, base, 0.5, ks) * amt
+        reach = min(1.0, amt * 1.6) * (H / 2)          # the symmetry line grows from the centre with the fold
+        y0, y1 = int(H / 2 - reach), int(H / 2 + reach); x0 = W // 2
+        img[y0:y1, x0 - 1:x0 + 1] = np.maximum(img[y0:y1, x0 - 1:x0 + 1], CFG["axis_line"] * amt)
+    return img
+
+
+for f in range(F0, F1 + 1):
+    img = sum(render_layer(sfl, amt, ks) * w for sfl, amt, ks, w in edit[f - 1])
     img = np.clip(img, 0, 1)
     # ---- old TV
     if jit[f]:
