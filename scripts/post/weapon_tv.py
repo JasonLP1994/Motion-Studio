@@ -1,4 +1,4 @@
-"""Weapon titles final pass: the line (blueprint) render laid ON TOP of the footage in chosen sections only (the footage\nis never dimmed): cartridge, bullet flight and rifle shots, a faint layer in the swirl, a flash on each rifle lock, and\nlines over the emblem that a bright scan line wipes away as the lime hits. Then an old-TV finish over everything.
+"""Weapon titles final pass: the line (blueprint) render laid ON TOP of the footage in chosen sections only (the footage\nis never dimmed): cartridge, bullet flight and rifle shots, a faint layer in the swirl, a flash on each rifle lock, and\nlines over the emblem that a bright scan line wipes away as the lime hits. Two stretched sections and the knife shot get a mirror (one half reflected across a\nthin white symmetry line). Then an old-TV finish over everything.
 Old TV: brightness flicker with dips, scanlines, gate weave, line-jitter bands, a slow rolling bar, grain, curved
 corners + vignette. Lime survives (all effects scale RGB together). All numbers in CFG.
   tools/ai-venv/bin/python scripts/post/weapon_tv.py <comp_dir> <lines_dir> <out_dir> [first last]
@@ -16,8 +16,12 @@ CFG = dict(
     flicker=0.05, dip_chance=0.035, dip=0.78, scan_period=3, scan_dark=0.86, weave_px=1.6,
     look_dir="renders/frames/weapons-look-v1",
     # edit list: (src first, src last, output frames, kaleidoscope or None). Stretched segments play slower.
-    segments=[(1, 180, 180, None), (181, 210, 75, dict(n=8, rot=0.9, zoom=(0.85, 0.6), phase=-11, off=(120, 0), ramp_in=14, ramp_out=18)),
-              (211, 569, 359, None), (570, 600, 93, dict(n=6, rot=0.55, zoom=(0.9, 0.65), phase=-15, off=(430, 40), ramp_in=16, ramp_out=20)), (601, 900, 300, None)],
+    # edit list: (src first, src last, output frames, mirror or None). Stretched segments play slower.
+    # mirror: axis (0-1 of width), keep ("left"/"right" half stays original), ramps in/out (frames)
+    segments=[(1, 180, 180, None), (181, 210, 75, dict(axis=0.47, keep="right", ramp_in=14, ramp_out=18)),
+              (211, 270, 60, None), (271, 330, 60, dict(axis=0.66, keep="right", ramp_in=12, ramp_out=14)),
+              (331, 569, 239, None), (570, 600, 93, dict(axis=0.50, keep="left", ramp_in=16, ramp_out=20)), (601, 900, 300, None)],
+    axis_line=0.75, axis_draw=12,                       # white symmetry line opacity and draw-on frames
     jitter_chance=0.06, jitter_px=10, roll_period=120, roll_gain=0.05, grain=5.0, vignette=0.38, corner_r=60, seed=3,
 )
 COMP, LINES, OUT = sys.argv[1:4]
@@ -65,12 +69,14 @@ def line_amount(f):
 dxc, dyc = xx - W / 2, yy - H / 2; RR = np.sqrt(dxc ** 2 + dyc ** 2).astype(np.float32); TH = np.arctan2(dyc, dxc).astype(np.float32)
 
 
-def kaleido(img, n, rot, zoom, phase=0.0, off=(0, 0)):
-    """mirror n wedges into a mandala that turns by rot; each wedge samples around angle `phase` from point centre+off"""
-    wedge = 2 * np.pi / n; t = np.mod(TH - rot, wedge); t = np.where(t > wedge / 2, wedge - t, t) + phase
-    sx = W / 2 + off[0] + RR * zoom * np.cos(t); sy = H / 2 + off[1] + RR * zoom * np.sin(t)
-    sx = np.abs(sx); sx = np.where(sx > W - 1, 2 * (W - 1) - sx, sx); sy = np.abs(sy); sy = np.where(sy > H - 1, 2 * (H - 1) - sy, sy)
-    return img[np.clip(sy, 0, H - 1).astype(np.int32), np.clip(sx, 0, W - 1).astype(np.int32)]
+def mirror(orig, clean_img, axis, keep):
+    """reflect one half across a vertical line: the kept half stays original (labels intact), the other half is the
+    flipped CLEAN frame (no backwards text)"""
+    xa = axis * W; sx = np.round(2 * xa - xx[0]).astype(np.int32); inside = (sx >= 0) & (sx < W)
+    flipped = clean_img[:, np.clip(sx, 0, W - 1)] * inside[None, :, None]          # beyond the frame edge -> black
+    side = (xx[0] < xa) if keep == "right" else (xx[0] > xa)
+    out = orig.copy(); out[:, side] = flipped[:, side]
+    return out
 
 
 def load(dirp, pre, f):
@@ -119,10 +125,12 @@ for f in range(F0, F1 + 1):
         _, ln2 = overlaid(s1); ln = ln * (1 - fr) + ln2 * fr
     if kp and amt > 0:
         base = clean(s0, ln)
-        if fr > 1e-3: base = base * (1 - fr) + clean(s1, ln) * fr
-        z = kp["zoom"][0] + (kp["zoom"][1] - kp["zoom"][0]) * tl
-        k = kaleido(base, kp["n"], np.radians(kp["rot"]) * (f - 1), z, np.radians(kp["phase"]), kp["off"])
-        img = img * (1 - amt) + k * amt
+        m = mirror(img, base, kp["axis"], kp["keep"])
+        img = img * (1 - amt) + m * amt
+        i_loc = int(round(tl * (sum(1 for e in edit if e[1] is kp) - 1)))       # frame index inside this segment
+        reach = min(1.0, i_loc / CFG["axis_draw"]) * (H / 2)
+        x0 = int(kp["axis"] * W); y0, y1 = int(H / 2 - reach), int(H / 2 + reach)
+        img[y0:y1, max(0, x0 - 1):x0 + 1] = np.maximum(img[y0:y1, max(0, x0 - 1):x0 + 1], CFG["axis_line"] * amt)
     img = np.clip(img, 0, 1)
     # ---- old TV
     if jit[f]:
