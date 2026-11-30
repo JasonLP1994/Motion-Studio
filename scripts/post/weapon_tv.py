@@ -19,7 +19,7 @@ CFG = dict(
     # edit list: (src first, src last, output frames, mirror or None). Stretched segments play slower.
     # mirror: axis (0-1 of width), keep ("left"/"right" half stays original), ramps in/out (frames)
     segments=[(1, 180, 180, None), (181, 210, 75, dict(axis=0.47, keep="right", ramp_in=14, ramp_out=18)),
-              (211, 270, 60, None), (271, 330, 60, dict(axis=0.66, keep="right", ramp_in=12, ramp_out=14)),
+              (211, 270, 60, None), (271, 330, 60, dict(axis=0.50, keep="right", ramp_in=12, ramp_out=14)),
               (331, 569, 239, None), (570, 600, 93, dict(axis=0.50, keep="left", ramp_in=16, ramp_out=20)), (601, 900, 300, None)],
     axis_line=0.75, axis_draw=12,                       # white symmetry line opacity and draw-on frames
     jitter_chance=0.06, jitter_px=10, roll_period=120, roll_gain=0.05, grain=5.0, vignette=0.38, corner_r=60, seed=3,
