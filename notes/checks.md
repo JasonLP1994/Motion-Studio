@@ -76,3 +76,4 @@ DO / DON'T lines from corrections. Read before every render.
 - DO write a learnings line in notes/portfolio-learnings.md after every finished video (look, technique, best seconds, reuse, pitfalls), so similar jobs go faster. (User: "make notes from each so you learn and improve".)
 - DO overlay a line/blueprint render ON TOP of the footage, only in chosen sections; DON'T replace or dim the footage with a pure line render. (User: "I don't want to just see the line render in any shots, needs to be overlayed".)
 - DON'T use a many-segment radial kaleidoscope on weapon footage (user: 'looks a bit shit'). DO use symmetry as a TRANSITION at the END of shots: slow the tail, fold to a single mirror line, then 4 reflections that rotate through the cut, and unwind into the next shot.
+- DON'T stretch or eat into shots with effect transitions (mirror/kaleidoscope); the user prefers the original full-length shots. Keep effects as overlays (lines, TV) on the original timing.

@@ -17,7 +17,7 @@ CFG = dict(
     look_dir="renders/frames/weapons-look-v1",
     # mirror transitions at shot cuts: the outgoing shot's last `tail` frames slow down to `tail_out` frames while it
     # folds into symmetry; a short dissolve; the incoming shot starts mirrored and unfolds over `unfold` frames.
-    cuts=[91, 151, 211, 271, 331], tail=20, tail_out=50, fold=30, dissolve=6, unfold=24,
+    cuts=[], tail=20, tail_out=50, fold=30, dissolve=6, unfold=24,      # [] = no symmetry transitions (user prefers full-length shots); was [91, 151, 211, 271, 331]
     quad_in=(20, 50), quad_out=14, spin_out=45, spin_in=45,   # 4-way kaleidoscope: tail frames it grows over, unwind frames, degrees turned
     axis_line=0.75, axis_draw=12,                       # white symmetry line opacity and draw-on frames
     jitter_chance=0.06, jitter_px=10, roll_period=120, roll_gain=0.05, grain=5.0, vignette=0.38, corner_r=60, seed=3,

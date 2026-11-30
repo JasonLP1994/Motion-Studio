@@ -4,7 +4,7 @@
 # Never overwrites: bash scripts/mech/weapons_tv_finish.sh v1
 set -e; cd "$(dirname "$0")/../.."
 V=${1:-v1}; COMP=renders/frames/weapons-comp-v3; LINES=renders/frames/weapons-lines-v1; TV=renders/frames/weapons-tv-$V
-SND=renders/frames/weapon-sound/weapon-sound-v4.wav; OUT=renders/phillips-digital-weapon-titles-final-$V.mp4
+SND=renders/frames/weapon-sound/weapon-sound-v2.wav; OUT=renders/phillips-digital-weapon-titles-final-$V.mp4
 [ -e "$OUT" ] && { echo "exists: $OUT"; exit 1; }
 [ "$(ls "$LINES" | grep -c '^l_')" -ge 900 ] || { echo "line render incomplete"; exit 1; }
 tools/ai-venv/bin/python scripts/post/weapon_tv.py "$COMP" "$LINES" "$TV"
