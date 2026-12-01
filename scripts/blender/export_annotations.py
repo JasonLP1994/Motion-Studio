@@ -14,7 +14,7 @@ for f in range(S.frame_start, S.frame_end + 1):
     live = [o for o in anns if o["f0"] <= f <= o["f1"]]
     if not live: continue
     S.frame_set(f)
-    cam = [c for fr, c in marks if fr <= f][-1]
+    cam = ([c for fr, c in marks if fr <= f] or [S.camera])[-1]
     rows = []
     for o in live:
         co = world_to_camera_view(S, cam, o.matrix_world.translation)
