@@ -178,7 +178,7 @@ for o in [o for o in objs if "strap" in o.name]: bpy.data.objects.remove(o)
 objs = [o for o in bpy.data.objects if o.type == "MESH" and o.name.startswith("Camera_01")]; mn, mx = coat_objects(objs, "camera", sh["CAMERA"][0] + 15, sh["CAMERA"][1] - 20)
 rig(P2 + Vector((0, 0, 0.06)), 0.32); drops("camera", (P2.x, mn.y + 0.02, mn.z), 5, 300, 390, spread=0.05, fall=0.2, size=0.005)
 c = (mn + mx) / 2
-cams["CAMERA"] = camera("CAMERA", 70, 2.4, [(196, c + Vector((0.20, -0.36, 0.08)), c), (390, c + Vector((0.05, -0.30, 0.03)), c + Vector((0, 0, -0.01)))], c + Vector((0, -0.05, 0)))
+cams["CAMERA"] = camera("CAMERA", 70, 5.6, [(196, c + Vector((0.20, -0.36, 0.08)), c), (390, c + Vector((0.05, -0.30, 0.03)), c + Vector((0, 0, -0.01)))], Vector((c.x, mn.y + 0.012, c.z)))   # focus on the lens front (v1 focused in front of it: all soft)
 # ---------------- 3 DESIGN: pens
 P3 = Vector((20, 0, 0)); objs = asset("stationery_supplies", P3, (0, 0, 0), size=0.22)
 cup = next(o for o in objs if "pencilcup" in o.name); VL.update(); cmn, cmx = bounds([cup]); cc = (cmn + cmx) / 2
@@ -248,7 +248,8 @@ pour.scale = (0.2, 0.2, 1); pour.location.z = P6.z + 2.0; pour.keyframe_insert("
 pour.location.z = P6.z + 6.5; pour.keyframe_insert("location", frame=fill1 + 10); pour.scale = (0.0, 0.0, 1); pour.keyframe_insert("scale", frame=fill1 + 10)
 rig(P6 + Vector((0, 0, 0.4)), 2.2, e=0.3, top=False, kick=False)
 cams["BASIN"] = camera("BASIN", 45, 4.0, [(bf, P6 + Vector((1.2, -4.4, 1.3)), P6 + Vector((0, 0, 0.2))), (bf + 200, P6 + Vector((0.0, -1.6, 6.4)), P6 + Vector((0, -0.2, 0))),
-                                             (bf + 250, P6 + Vector((0.0, -0.36, 7.4)), P6 + Vector((0, -0.32, 0))), (bl, P6 + Vector((0.0, -0.34, 7.0)), P6 + Vector((0, -0.30, 0)))], P6)
+                                             (bf + 250, P6 + Vector((0.0, -0.40, 9.6)), P6 + Vector((0, -0.36, 0))), (bl, P6 + Vector((0.0, -0.38, 9.2)), P6 + Vector((0, -0.34, 0)))], P6)
+# end height 9.2-9.6 m: the whole rim stays ~100 px inside the top edge and clears the wordmark (v1 at 7 m cropped it)
 
 # ---------------- world, film
 w = bpy.data.worlds.new("void"); S.world = w; w.use_nodes = True; w.node_tree.nodes["Background"].inputs[0].default_value = (0.002, 0.002, 0.0025, 1)
