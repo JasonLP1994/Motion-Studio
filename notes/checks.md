@@ -78,3 +78,10 @@ DO / DON'T lines from corrections. Read before every render.
 - DON'T use a many-segment radial kaleidoscope on weapon footage (user: 'looks a bit shit'). DO use symmetry as a TRANSITION at the END of shots: slow the tail, fold to a single mirror line, then 4 reflections that rotate through the cut, and unwind into the next shot.
 - DON'T stretch or eat into shots with effect transitions (mirror/kaleidoscope); the user prefers the original full-length shots. Keep effects as overlays (lines, TV) on the original timing.
 - DO: put a shallow-focus camera's focus object on the hero's front surface and check one full-size still per shot for sharpness before the full render (liquid v1 camera shot was soft throughout).
+
+## Phillips English YouTube intro / outro (Phillips English content only)
+- DO: End every Phillips English YouTube lesson with the brand outro `phillips-english-intro.mp4` (8 s: "Say it out loud · Every day · PE Phillips English"; Google Drive file id 1KnlT5-yzTeOugJQVhjmegt1sN-0i_DTs). Add it after the last spoken line, with a 0.25 s fade-in.
+- DO: Put the Phillips English intro sting (3–5 s logo reveal, same navy/light-blue look as the outro) on every Phillips English YouTube lesson, placed right after the opening hook, not at frame 0, so viewers hear the topic first.
+- DON'T: Add the intro or the outro to TikToks/Shorts. They keep their own short endings (e.g. "Comment your score", "Full lesson on YouTube").
+- DON'T: Use the Phillips English intro/outro on other brands' or clients' videos (e.g. Phillips Digital).
+- DO: Build long videos in pieces (hook / sting / lesson / outro encoded with the same settings, then joined with the concat demuxer). A single filter graph over a 1440p lesson ran out of memory.
