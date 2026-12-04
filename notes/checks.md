@@ -81,7 +81,7 @@ DO / DON'T lines from corrections. Read before every render.
 
 ## Phillips English YouTube intro / outro (Phillips English content only)
 - DO: End every Phillips English YouTube lesson with the brand outro `phillips-english-intro.mp4` (8 s: "Say it out loud · Every day · PE Phillips English"; Google Drive file id 1KnlT5-yzTeOugJQVhjmegt1sN-0i_DTs). Add it after the last spoken line, with a 0.25 s fade-in.
-- DO: Put the Phillips English intro sting (3–5 s logo reveal, same navy/light-blue look as the outro) on every Phillips English YouTube lesson, placed right after the opening hook, not at frame 0, so viewers hear the topic first.
+- DO: Put the Phillips English intro sting on every Phillips English YouTube lesson: the `LogoSting` composition (3 s, real logo pieces, whoosh + impact; render with `npx remotion render src/index.ts LogoSting`, then raise audio +3 dB with a -1 dBTP limiter to about -15 LUFS). Scale it to the lesson's resolution and place it placed right after the opening hook, not at frame 0, so viewers hear the topic first.
 - DON'T: Add the intro or the outro to TikToks/Shorts. They keep their own short endings (e.g. "Comment your score", "Full lesson on YouTube").
 - DON'T: Use the Phillips English intro/outro on other brands' or clients' videos (e.g. Phillips Digital).
 - DO: Build long videos in pieces (hook / sting / lesson / outro encoded with the same settings, then joined with the concat demuxer). A single filter graph over a 1440p lesson ran out of memory.
