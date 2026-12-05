@@ -85,3 +85,12 @@ DO / DON'T lines from corrections. Read before every render.
 - DON'T: Add the intro or the outro to TikToks/Shorts. They keep their own short endings (e.g. "Comment your score", "Full lesson on YouTube").
 - DON'T: Use the Phillips English intro/outro on other brands' or clients' videos (e.g. Phillips Digital).
 - DO: Build long videos in pieces (hook / sting / lesson / outro encoded with the same settings, then joined with the concat demuxer). A single filter graph over a 1440p lesson ran out of memory.
+
+## Content workflow: one long video → daily TikToks (Phillips English)
+- DO: Treat each long YouTube lesson as the source for a week or more of daily TikToks. After the long edit, cut as many self-contained TikToks as the content supports, not a fixed number (the "Stop Saying Good" test gave 11 from 8 min).
+- DO: Mine every type of segment: the hook/intro, each taught word or point as its own short (a recurring series with a shared look and "x/8" numbering), comparisons (A vs B), summary/"not interchangeable" sections, and the quiz split into parts.
+- DO: Give series shorts one shared design so viewers recognise them, and give the others their own look based on content. DON'T make every short the same template.
+- DO: Caption with the user's exact words. Cut retakes and slips from picture and captions, and never keep a line that teaches the wrong thing (e.g. the "be careful to use it" slip); put the correct tip on screen instead.
+- DO: End each short with a 1.5–1.8 s hold and a CTA (follow for the series / comment your score / full lesson on YouTube). No Phillips English intro/outro on TikToks.
+- DO: Deliver with a copy-paste TikTok description + 10 hashtags per short, plus a suggested daily posting order that spreads quizzes and series parts out.
+- Filming tip to repeat to the user: record a 2–3 s hook line per segment (e.g. "Stop saying good. Say positive.") and read every quiz option aloud.
