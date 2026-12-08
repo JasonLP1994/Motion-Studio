@@ -95,3 +95,12 @@ DO / DON'T lines from corrections. Read before every render.
 - DO: Deliver with a copy-paste TikTok description + 10 hashtags per short, plus a suggested daily posting order that spreads quizzes and series parts out.
 - Filming tip to repeat to the user: read every quiz option aloud. (Spoken hooks are covered by the user's script.)
 - DO (hooks, from TikTok coach Lana Kearney, @lana.k.social, the user's chosen reference): win the first 3 seconds; test every opener with "Would this stop someone mid-scroll?" before any polish. Use clear, benefit-led or curiosity-led hooks, e.g. "Here's what I wish I knew before…", "If you're struggling with X, try this…", "Let's talk about the biggest mistake people make when…". The spoken hook is already in the user's script: do NOT ask for or suggest spoken hook lines. Only write the on-screen TEXT hook (3–7 words, in one of these formats) for each TikTok. Talk to one learner; no trend-chasing; stay on natural, professional English. Deliver a copy-paste on-screen text hook with every TikTok description.
+
+## YouTube description sign-off (Phillips English)
+End every Phillips English YouTube description (including Shorts) with:
+```
+🌐 Lessons and courses: www.phillipsenglish.com
+📱 TikTok: @phillipsenglish
+📸 Instagram: @phillipsenglishclub
+```
+(Instagram handle read from a cropped screenshot. Confirm with Jason if unsure.)
