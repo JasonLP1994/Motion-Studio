@@ -104,3 +104,7 @@ End every Phillips English YouTube description (including Shorts) with:
 📸 Instagram: @phillipsenglishclub
 ```
 (Instagram handle read from a cropped screenshot. Confirm with Jason if unsure.)
+
+## Music and sound by content type
+- **Motivational / speech videos:** emotional piano or piano-and-strings only (e.g. Mixkit #22 "Piano Reflections" for calm, #31 "Dreaming Big" for uplifting; line the build-up with the ending). No UI blips, chimes, pops or whooshes. Keep music about 18–21 dB under the voice.
+- **Upbeat vocab / IRL videos:** light groove beds and soft UI sounds are OK.
