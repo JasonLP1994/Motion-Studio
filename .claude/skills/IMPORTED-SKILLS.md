@@ -48,6 +48,8 @@ The upstream docs sometimes refer to packages or scripts not installed in this w
 
 ## Custom skill
 
+- `.claude/skills/youtube-editing-pro/`: house editing playbook written for Phillips English (2026-12-13) from a study of social-media-skills/video-editing-skill (MIT), jakeschincariol/youtube-agent-skill (MIT), kurbaitaev/ghost-editor (MIT), wrg32786/aigent-talking-head (Apache-2.0), and, for ideas only with no text copied, appariciojunior/video-editor-skills (CC BY-NC 4.0) and linuxmatters/jivetalking (GPL-3.0). Rewritten in our own words; see its `SOURCES.md`. Includes `scripts/voice_chain.py` (ffmpeg only).
+
 - `.claude/skills/longform-to-shorts/SKILL.md`: Motion Studio-specific orchestration designed for Phillips English. Takes existing long-form recordings, selects four genuine teaching moments, re-edits them to 9:16 while preserving exact meaning, chooses visuals based on each video's art direction, and produces versioned MP4 deliverables.
 
 ## Priority and compatibility
