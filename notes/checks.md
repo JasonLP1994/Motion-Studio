@@ -108,3 +108,9 @@ End every Phillips English YouTube description (including Shorts) with:
 ## Music and sound by content type
 - **Motivational / speech videos:** emotional piano or piano-and-strings only (e.g. Mixkit #22 "Piano Reflections" for calm, #31 "Dreaming Big" for uplifting; line the build-up with the ending). No UI blips, chimes, pops or whooshes. Keep music about 18–21 dB under the voice.
 - **Upbeat vocab / IRL videos:** light groove beds and soft UI sounds are OK.
+
+## Quizzes
+- DO: Give viewers thinking time before every quiz answer. Jason answers straight after the question, so insert a 3 s hold before each answer: freeze + blur the last frame, keep the question on screen, comic 3-2-1 countdown with ticks, then the answer with a "correct" sound. Same in the quiz TikTok.
+
+## Quality
+- DO: Keep maximum quality. When the source is 4K, deliver the YouTube master in 4K (3840×2160, CRF 15) and a separate under-400 MB 1440p copy for sending in chat; TikToks from 4K crops at 1080×1920.
