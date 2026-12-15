@@ -1,0 +1,165 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:SE;src:url(fonts/special-elite-latin-400-normal.woff2)}
+@font-face{font-family:CP;src:url(fonts/courier-prime-latin-400-normal.woff2);font-weight:400}
+@font-face{font-family:CP;src:url(fonts/courier-prime-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:L;src:url(fonts/lexend-latin-700-normal.woff2);font-weight:700}
+html,body{margin:0;background:transparent;overflow:hidden}
+*{box-sizing:border-box}
+.abs{position:absolute}
+.cv{position:absolute;overflow:hidden}
+#ov{left:0;top:0;width:1920px;height:1080px}
+#panel{left:0;top:1080px;width:980px;height:700px}
+#papers{left:1000px;top:1080px;width:900px;height:430px}
+.paper{position:absolute;top:0;width:285px;height:423px}
+/* panel */
+#pbg{position:absolute;inset:10px;background:#E9DFC6;border-radius:6px;box-shadow:0 10px 30px rgba(0,0,0,.6);
+ background-image:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.35),transparent 60%),radial-gradient(ellipse at 80% 90%,rgba(120,90,40,.25),transparent 55%),repeating-linear-gradient(0deg,rgba(0,0,0,.025) 0 2px,transparent 2px 5px)}
+#ptab{position:absolute;left:40px;top:-2px;width:300px;height:46px;background:#D9C9A3;border-radius:10px 10px 0 0}
+.hdr{position:absolute;left:46px;top:40px;right:46px;display:flex;justify-content:space-between;align-items:baseline;border-bottom:3px solid #2B2622;padding-bottom:10px}
+.hdr .a{font:400 30px SE;color:#2B2622;letter-spacing:.06em}
+.hdr .b{font:400 54px SE;color:#B3121C}
+.view{position:absolute;inset:0;display:none}
+.ty{font:700 40px/1.35 CP;color:#1F1B18}
+.ty .r{color:#B3121C}
+.ln{position:absolute;left:56px;right:56px}
+.stamp{position:absolute;white-space:nowrap;font:400 40px SE;color:#B3121C;border:6px solid #B3121C;border-radius:10px;padding:2px 18px;transform:rotate(-12deg);opacity:.9;mix-blend-mode:multiply;letter-spacing:.05em}
+.tag{display:inline-block;font:700 34px CP;color:#E9DFC6;background:#B3121C;padding:2px 14px;border-radius:6px;margin-left:10px}
+.dots{display:inline-flex;gap:10px;margin-left:16px;vertical-align:middle}
+.dots i{width:24px;height:24px;border-radius:50%;background:#B3121C;display:inline-block}
+/* papers */
+.pp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.pw{font:700 52px CP;color:#1E1A17}
+.pi{font:400 64px SE;color:#9E1018;margin-top:12px}
+.pst{position:absolute;left:30px;top:150px;font:400 40px SE;color:#B3121C;border:5px solid #B3121C;border-radius:8px;padding:4px 10px;transform:rotate(-16deg);mix-blend-mode:multiply}
+/* overlay */
+#cap{position:absolute;left:210px;top:958px;width:1500px;text-align:center}
+#capt{display:inline-block;font:700 40px/1.25 CP;color:#F2ECE0;background:rgba(8,8,8,.85);padding:10px 26px 12px;border-left:6px solid #B3121C}
+.card{position:absolute;font:400 34px SE;color:#F2ECE0;background:rgba(10,10,10,.82);border:2px solid rgba(242,236,224,.5);padding:16px 26px}
+#banner{position:absolute;left:740px;top:770px;width:1110px;text-align:center;font:400 52px/1.1 SE;color:#F2ECE0;background:#0D0D0D;border-top:4px solid #B3121C;border-bottom:4px solid #B3121C;padding:18px 20px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+#banner small{display:block;font:400 28px SE;color:#B3121C;letter-spacing:.2em;margin-bottom:6px}
+#lt{position:absolute;left:70px;top:770px}
+#chap{position:absolute;left:900px;top:300px;width:960px;text-align:center;display:none}
+#chap .k{font:400 34px SE;color:#B3121C;letter-spacing:.3em}
+#chap .t{font:400 76px/1.05 SE;color:#F2ECE0;margin-top:10px;text-shadow:0 4px 18px rgba(0,0,0,.8)}
+#closed{position:absolute;left:820px;top:330px;font:400 150px SE;color:#C3141F;border:14px solid #C3141F;border-radius:20px;padding:6px 40px;transform:rotate(-10deg);display:none;text-shadow:0 0 1px #000}
+#cd{position:absolute;left:1230px;top:200px;width:380px;height:380px;border-radius:50%;border:10px solid #B3121C;background:rgba(10,10,10,.88);display:none;align-items:center;justify-content:center;flex-direction:column}
+#cd .n{font:400 200px/1 SE;color:#F2ECE0}
+#cd .s{font:400 34px SE;color:#B3121C;letter-spacing:.2em}
+</style></head><body>
+<div id="ov" class="cv">
+ <div id="banner"><small>TODAY'S INVESTIGATION</small>THE MYSTERIOUS CASE OF<br>THE EXTRA SYLLABLE</div>
+ <div id="lt" style="display:flex;flex-direction:column;align-items:flex-start"><div class="card" style="font-size:44px;border-left:8px solid #B3121C">DET. JASON PHILLIPS</div><div class="card" style="position:relative;margin-top:6px;font-size:26px;background:#B3121C;border:none;padding:8px 18px">PHILLIPS ENGLISH · PRONUNCIATION DIVISION</div></div>
+ <div id="chap"><div class="k" id="chk"></div><div class="t" id="cht"></div></div>
+ <div id="closed">CASE CLOSED</div>
+ <div id="cd"><div class="n" id="cdn">5</div><div class="s">THINK...</div></div>
+ <div id="cap"><div id="capt"></div></div>
+</div>
+<div id="panel" class="cv"><div id="pbg"></div><div id="ptab"></div><div id="views"></div></div>
+<div id="papers" class="cv"><div class="paper" id="P0" style="left:0"></div><div class="paper" id="P1" style="left:305px"></div><div class="paper" id="P2" style="left:610px"></div></div>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),D=window.DATA,C=D.C,SC=D.SC;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.6;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const fix=s=>s.replace(/'/g,'’');
+// typewriter reveal: number of chars shown
+function tw(el,t,t0,cps=38){const full=el.dataset.full||(el.dataset.full=el.innerHTML);const k=Math.floor((t-t0)*cps);if(t<t0){el.style.opacity=0;return}el.style.opacity=1;
+ const txt=full.replace(/<[^>]+>/g,'');if(k>=txt.length){el.innerHTML=full;return}
+ // walk html, keep tags
+ let out='',c=0,i=0;while(i<full.length&&c<k){if(full[i]=='<'){const j=full.indexOf('>',i);out+=full.slice(i,j+1);i=j+1}else{out+=full[i];i++;c++}}
+ el.innerHTML=out+'<span style="opacity:.6">▌</span>'}
+function stamp(el,t,t0,base='rotate(-12deg)'){const x=t-t0;if(x<0){el.style.opacity=0;return}const k=cl(x/0.18);el.style.opacity=0.9*cl(x/0.05);el.style.transform=`${base} scale(${1.9-0.9*k})`}
+function rise(el,t,t0){const k=eo((t-t0)/0.4);el.style.opacity=t<t0?0:k;el.style.transform=`translateY(${(1-k)*16}px)`}
+// ---------- panel views ----------
+const V=[];
+const P=(id,t0,t1,a,b,html,steps)=>V.push({id,t0,t1,a,b,html,steps});
+const L=(top,html,cls='ty')=>{let st='';const m=cls.match(/^(.*?)" style="(.*)$/);if(m){cls=m[1];st=m[2]}return `<div class="ln ${cls}" style="top:${top}px;${st}">${html}</div>`};
+P('t',SC[0]-0.2,C.d0-0.2,'CASE FILE 01','/t/',
+ L(140,'Exhibit A: <b>watched</b>','ty s1')+L(200,'= /wɒtʃt/ <span class="r">✓</span>','ty s2')+`<div class="stamp s3" style="left:560px;top:160px">NOT "watch-id"</div>`+
+ L(300,'<b>RULE:</b> verb ends in a <span class="r">voiceless</span> sound<br>(not t) &#8594; <span class="r">-ed = /t/</span>','ty s4')+
+ L(430,'watch &#8594; watch<span class="r">ed</span> &nbsp; work &#8594; work<span class="r">ed</span>','ty s5')+L(490,'help &#8594; help<span class="r">ed</span> &nbsp;&nbsp; laugh &#8594; laugh<span class="r">ed</span>','ty s6')+
+ L(570,'"I <span class="r">worked</span> late and <span class="r">watched</span> a film."','ty s7" style="font-size:36px')+`<div class="stamp s8" style="left:520px;top:620px;font-size:34px">NO EXTRA SYLLABLE</div>`,
+ [['.s1',C.t1,'tw'],['.s2',C.t1b+0.3,'tw'],['.s3',C.t1c,'st'],['.s4',C.trule,'tw'],['.s5',C.e1,'tw'],['.s6',C.e3,'tw'],['.s7',C.tsent+0.6,'tw'],['.s8',C.noext,'st']]);
+P('d',C.d0-0.2,SC[1]-0.2,'CASE FILE 02','/d/',
+ L(140,'Exhibit B: <b>played</b> = /pleɪd/ <span class="r">✓</span>','ty s1')+`<div class="stamp s2" style="left:640px;top:100px">NOT "play-id"</div>`+
+ L(230,'<b>RULE:</b> verb ends in a <span class="r">voiced</span> sound<br>(not d) &#8594; <span class="r">-ed = /d/</span>','ty s3')+
+ L(360,'voiced = your vocal cords <span class="r">vibrate</span>','ty s4')+
+ `<div class="ln s5" style="top:430px;display:flex;gap:40px"><div class="ty" id="ssst">"sss" &#8594; no buzz</div><div class="ty" id="zzzt">"zzz" &#8594; <span class="r">buzz! 〰</span></div></div>`+
+ L(510,'play&#8594;play<span class="r">ed</span> &nbsp;call&#8594;call<span class="r">ed</span>','ty s6')+L(565,'clean&#8594;clean<span class="r">ed</span> &nbsp;enjoy&#8594;enjoy<span class="r">ed</span>','ty s7')+
+ L(625,'"I <span class="r">called</span> the client and <span class="r">explained</span>."','ty s8" style="font-size:32px')+`<div class="stamp s9" style="left:600px;top:350px;font-size:34px">2 DOWN · 1 TO GO</div>`,
+ [['.s1',C.d1,'tw'],['.s2',C.d1c,'st'],['.s3',C.dvd,'tw'],['.s4',C.vmean,'tw'],['#ssst',C.sss,'tw'],['#zzzt',C.zzz,'tw'],['.s6',C.f1,'tw'],['.s7',C.f3,'tw'],['.s8',C.dsent+0.6,'tw'],['.s9',C.down,'st']]);
+P('id',SC[1]-0.2,C.sp-0.2,'CASE FILE 03','/ɪd/',
+ L(140,'The extra syllable: <span class="r">+1</span>','ty s1')+L(200,'<b>RULE:</b> verb ends in <span class="r">/t/</span> or <span class="r">/d/</span><br>&#8594; <span class="r">-ed = /ɪd/</span>','ty s2')+
+ L(320,'want<span class="dots c1"><i></i></span> &#8594; want<span class="r">ed</span><span class="dots c2"><i></i><i></i></span>','ty s3')+
+ L(385,'need &#8594; need<span class="r">ed</span>','ty s4')+L(450,'start &#8594; start<span class="r">ed</span>','ty s5')+
+ L(515,'decide<span class="dots c3"><i></i><i></i></span> &#8594; decid<span class="r">ed</span><span class="dots c4"><i></i><i></i><i></i></span>','ty s6')+
+ L(600,'"I <span class="r">needed</span> some information, so I <span class="r">contacted</span> the manager."','ty s7" style="font-size:30px')+`<div class="stamp s8" style="left:640px;top:130px;font-size:34px">VALID REASON</div>`,
+ [['.s1',C.iadds,'tw'],['.s2',C.irule,'tw'],['.s3',C.g1,'tw'],['.c1',C.c1,'pop'],['.c2',C.c2,'pop'],['.s4',C.g2,'tw'],['.s5',C.g3,'tw'],['.s6',C.g4,'tw'],['.c3',C.c3,'pop'],['.c4',C.c4,'pop'],['.s7',C.isent+0.5,'tw'],['.s8',C.valid,'st']]);
+P('sp',C.sp-0.2,C.rule-0.2,'NEW EVIDENCE','SOUNDS',
+ L(140,'Sounds, <span class="r">not</span> spelling.','ty s1')+L(230,'lik<span style="opacity:.35">e</span> &#8594; last sound <span class="r">/k/</span> (voiceless)','ty s2')+L(295,'&#8594; lik<span class="r">ed</span> = <span class="r">/t/</span>','ty s3')+
+ L(400,'live &#8594; last sound <span class="r">/v/</span> (voiced)','ty s4')+L(465,'&#8594; liv<span class="r">ed</span> = <span class="r">/d/</span>','ty s5')+L(570,'Same spelling. Different sound.','ty s6'),
+ [['.s1',C.sp,'tw'],['.s2',C.like,'tw'],['.s3',C.liked,'tw'],['.s4',C.live,'tw'],['.s5',C.lived,'tw'],['.s6',C.same,'tw']]);
+P('rule',C.rule-0.2,SC[2]-0.2,'THE COMPLETE RULE','3 RULES',
+ L(160,'1. ends in /t/ or /d/ &#8594; <span class="r">/ɪd/</span>','ty s1')+L(260,'2. other voiceless sound &#8594; <span class="r">/t/</span>','ty s2')+L(360,'3. other voiced sound &#8594; <span class="r">/d/</span>','ty s3')+`<div class="stamp s4" style="left:520px;top:480px">THAT'S ALL</div>`,
+ [['.s1',C.r1,'tw'],['.s2',C.r2,'tw'],['.s3',C.r3,'tw'],['.s4',C.rall,'st']]);
+const Q=[['helped','/t/'],['called','/d/'],['decided','/ɪd/'],['watched','/t/'],['cleaned','/d/'],['invited','/ɪd/']];
+P('quiz',SC[2]-0.2,C.final-0.2,'INTERROGATION','/t/ /d/ /ɪd/ ?',
+ Q.map(([w,a],i)=>`<div class="ln ty q${i}" style="top:${140+i*82}px;font-size:46px">${i+1}. ${w}<span class="tag a${i}">${a}</span></div>`).join('')+`<div class="stamp sc" style="left:600px;top:420px">?/6</div>`,
+ Q.map((q,i)=>[`.q${i}`,C['w'+(i+1)]-0.1,'rise']).concat(Q.map((q,i)=>[`.a${i}`,i==4?C.a5+0.6:(i==5?C.a6+0.6:C['a'+(i+1)]+0.7),'st0'])).concat([['.sc',C.score,'st']]));
+const B=[['arrived','/d/'],['checked','/t/'],['started','/ɪd/'],['called','/d/'],['finished','/t/'],['needed','/ɪd/']];
+P('sent',C.final-0.2,SC[3]-0.2,'FINAL EVIDENCE','3 IN 1',
+ L(140,'"I <b>arrived</b> at the office, <b>checked</b> my emails and <b>started</b> work. I <b>called</b> a client, <b>finished</b> a report and <b>needed</b> a coffee."','ty s1')+
+ `<div class="ln" style="top:390px;display:flex;flex-wrap:wrap;gap:14px 26px">`+B.map(([w,a],i)=>`<div class="ty b${i}" style="font-size:38px">${w}<span class="tag">${a}</span></div>`).join('')+`</div>`,
+ [['.s1',C.read,'tw2']].concat(B.map((b,i)=>[`.b${i}`,C['b'+(i+1)],'rise'])));
+V.forEach(v=>{const e=document.createElement('div');e.className='view';e.innerHTML=`<div class="hdr"><div class="a">${v.a}</div><div class="b">${v.b}</div></div>`+v.html;$('#views').appendChild(e);v.el=e;v.steps=v.steps.map(([s,t,k])=>[[...e.querySelectorAll(s)],t,k])});
+// ---------- papers ----------
+const PAP=[ // [t0, [ [word,ipa,stamp] x3 ]]
+ [0,[['WORKED','',''],['',''],['','']]],
+ [C.h2,[['WORKED',''],['WATCHED',''],['','']]],
+ [C.h3,[['WORKED',''],['WATCHED',''],['PLAYED','']]],
+ [C.wid,[['WORKED','','work-id?'],['WATCHED','',''],['PLAYED','','']]],
+ [C.wid2,[['WORKED','','work-id?'],['WATCHED','','watch-id?'],['PLAYED','','']]],
+ [C.wid3,[['WORKED','','work-id?'],['WATCHED','','watch-id?'],['PLAYED','','play-id?']]],
+ [C.sus,[['SUSPECT 1',''],['SUSPECT 2',''],['SUSPECT 3','']]],
+ [C.st,[['SUSPECT 1','/t/'],['SUSPECT 2',''],['SUSPECT 3','']]],
+ [C.sd,[['SUSPECT 1','/t/'],['SUSPECT 2','/d/'],['SUSPECT 3','']]],
+ [C.sid,[['SUSPECT 1','/t/'],['SUSPECT 2','/d/'],['SUSPECT 3','/ɪd/']]],
+ [SC[3]-0.1,[['',''],['',''],['','']]],
+ [C.o1,[['WORKED',''],['',''],['','']]],[C.o2,[['WORKED','/t/'],['',''],['','']]],[C.o3,[['WORKED','/t/'],['PLAYED',''],['','']]],[C.o4,[['WORKED','/t/'],['PLAYED','/d/'],['','']]],
+ [C.o5,[['WORKED','/t/'],['PLAYED','/d/'],['WANTED','']]],[C.o6,[['WORKED','/t/'],['PLAYED','/d/'],['WANTED','/ɪd/']]]];
+const pkey=[null,null,null];
+function papers(t){let cur=null,ct=0;PAP.forEach(([t0,s])=>{if(t>=t0){cur=s;ct=t0}});
+ [0,1,2].forEach(i=>{const el=$('#P'+i);const [w,ipa,st]=cur?cur[i]:['',''];
+  // find when each part first appeared (scan PAP backwards for continuity)
+  let wt=0,it=0,stt=0;for(const [t0,s] of PAP){if(t0>t)break;const x=s[i];if(x[0]!==w)wt=null;else if(wt===null)wt=t0;if((x[1]||'')!==(ipa||''))it=null;else if(it===null)it=t0;if((x[2]||'')!==(st||''))stt=null;else if(stt===null)stt=t0}
+  const key=(w||'')+'|'+(ipa||'')+'|'+(st||'');if(pkey[i]!==key){pkey[i]=key;el.innerHTML=`<div class="pp"><div class="pw">${w||''}</div><div class="pi">${ipa||''}</div></div>`+(st?`<div class="pst">${st} ✗</div>`:'')}
+  el.querySelector('.pw').style.opacity=eo((t-(wt||0))/0.25);el.querySelector('.pi').style.opacity=eo((t-(it||0))/0.25);
+  const s=el.querySelector('.pst');if(s){const a=t-(stt||0);const kk=cl(a/0.18);s.style.transform=`rotate(-16deg) scale(${1.8-0.8*kk})`;s.style.opacity=cl(a/0.05)}})}
+const capt=$('#capt');let cur=-1;
+window.ready=(async()=>{for(const f of['40px SE','700 40px CP','700 40px L'])await document.fonts.load(f);await document.fonts.ready})();
+const CH=[[SC[0],'CASE FILE 01','THE /t/ SOUND'],[C.d0,'CASE FILE 02','THE /d/ SOUND'],[SC[1],'CASE FILE 03','THE EXTRA SYLLABLE'],[SC[2],'THE INTERROGATION','TIME TO TALK'],[SC[3],'THE ORIGINAL EVIDENCE','CASE REVIEW']];
+window.renderAt=t=>{
+ let ch=null;CH.forEach(c=>{if(t>=c[0]-0.1&&t<c[0]+2.2)ch=c});
+ // panel
+ let act=null;if(!ch)V.forEach(v=>{if(t>=v.t0&&t<v.t1)act=v});
+ V.forEach(v=>v.el.style.display=v===act?'block':'none');
+ if(act){const a=t-act.t0;act.el.style.opacity=eo(a/0.3);
+  act.steps.forEach(([els,t0,k])=>els.forEach(e=>{if(k==='tw')tw(e,t,t0);else if(k==='tw2')tw(e,t,t0,30);else if(k==='st')stamp(e,t,t0);else if(k==='st0')stamp(e,t,t0,'rotate(0deg)');else if(k==='pop'){const kk=back((t-t0)/0.3);e.style.opacity=t<t0?0:1;e.style.transform=`scale(${cl(kk,0,1.3)})`}else rise(e,t,t0)}))}
+ window.PANEL_ON=!!act;$('#panel').style.opacity=act?1:0;
+ papers(t);
+ // captions
+ let ci=-1;D.caps.forEach((g,i)=>{const s=g[0].s-0.08,n=D.caps[i+1],e=n?n[0].s-0.08:g[g.length-1].e+0.6;if(t>=s&&t<e)ci=i});
+ if(ci!==cur){cur=ci;capt.innerHTML='';if(ci>=0)D.caps[ci].forEach(w=>{const s=document.createElement('span');s.textContent=fix(w.w)+' ';capt.appendChild(s)})}
+ $('#cap').style.display=ci<0?'none':'block';if(ci>=0){const g=D.caps[ci];[...capt.children].forEach((s,j)=>{s.style.color=(t>=g[j].s-0.03&&t<g[j].e+0.05)?'#E0333D':'#F2ECE0'})}
+ // banner
+ const bn=$('#banner');const ba=t-C.case,bb=t-(C.hello+0.2);bn.style.display=(ba>0&&bb<0.4)?'block':'none';if(ba>0){bn.style.opacity=eo(ba/0.4)*(1-cl(bb/0.4));bn.style.transform=`scaleY(${eo(ba/0.3)})`}
+ const lt=$('#lt');const la=t-C.jason,lb=t-(C.jason+4);lt.style.display=(la>0&&lb<0.4)?'block':'none';if(la>0){lt.style.opacity=(1-cl(lb/0.4));lt.style.transform=`translateX(${(1-eo(la/0.4))*-200}px)`}
+ // chapter flashes
+ const chp=$('#chap');
+ if(ch){chp.style.display='block';const a=t-ch[0];$('#chk').textContent=ch[1];$('#cht').dataset.full=ch[2];tw($('#cht'),t,ch[0]+0.2,22);chp.style.opacity=eo(a/0.2)*(1-cl((a-1.8)/0.4))}else chp.style.display='none';
+ window.CHAP_ON=!!ch;
+ const cz=$('#closed');const ca=t-C.closed-2.6;if(ca>0&&t<C.web){cz.style.display='block';const k=cl(ca/0.2);cz.style.transform=`rotate(-10deg) scale(${2-k})`;cz.style.opacity=cl(ca/0.06)*(1-cl((t-(C.web-0.4))/0.4))}else cz.style.display='none';
+ $('#cd').style.display='none';
+};
+window.renderHold=(T,ht)=>{window.renderAt(T);$('#cap').style.display='none';const c=$('#cd');c.style.display='flex';$('#cdn').textContent=5-Math.floor(ht);const f=ht%1;c.style.transform=`scale(${cl(back(f/0.3),0,1.15)})`};
+</script></body></html>

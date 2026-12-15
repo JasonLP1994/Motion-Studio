@@ -114,3 +114,9 @@ End every Phillips English YouTube description (including Shorts) with:
 
 ## Quality
 - DO: Keep maximum quality. When the source is 4K, deliver the YouTube master in 4K (3840×2160, CRF 15) and a separate under-400 MB 1440p copy for sending in chat; TikToks from 4K crops at 1080×1920.
+
+## Delivery and the Content Hub
+- DO: Run edits in a Claude Code session on Jason's Mac (desktop app) so finished files land on his Mac. Save finals into the Google Drive–synced folder `Phillips English Videos/<YYYY-MM-DD> <project>/` (made in his Drive on 2026-12-15), TikToks numbered in posting order.
+- DO: Add every finished project (YouTube title + description with sign-off, each TikTok's text hook + caption, file names) to the Content Hub page: https://claude.ai/artifact/3GfpTbms44RKY5mbekLkSR (source: `pipeline/content-hub.html`; republish to the same URL).
+- DON'T: Rely on the chat for files. The Google Drive connector only uploads files under ~7 MB, so videos must go through the Drive-synced folder.
+- Reusable edit code lives in `pipeline/` (see its README). Start new projects from the closest example.

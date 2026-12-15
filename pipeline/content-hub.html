@@ -1,0 +1,249 @@
+<title>Phillips English content hub</title>
+<meta name="claude:search" content="A content hub for Phillips English videos. Each project lists its YouTube title, description and video file, plus every TikTok in posting order with its on-screen text hook and caption, each with a copy button and a posted tick box. A searchable posting checklist, like a social media content calendar.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1217);--ink:light-dark(#10131a,#e8eaef);--mute:light-dark(#5b6170,#9aa1b1);--line:light-dark(#e3e5ea,#262b35);--card:light-dark(#f7f8fa,#161a21);--red:light-dark(#c1121f,#ff5a63);--blue:light-dark(#0b4f8a,#6fb2ff);--ok:light-dark(#1d7a46,#4fd18b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Literata,Georgia,serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:600;margin:0 0 10px}
+header p{color:var(--mute);margin:0;max-width:62ch}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;align-items:center}
+input[type=search]{flex:1 1 260px;font:16px Literata,Georgia,serif;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:600 14px system-ui,sans-serif;padding:10px 14px;min-height:44px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.proj{border-top:2px solid var(--ink);padding-top:18px;margin-top:34px}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:baseline}
+.ph h2{font-size:clamp(24px,3.2vw,32px);line-height:1.1;margin:0;font-weight:600}
+.meta{font:14px system-ui,sans-serif;color:var(--mute)}
+.prog{height:6px;background:var(--line);border-radius:3px;margin:12px 0 6px;overflow:hidden}.prog i{display:block;height:100%;background:var(--ok)}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:14px}
+.item.done{opacity:.55}
+.it{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap}
+.it h3{margin:0;font-size:19px;line-height:1.25;font-weight:600}
+.tagl{display:inline-block;font:700 12px system-ui,sans-serif;color:#fff;background:var(--red);border-radius:6px;padding:3px 8px;margin-right:8px;vertical-align:2px}
+.tagl.yt{background:var(--red)}.tagl.tt{background:var(--blue)}
+.file{font:13px ui-monospace,Menlo,monospace;color:var(--mute);margin-top:6px;overflow-wrap:anywhere}
+label.posted{display:flex;align-items:center;gap:8px;font:600 14px system-ui,sans-serif;min-height:44px;cursor:pointer}
+label.posted input{width:22px;height:22px;accent-color:var(--ok)}
+.field{margin-top:12px}
+.fl{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.fl span{font:600 13px system-ui,sans-serif;color:var(--mute)}
+.copy{font:600 14px system-ui,sans-serif;min-height:40px;min-width:84px;padding:8px 14px;border-radius:10px;border:1px solid var(--blue);background:transparent;color:var(--blue);cursor:pointer}
+.copy.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.txt{white-space:pre-wrap;font:15px/1.5 system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;max-height:9.5em;overflow:auto}
+.hook{font:600 18px/1.35 system-ui,sans-serif}
+button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
+.empty{color:var(--mute);margin-top:30px}
+</style>
+<header class="band">
+ <h1>Phillips English content hub</h1>
+ <p>Every finished video with its title, caption and text hook, in posting order. Tap Copy, paste into YouTube or TikTok, then tick Posted. The video file names match the downloads from the chat.</p>
+ <div class="bar"><input type="search" id="q" placeholder="Search titles, hooks, captions…" aria-label="Search"><div class="chips" id="f"></div></div>
+</header>
+<main class="band" id="list" style="padding-top:0"></main>
+<script>
+{
+const SIGN="\n\n🌐 Lessons and courses: www.phillipsenglish.com\n📱 TikTok: @phillipsenglish\n📸 Instagram: @phillipsenglishclub";
+const P=[
+{id:"detective",name:"The Mysterious Case of the Extra Syllable (-ed endings)",date:"14 Dec 2026",items:[
+ {k:"yt",title:"YouTube · 6:39",file:"Detective_ED_Endings_YouTube_1440p.mp4",fields:[["Title",`The Mysterious Case of the Extra Syllable | How to Pronounce -ED Endings (/t/, /d/, /ɪd/)`],["Description",`Worked. Watched. Played. Three words, three different endings. If you're saying "work-id", "watch-id" and "play-id", we've got a pronunciation problem. 🕵️ Today we're investigating the mysterious case of the extra syllable: the three ways to pronounce -ED at the end of regular past tense verbs.
+
+🔎 The three suspects:
+• /t/ after voiceless sounds (not t): watched, worked, helped, laughed
+• /d/ after voiced sounds (not d): played, called, cleaned, enjoyed
+• /ɪd/ after /t/ or /d/ (the extra syllable!): wanted, needed, started, decided
+
+💡 Remember: sounds, not spelling. Like → liked /t/, live → lived /d/.
+
+⏱ Chapters
+0:00 The case of the extra syllable
+0:51 Case file 01: the /t/ sound
+1:47 Case file 02: the /d/ sound
+2:52 Case file 03: the /ɪd/ sound
+3:51 Sounds, not spelling
+4:19 The complete rule
+4:32 The interrogation (quiz)
+5:20 The final evidence
+5:52 Case closed
+
+💬 What's your detective score? Tell me in the comments!
+
+📚 More examples and practice in the accompanying article on phillipsenglish.com`+SIGN+`
+
+#learnenglish #englishpronunciation #britishenglish`]]},
+ {k:"tt",title:"TikTok 1",file:"Detective_TikTok_1_Case_of_the_Extra_Syllable.mp4",hook:`Stop saying "work-id"`,cap:`Worked. Watched. Played. Three words, three different endings 🕵️ The mysterious case of the extra syllable starts here. #learnenglish #englishpronunciation #pronunciation #esl #britishenglish #speakenglish #englishtips #englishteacher #detective #phillipsenglish`},
+ {k:"tt",title:"TikTok 2",file:"Detective_TikTok_2_The_T_Sound.mp4",hook:`Case file 01: the /t/ sound`,cap:`"Watched" has ONE syllable, not watch-id ✅ After a voiceless sound, -ed sounds like /t/: watched, worked, helped, laughed. #learnenglish #englishpronunciation #pronunciation #esl #britishenglish #pasttense #englishtips #englishteacher #speakenglish #phillipsenglish`},
+ {k:"tt",title:"TikTok 3",file:"Detective_TikTok_3_The_D_Sound.mp4",hook:`Put your fingers on your throat`,cap:`Case file 02: the /d/ sound 🕵️ After a voiced sound, -ed sounds like /d/: played, called, cleaned, enjoyed. Try the "sss" vs "zzz" test! #learnenglish #englishpronunciation #pronunciation #esl #britishenglish #pasttense #englishtips #englishteacher #speakenglish #phillipsenglish`},
+ {k:"tt",title:"TikTok 4",file:"Detective_TikTok_4_The_ID_Sound.mp4",hook:`When -ed adds a syllable`,cap:`Case file 03: /ɪd/ 🔎 Only after /t/ or /d/: wanted, needed, started, decided. Finally, an extra syllable with a valid reason for existing! #learnenglish #englishpronunciation #pronunciation #esl #britishenglish #pasttense #englishtips #englishteacher #speakenglish #phillipsenglish`},
+ {k:"tt",title:"TikTok 5",file:"Detective_TikTok_5_Sounds_Not_Spelling.mp4",hook:`Why "liked" ends in a T`,cap:`Sounds, not spelling 🕵️ Like → liked /t/. Live → lived /d/. Same written ending, different pronunciation, plus the complete 3-rule summary. #learnenglish #englishpronunciation #pronunciation #esl #britishenglish #englishtips #englishteacher #speakenglish #grammar #phillipsenglish`},
+ {k:"tt",title:"TikTok 6",file:"Detective_TikTok_6_Interrogation_Quiz.mp4",hook:`Can you crack all 6?`,cap:`The interrogation 🔦 /t/, /d/ or /ɪd/? Helped, called, decided, watched, cleaned, invited. Comment your detective score! #englishquiz #learnenglish #englishpronunciation #esl #britishenglish #pronunciation #englishtips #englishteacher #detective #phillipsenglish`},
+ {k:"tt",title:"TikTok 7",file:"Detective_TikTok_7_Final_Evidence.mp4",hook:`3 sounds in one sentence`,cap:`The final evidence 📁 "I arrived, checked my emails and started work…" /d/, /t/ and /ɪd/ all in one sentence. Read it aloud! #learnenglish #englishpronunciation #pronunciation #esl #britishenglish #speakenglish #englishtips #englishteacher #pasttense #phillipsenglish`}]},
+{id:"collocations",name:"Collocations: do vs make",date:"13 Dec 2026",items:[
+ {k:"yt",title:"YouTube · 4:29",file:"Collocations_YouTube_1440p.mp4",fields:[["Title",`Stop Saying "Do a Decision" | Do vs Make & English Collocations`],["Description",`"Do a decision", "do a mistake", "do a crime"? If you use expressions like these, your problem probably isn't grammar: it's collocations. In this lesson you'll learn when to use DO, when to use MAKE, and when neither is right.
+
+📚 In this lesson:
+• DO = tasks, work, activities (do homework, do research, do your best)
+• MAKE = creating, results (make a decision, make a mistake, make progress)
+• Neither! commit a crime, take a photo, ask a question, give a speech
+• "Do university"? study at / graduate from university, do a degree
+
+⏱ Chapters
+0:00 Intro
+0:20 What are collocations?
+0:41 When to use DO
+1:03 When to use MAKE
+1:45 Commit, take, ask, give
+2:25 "Do university"?
+2:58 Quiz
+3:30 How to learn collocations
+
+💬 How many did you get right in the quiz? Tell me in the comments!`+SIGN+`
+
+#learnenglish #collocations #englishgrammar`]]},
+ {k:"tt",title:"TikTok 1",file:"Collocations_TikTok_1_Do_a_Decision_Hook.mp4",hook:`Stop saying "do a decision"`,cap:`Do a decision ❌ do a mistake ❌ do a crime ❌ Your problem isn't grammar, it's collocations. Part 2 tomorrow! #learnenglish #collocations #englishmistakes #esl #englishvocabulary #speakenglish #britishenglish #englishtips #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 2",file:"Collocations_TikTok_2_Do_vs_Make.mp4",hook:`Do or make? Here's the rule`,cap:`DO = tasks & activities (do homework, do research). MAKE = creating & results (make a decision, make progress) ✅ Learn them as complete phrases! #learnenglish #domake #collocations #esl #englishgrammar #englishvocabulary #britishenglish #englishtips #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 3",file:"Collocations_TikTok_3_Commit_Take_Ask_Give.mp4",hook:`When it's not do OR make`,cap:`We don't "do a crime", we COMMIT a crime. Take a photo 📸 ask a question ❓ give a speech 🎤 Every noun has its own verb partner. #learnenglish #collocations #englishvocabulary #esl #englishmistakes #speakenglish #britishenglish #englishtips #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 4",file:"Collocations_TikTok_4_Do_University.mp4",hook:`Can you say "do university"?`,cap:`"I'm studying at university", "I graduated from university" or "I'm doing a degree in engineering" 🎓 It depends what you mean! #learnenglish #collocations #englishvocabulary #esl #university #speakenglish #britishenglish #englishtips #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 5",file:"Collocations_TikTok_5_Quiz.mp4",hook:`Can you get all 5 right?`,cap:`Collocation quiz 🧠 Choose the right verb: ___ a decision, ___ research, ___ a question, ___ a crime, ___ progress. Comment your score! #englishquiz #learnenglish #collocations #esl #englishvocabulary #domake #britishenglish #englishtips #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 6",file:"Collocations_TikTok_6_Study_Tip.mp4",hook:`Learn vocabulary the smart way`,cap:`Don't write "decision". Write "MAKE a decision" ✍️ Learn words with their partners and make your own example sentence. Small change, big difference! #learnenglish #studytips #collocations #esl #englishvocabulary #speakenglish #britishenglish #englishtips #englishteacher #phillipsenglish`}]},
+{id:"superhero",name:"10 superhero idioms",date:"13 Dec 2026",items:[
+ {k:"yt",title:"YouTube · 6:54",file:"Superhero_Idioms_YouTube_1440p.mp4",fields:[["Title",`10 Superhero Idioms for Real English (Avengers: Doomsday Special)`],["Description",`With Avengers: Doomsday on the horizon, let's learn 10 English idioms inspired by superheroes and villains, and you can actually use them at work and in everyday conversation. Stay to the end for the quiz!
+
+📚 The 10 idioms:
+• save the day – solve a problem just before things go wrong
+• come to the rescue – help someone who's in difficulty
+• rise to the occasion – perform well in a challenging situation
+• Achilles heel – someone's particular weakness
+• a trick up your sleeve – a secret plan or advantage
+• a force to be reckoned with – someone too powerful to underestimate
+• fighting a losing battle – continuing when you probably won't succeed
+• against all odds – succeeding when success was very unlikely
+• go down fighting – not giving up, even if you lose
+• the tables have turned – the situation is completely reversed
+
+⏱ Chapters
+0:00 Intro
+0:50 Save the day
+1:16 Come to the rescue
+1:27 Rise to the occasion
+2:03 Achilles heel
+2:38 A trick up your sleeve
+3:03 A force to be reckoned with
+3:41 Fighting a losing battle
+4:02 Against all odds
+4:20 Go down fighting
+4:40 The tables have turned
+5:13 Quiz: how many can you remember?
+5:58 Make idioms part of your English
+
+💬 What's your favourite idiom? Write your own example in the comments!`+SIGN+`
+
+#learnenglish #englishidioms #avengers`]]},
+ {k:"tt",title:"TikTok 1",file:"Superhero_TikTok_1_Save_the_Day.mp4",hook:`Superhero English you'll actually use`,cap:`Idiom 1/10 & 2/10 🦸 "Save the day" and "come to the rescue": what they mean and how to use them in real life. #learnenglish #englishidioms #idioms #esl #englishvocabulary #avengers #superhero #britishenglish #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 2",file:"Superhero_TikTok_2_Rise_to_the_Occasion.mp4",hook:`Use this idiom at work`,cap:`Idiom 3/10 💪 "Rise to the occasion" means to perform well when things get tough. Perfect for professional English! #learnenglish #businessenglish #englishidioms #idioms #esl #englishvocabulary #avengers #superhero #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 3",file:"Superhero_TikTok_3_Achilles_Heel.mp4",hook:`Every hero has a weakness`,cap:`Idiom 4/10 🎯 Your "Achilles heel" is your particular weakness. Mine? Remembering passwords 😅 What's yours? #learnenglish #englishidioms #idioms #esl #englishvocabulary #avengers #villain #britishenglish #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 4",file:"Superhero_TikTok_4_Trick_Up_Your_Sleeve.mp4",hook:`What does this idiom really mean?`,cap:`Idiom 5/10 🃏 "A trick up your sleeve" means a secret plan or advantage nobody knows about. #learnenglish #englishidioms #idioms #esl #businessenglish #englishvocabulary #avengers #villain #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 5",file:"Superhero_TikTok_5_Force_to_Be_Reckoned_With.mp4",hook:`Describe someone powerful like a native`,cap:`Idiom 6/10 ⚡ "A force to be reckoned with" means someone so powerful you can't underestimate them. #learnenglish #englishidioms #idioms #esl #englishvocabulary #avengers #doctordoom #britishenglish #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 6",file:"Superhero_TikTok_6_Losing_Battle_vs_Against_All_Odds.mp4",hook:`Two idioms people mix up`,cap:`Idioms 7 & 8/10 ⚔️ "Fighting a losing battle" vs "against all odds", like my inbox: delete 10, receive 12 📧 #learnenglish #englishidioms #idioms #esl #englishvocabulary #avengers #superhero #britishenglish #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 7",file:"Superhero_TikTok_7_Go_Down_Fighting.mp4",hook:`Never give up, in English`,cap:`Idiom 9/10 🤺 "Go down fighting" means you don't give up, even if you lose. Not the same as fighting a losing battle! #learnenglish #englishidioms #idioms #esl #englishvocabulary #avengers #superhero #motivation #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 8",file:"Superhero_TikTok_8_Tables_Have_Turned.mp4",hook:`The idiom for a plot twist`,cap:`Idiom 10/10 🔄 "The tables have turned" means the situation is completely reversed. #learnenglish #englishidioms #idioms #esl #businessenglish #englishvocabulary #avengers #superhero #englishteacher #phillipsenglish`},
+ {k:"tt",title:"TikTok 9",file:"Superhero_TikTok_9_Quiz.mp4",hook:`Can you get all 3 right?`,cap:`Superhero idiom quiz 🧠 Pause, think, then check your answers. Comment your score! #englishquiz #learnenglish #englishidioms #idioms #esl #englishvocabulary #avengers #superhero #englishteacher #phillipsenglish`}]},
+{id:"ing",name:"The -ing rule (preposition + verb-ing)",date:"9 Dec 2026",items:[
+ {k:"yt",title:"YouTube · 2:20",file:"ING_Rule_YouTube.mp4",fields:[["Title",`Stop Making These 3 English Mistakes | One Simple -ing Rule (+ the Email Trap)`],["Description",`Do you say "before submit", "after finish" or "without check"? In over 13 years of teaching English, I've heard these mistakes countless times, and one simple rule fixes all three.
+
+📝 The rule: when a verb comes directly after a preposition, we normally use the -ing form.
+• before submit ❌ → before submitting ✅
+• after finish ❌ → after finishing ✅
+• without check ❌ → without checking ✅
+
+📧 The email trap:
+• I'm looking forward to meet you ❌
+• I'm looking forward to meeting you ✅ ("to" is a preposition here)
+• I want to meet you ✅ ("to" introduces an infinitive here)
+
+💬 Your turn: write your own example in the comments, for example "Before ___ing, I …"`+SIGN+`
+
+#learnenglish #englishgrammar #businessenglish`]]},
+ {k:"tt",title:"TikTok 1",file:"ING_Rule_TikTok_1_Three_Mistakes.mp4",hook:`Stop saying "before submit"`,cap:`Before submit ❌ before submitting ✅ One simple rule fixes all three: when a verb comes directly after a preposition, use the -ing form 📝 Before leaving, after finishing, without checking. Write your own example below! 👇 #learnenglish #englishgrammar #esl #englishtips #grammar #speakenglish #englishteacher #businessenglish #britishenglish #phillipsenglish`},
+ {k:"tt",title:"TikTok 2",file:"ING_Rule_TikTok_2_Email_Trap.mp4",hook:`The email mistake everyone makes`,cap:`"I'm looking forward to meet you" ❌ "I'm looking forward to meeting you" ✅ In this expression, "to" is a preposition, so the verb takes -ing. But "I want to meet you" is correct, because there "to" introduces an infinitive. Same word, different function 📧 #businessenglish #learnenglish #englishgrammar #emailtips #esl #professionalenglish #englishtips #grammar #englishteacher #phillipsenglish`}]},
+{id:"mistakes",name:"Mistakes = progress (motivation)",date:"9 Dec 2026",items:[
+ {k:"yt",title:"YouTube Short (use TikTok 1)",file:"Mistakes_TikTok_1_Full.mp4",fields:[["Title",`Don't Be Afraid of Making Mistakes in English | Aim for Progress, Not Perfection`],["Description",`Afraid of making mistakes in English? You're probably slowing down your own progress.
+
+After more than 13 years of teaching English, I've noticed something: the students who improve the most aren't the most talented. They're the ones who aren't afraid to get things wrong.
+
+✅ Speak more
+✅ Make mistakes
+✅ Accept corrections
+✅ Try again
+
+💬 What's one English mistake you used to make? Tell me in the comments!`+SIGN+`
+
+#learnenglish #englishspeaking #fluency #shorts`]]},
+ {k:"tt",title:"TikTok 1",file:"Mistakes_TikTok_1_Full.mp4",hook:`Why mistakes make your English better`,cap:`Afraid of making mistakes in English? That fear is slowing you down 🛑 Every mistake is a chance for a correction, and every correction brings you closer to fluency ✅ Don't aim for perfection, aim for progress. #learnenglish #englishspeaking #speakenglish #esl #englishteacher #englishtips #fluency #confidence #britishenglish #phillipsenglish`},
+ {k:"tt",title:"TikTok 2",file:"Mistakes_TikTok_2_Progress.mp4",hook:`Stop aiming for perfect English`,cap:`Speak more. Make mistakes. Accept corrections. Try again ✅ A mistake isn't evidence that you're failing, it's evidence that you're trying. The more mistakes, the better! 📝 #learnenglish #speakenglish #esl #englishspeaking #englishmotivation #fluency #confidence #englishteacher #studyenglish #phillipsenglish`}]},
+{id:"walk",name:"Slow English walk",date:"9 Dec 2026",items:[
+ {k:"yt",title:"YouTube Short (use the TikTok)",file:"Slow_English_Walk_TikTok.mp4",fields:[["Title",`Slow English Walk: 7 Everyday Words You'll See in the UK 🇬🇧`],["Description",`Come for a slow English walk with me! On my way to pick up my glasses, I show you 7 everyday words you'll actually see on a British street.
+
+📚 Words in this video:
+• seagull – a big white and grey bird that lives near the sea
+• zebra crossing – black and white stripes where people cross the road
+• car park – an area where you leave your car (US: parking lot)
+• parking space – a place for one car
+• trolley – you push it and put your shopping in it (US: shopping cart)
+• train – it carries people on a railway
+• ATM – a machine where you take out cash (UK also: cash machine)
+
+💬 Which word was new for you? Tell me in the comments!
+
+I'm Jason from Phillips English. I've been teaching English for 14 years. Subscribe for slow English and real-life vocabulary every week.`+SIGN+`
+
+#slowenglish #learnenglish #englishvocabulary #shorts`]]},
+ {k:"tt",title:"TikTok",file:"Slow_English_Walk_TikTok.mp4",hook:`7 English words from my walk`,cap:`Come for a slow English walk with me 🚶‍♂️ Learn 7 everyday words you'll actually see in the UK: seagull, zebra crossing, car park, parking space, trolley, train and ATM. Which one was new for you? 👇 #slowenglish #learnenglish #englishvocabulary #britishenglish #esl #englishlistening #ukvsus #reallifeenglish #englishteacher #phillipsenglish`}]},
+{id:"slowmotivation",name:"Slow motivation",date:"8 Dec 2026",items:[
+ {k:"yt",title:"YouTube Short (use TikTok 1)",file:"Slow_Motivation_TikTok_1_Full.mp4",fields:[["Title",`Not Every Day Needs to Be Productive | Slow English Motivation`],["Description",`Feeling under the weather? This one's for you. 🌙
+
+Today I'm feeling absolutely terrible, so here's a little slow motivation in slow, clear British English. Read along as I speak, and pick up some useful everyday vocabulary.
+
+📚 New words in this video:
+• submit your resignation – to formally quit your job (here it's a joke: my body has stopped working!)
+• look after – to take care of someone or something
+• erase – to remove something completely
+• under the weather – feeling a bit ill
+• guilty – the bad feeling that you did something wrong
+• recover – to get better after being ill or tired
+
+💬 Practise in the comments: write one sentence using "under the weather" or "look after".
+
+I'm Jason from Phillips English. I've been teaching English for 14 years. Subscribe for slow English, real-life vocabulary and listening practice every week.`+SIGN+`
+
+#slowenglish #learnenglish #englishlistening #shorts`]]},
+ {k:"tt",title:"TikTok 1",file:"Slow_Motivation_TikTok_1_Full.mp4",hook:`Not every day needs to be productive`,cap:`Feeling under the weather? This one's for you 🌙 Slow English, slow motivation. Listen, read along and learn 6 new words: submit your resignation, look after, erase, under the weather, guilty, recover. #slowenglish #learnenglish #englishlistening #esl #englishvocabulary #motivation #britishenglish #englishteacher #selfcare #phillipsenglish`},
+ {k:"tt",title:"TikTok 2",file:"Slow_Motivation_TikTok_2_Recover.mp4",hook:`Resting doesn't erase your progress`,cap:`Missing a workout or taking a day off doesn't undo your hard work. Sometimes the most productive thing you can do is recover 🌙 Learn: look after, erase, guilty, recover. #slowenglish #learnenglish #englishlistening #esl #motivation #consistency #restday #englishvocabulary #britishenglish #phillipsenglish`}]}
+];
+const LS='pe-hub-posted';let posted={};try{posted=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem(LS,JSON.stringify(posted))}catch(e){}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TX=[];const reg=t=>(TX.push(t),TX.length-1);
+let filt='all';
+const F=document.getElementById('f');
+F.innerHTML=[['all','All'],['todo','Not posted'],...P.map(p=>[p.id,p.name.split(' (')[0].split(':')[0]])].map(([k,l])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+const field=(label,text,big)=>`<div class="field"><div class="fl"><span>${esc(label)}</span><button class="copy" data-t="${reg(text)}">Copy</button></div><div class="txt${big?' hook':''}">${esc(text)}</div></div>`;
+function render(){const q=document.getElementById('q').value.trim().toLowerCase();TX.length=0;
+ const html=P.filter(p=>filt==='all'||filt==='todo'||filt===p.id).map(p=>{
+  const its=p.items.map((it,i)=>({it,key:p.id+':'+i})).filter(({it,key})=>(filt!=='todo'||!posted[key])&&(!q||JSON.stringify(it).toLowerCase().includes(q)||p.name.toLowerCase().includes(q)));
+  if(!its.length)return'';const n=p.items.filter((it,i)=>posted[p.id+':'+i]).length;
+  return `<section class="proj" id="${esc(p.id)}"><div class="ph"><h2>${esc(p.name)}</h2><span class="meta">${esc(p.date)} · ${n}/${p.items.length} posted</span></div><div class="prog"><i style="width:${100*n/p.items.length}%"></i></div>`+
+   its.map(({it,key})=>`<div class="item${posted[key]?' done':''}"><div class="it"><div><h3><span class="tagl ${it.k}">${it.k==='yt'?'YouTube':'TikTok'}</span>${esc(it.title)}</h3><div class="file">🎬 ${esc(it.file)}</div></div><label class="posted"><input type="checkbox" data-key="${esc(key)}" ${posted[key]?'checked':''}>Posted</label></div>`+
+    (it.fields?it.fields.map(([l,t])=>field(l,t)).join(''):field('On-screen text hook',it.hook,true)+field('Caption + hashtags',it.cap))+`</div>`).join('')+`</section>`}).join('');
+ document.getElementById('list').innerHTML=html||'<p class="empty">Nothing matches. Clear the search or pick another filter.</p>'}
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(b){const t=TX[+b.dataset.t];try{await navigator.clipboard.writeText(t);b.textContent='Copied';b.classList.add('ok')}catch(err){const r=document.createRange();r.selectNodeContents(b.closest('.field').querySelector('.txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600);return}
+ const c=e.target.closest('.chip');if(c){filt=c.dataset.k;F.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.key;if(k){if(e.target.checked)posted[k]=Date.now();else delete posted[k];save();render()}});
+document.getElementById('q').addEventListener('input',render);
+render();
+}
+</script>

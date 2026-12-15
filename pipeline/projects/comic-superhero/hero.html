@@ -1,0 +1,150 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:B;src:url(fonts/bangers-latin-400-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lexend-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:L;src:url(fonts/lexend-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:L;src:url(fonts/lexend-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:L;src:url(fonts/lexend-latin-800-normal.woff2);font-weight:800}
+html,body{margin:0;background:transparent;overflow:hidden}
+*{box-sizing:border-box}
+.abs{position:absolute}
+#ov{position:absolute;left:0;top:0;width:1920px;height:1080px}
+#card{position:absolute;left:0;top:1080px;width:1100px;height:760px}
+#panel{position:absolute;left:30px;top:40px;width:1040px;height:690px;border:9px solid #111;border-radius:14px;overflow:hidden;box-shadow:12px 12px 0 #111}
+#panel .bg{position:absolute;inset:0}
+#panel .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(0,0,0,.13) 2.6px,transparent 3px);background-size:22px 22px}
+.view{position:absolute;inset:0;display:none}
+.badge{position:absolute;left:34px;top:30px;font:400 40px/1 B;letter-spacing:.06em;color:#fff;background:#E2262A;border:5px solid #111;padding:10px 20px 6px;border-radius:10px;transform:rotate(-3deg);box-shadow:5px 5px 0 #111}
+.title{position:absolute;left:34px;top:110px;width:820px;font:400 104px/0.95 B;color:#FFE14D;-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:7px 7px 0 #111;letter-spacing:.01em}
+.ticon{position:absolute;right:42px;top:96px;width:150px;height:150px;filter:drop-shadow(5px 5px 0 #111)}
+.mean{position:absolute;left:34px;width:972px;background:#FFF8D6;border:5px solid #111;padding:16px 22px 14px;font:600 34px/1.3 L;color:#111;box-shadow:6px 6px 0 #111}
+.mean b{font:400 30px/1 B;letter-spacing:.08em;color:#E2262A;display:block;margin-bottom:4px}
+.bub{position:absolute;left:34px;width:972px;background:#fff;border:5px solid #111;border-radius:40px;padding:20px 30px 18px;font:600 35px/1.32 L;color:#111;box-shadow:6px 6px 0 #111}
+.bub:after{content:"";position:absolute;left:90px;bottom:-34px;width:40px;height:40px;background:#fff;border-right:5px solid #111;border-bottom:5px solid #111;transform:skewX(35deg) rotate(45deg);transform-origin:0 0}
+.bub em{font-style:normal;color:#E2262A;font-weight:800}
+.chip{position:absolute;font:700 32px L;color:#111;background:#fff;border:5px solid #111;border-radius:999px;padding:10px 24px 8px 14px;display:flex;align-items:center;gap:12px;box-shadow:5px 5px 0 #111;white-space:nowrap}
+.chip img{width:50px;height:50px}
+.burst{position:absolute;right:-6px;top:-8px;width:330px;height:230px;display:flex;align-items:center;justify-content:center}
+.burst svg{position:absolute;inset:0}
+.burst span{position:relative;font:400 54px/0.95 B;color:#E2262A;-webkit-text-stroke:3px #111;paint-order:stroke fill;text-align:center;transform:rotate(-8deg);letter-spacing:.02em}
+.big{position:absolute;left:0;width:1040px;text-align:center;font:400 120px/0.95 B;color:#FFE14D;-webkit-text-stroke:6px #111;paint-order:stroke fill;text-shadow:8px 8px 0 #111}
+.q{position:absolute;left:40px;width:960px;text-align:center;font:700 46px/1.25 L;color:#111}
+.ring{position:absolute;width:120px;height:120px}
+/* overlay */
+#cap{position:absolute;left:260px;top:948px;width:1400px;text-align:center}
+#capt{display:inline-block;font:700 42px/1.25 L;color:#fff;background:rgba(10,10,20,.78);padding:10px 26px 12px;border-radius:14px}
+</style></head><body>
+<div id="ov">
+<div id="bigcd" class="abs" style="left:660px;top:250px;width:600px;height:420px;display:none;align-items:center;justify-content:center">
+  <svg viewBox="0 0 330 230" style="position:absolute;inset:0;width:100%;height:100%"><polygon id="bpoly2" fill="#FFE14D" stroke="#111" stroke-width="6" stroke-linejoin="round"/></svg>
+  <span id="cdn" style="position:relative;font:400 260px/1 B;color:#E2262A;-webkit-text-stroke:8px #111;paint-order:stroke fill;transform:rotate(-6deg)">3</span></div>
+ <div id="think" class="chip" style="left:760px;top:700px;display:none;font-size:44px"><img src="icons/thinking-face.svg" style="width:64px;height:64px">THINK!</div>
+<div id="lines" class="abs" style="left:0;top:0;width:1920px;height:1080px;display:none"><svg width="1920" height="1080" viewBox="0 0 1920 1080"><g id="lg"></g></svg></div>
+ <div id="wipe" class="abs" style="left:-400px;top:-400px;width:2700px;height:1900px;display:none;transform-origin:50% 50%">
+  <div style="position:absolute;left:0;top:0;width:60px;height:100%;background:#111"></div>
+  <div style="position:absolute;left:60px;top:0;width:40px;height:100%;background:#E2262A"></div>
+  <div style="position:absolute;left:100px;top:0;right:100px;height:100%;background:#FFE14D;background-image:radial-gradient(rgba(0,0,0,.22) 7px,transparent 8px);background-size:34px 34px"></div>
+  <div style="position:absolute;right:60px;top:0;width:40px;height:100%;background:#E2262A"></div>
+  <div style="position:absolute;right:0;top:0;width:60px;height:100%;background:#111"></div></div>
+ <div id="cap"><div id="capt"></div></div>
+ <div id="lt" class="abs" style="left:70px;top:770px;display:flex">
+  <div style="background:#E2262A;border:5px solid #111;padding:12px 24px 8px;font:400 52px/1 B;letter-spacing:.04em;color:#fff;box-shadow:6px 6px 0 #111;transform:rotate(-2deg)">JASON PHILLIPS</div>
+  <div style="position:absolute;left:14px;top:76px;background:#FFE14D;border:5px solid #111;padding:8px 18px 6px;font:700 26px L;color:#111;box-shadow:5px 5px 0 #111;white-space:nowrap">British English teacher · 13+ years</div></div>
+ <div id="g_like" class="chip" style="left:120px;top:250px"><img src="icons/smiling-face-with-sunglasses.svg">Like me!</div>
+ <div id="g_pw" class="abs" style="left:90px;top:220px;width:520px;background:#fff;border:6px solid #111;border-radius:16px;box-shadow:8px 8px 0 #111;padding:18px 22px">
+  <div style="font:700 26px L;color:#555">Password</div>
+  <div style="margin-top:8px;border:4px solid #111;border-radius:10px;padding:10px 16px;font:700 38px L;color:#111;position:relative">password123<i id="pwx" style="position:absolute;left:10px;top:50%;height:7px;background:#E2262A;width:0;border-radius:4px"></i></div>
+  <div id="pwn" style="margin-top:10px;font:700 26px L;color:#E2262A;display:flex;align-items:center;gap:8px"><img src="icons/cross-mark.svg" style="width:34px;height:34px">Not a security strategy</div></div>
+</div>
+<div id="card"><div id="panel"><div class="bg" id="pbg"></div><div class="dots"></div><div id="views"></div></div><div class="burst" id="burst"><svg viewBox="0 0 330 230"><polygon id="bpoly" fill="#FFE14D" stroke="#111" stroke-width="7" stroke-linejoin="round"/></svg><span id="btxt"></span></div></div>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),D=window.DATA,C=D.C;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const fix=s=>s.replace(/'/g,'’');
+// burst polygon
+(()=>{let p=[];const n=14;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2,r=i%2?0.62:1;const j=1+((i*37)%7-3)*0.03;p.push([165+Math.cos(a)*155*r*j,115+Math.sin(a)*105*r*j].map(v=>v.toFixed(1)).join(','))}$('#bpoly').setAttribute('points',p.join(' '))})();
+const THEMES={hero:'linear-gradient(135deg,#2D8CF0,#1A4FB8)',villain:'linear-gradient(135deg,#4BBF5A,#1E6B3A)',plan:'linear-gradient(135deg,#FF9A3C,#D2452B)',quiz:'linear-gradient(135deg,#8E5CF7,#4B2AB8)',intro:'linear-gradient(135deg,#E2262A,#A3121A)',end:'linear-gradient(135deg,#2D8CF0,#8E5CF7)'};
+const ex=(s,hl)=>fix(s).replace(fix(hl),`<em>${fix(hl)}</em>`);
+// views: id, t0, t1, theme, html, steps[[selector,time,kind]], burst[text,time]
+const V=[];
+function idiom(n,key,next,theme,title,icon,mean,meanT,exS,exHl,exT,burst,extra=''){V.push({id:key,t0:C[key]-0.25,t1:next,theme,burst:[burst,C[key]+0.1],
+ html:`<div class="badge">IDIOM ${n}/10</div><div class="title">${title}</div><img class="ticon" src="icons/${icon}.svg"><div class="mean s1" style="top:330px"><b>MEANING</b>${mean}</div><div class="bub s2" style="top:${exS.length>70?468:490}px">“${ex(exS,exHl)}”</div>${extra}`,
+ steps:[['.title',C[key]-0.2,'pop'],['.ticon',C[key]+0.2,'pop'],['.s1',meanT,'rise'],['.s2',exT,'rise']]})}
+V.push({id:'intro',t0:C.ten-0.25,t1:C.start+1.2,theme:'intro',burst:['10 IDIOMS!',C.ten],html:`<div class="big" style="top:60px">SUPERHERO<br>IDIOMS</div>
+ <div class="chip c1" style="left:60px;top:330px"><img src="icons/superhero.svg">Heroes</div><div class="chip c2" style="left:330px;top:330px"><img src="icons/supervillain.svg">Villains</div>
+ <div class="chip c3" style="left:60px;top:440px"><img src="icons/briefcase.svg">Everyday + professional English</div><div class="chip c4" style="left:60px;top:550px;background:#FFE14D"><img src="icons/brain.svg">Quiz at the end!</div>`,
+ steps:[['.big',C.ten-0.2,'pop'],['.c1',C.heroes,'pop'],['.c2',C.villains0,'pop'],['.c3',C.everyday,'pop'],['.c4',C.remember0,'pop']]});
+idiom(1,'i1',C.i2-0.25,'hero','SAVE<br>THE DAY','shield','to solve a problem just when things are about to go wrong',C.i1m,"A colleague lends you theirs: they've saved the day.","saved the day",C.i1e,'SAVED!');
+idiom(2,'i2',C.i3p,'hero','COME TO<br>THE RESCUE','automobile',"to help someone who's in difficulty",C.i2m,"My car broke down, but fortunately my friend came to the rescue.","came to the rescue",C.i2e,'RESCUE!');
+idiom(3,'i3',C.three,'hero','RISE TO THE<br>OCCASION','flexed-biceps','to perform well in a particularly challenging situation',C.i3m,"Despite having very little time to prepare, she rose to the occasion.","rose to the occasion",C.i3e,'LEVEL UP!',`<div class="chip s3" style="left:600px;top:628px;padding:6px 18px 4px 10px;font-size:26px"><img src="icons/briefcase.svg" style="width:38px;height:38px">Great for work English</div>`);
+V[V.length-1].steps.push(['.s3',C.i3pro,'pop']);
+V.push({id:'recap',t0:C.three,t1:C.villains,theme:'hero',html:`<div class="big" style="top:50px;font-size:96px">HERO IDIOMS</div>${['Save the day','Come to the rescue','Rise to the occasion'].map((s,i)=>`<div class="chip r${i}" style="left:${120+i*40}px;top:${230+i*120}px"><img src="icons/check-mark-button.svg">${s}</div>`).join('')}`,steps:[['.big',C.three,'pop'],['.r0',C.three+0.4,'pop'],['.r1',C.three+0.8,'pop'],['.r2',C.three+1.2,'pop']]});
+V.push({id:'vil',t0:C.villains,t1:C.i4-0.25,theme:'villain',burst:['UH-OH!',C.villains+0.2],html:`<div class="big" style="top:70px">NOW...<br>THE VILLAINS</div><img class="abs vi" src="icons/supervillain.svg" style="left:430px;top:330px;width:180px;height:180px;filter:drop-shadow(6px 6px 0 #111)"><div class="chip v2" style="left:250px;top:560px"><img src="icons/gem-stone.svg">Every hero has a weakness</div>`,steps:[['.big',C.villains,'pop'],['.vi',C.villains+0.5,'pop'],['.v2',C.i4p,'pop']]});
+idiom(4,'i4',C.i5-0.25,'villain','ACHILLES<br>HEEL','bullseye',"someone's particular weakness",C.i4+0.6,"I'm confident speaking English, but pronunciation is my Achilles heel.","my Achilles heel",C.i4e,'WEAK SPOT!',`<div class="chip s3" style="left:620px;top:258px;padding:6px 18px 4px 10px;font-size:26px"><img src="icons/classical-building.svg" style="width:38px;height:38px">From Greek mythology</div>`);
+V[V.length-1].steps.push(['.s3',C.greek,'pop']);
+idiom(5,'i5',C.i6p,'villain','A TRICK UP<br>YOUR SLEEVE','joker','a secret plan or advantage that other people don’t know about',C.i5m,"Don't worry, I've got a trick up my sleeve.","a trick up my sleeve",C.i5e2,'SECRET PLAN!');
+idiom(6,'i6',C.plan,'villain','A FORCE TO BE<br>RECKONED WITH','high-voltage','someone so powerful or capable that you cannot underestimate them',C.i6p+0.2,"Since entering the European market, the company has become a force to be reckoned with.","a force to be reckoned with",C.i6e,'UNSTOPPABLE!');
+V.push({id:'plan',t0:C.plan,t1:C.i7-0.25,theme:'plan',burst:['OOPS!',C.plan+1.5],html:`<div class="big" style="top:110px;font-size:104px">WHEN THINGS<br>DON’T GO TO PLAN</div><img class="abs pi" src="icons/grimacing-face.svg" style="left:440px;top:380px;width:170px;height:170px;filter:drop-shadow(6px 6px 0 #111)">`,steps:[['.big',C.plan,'pop'],['.pi',C.plan+1.0,'pop']]});
+idiom(7,'i7',C.i8p,'plan','FIGHTING A<br>LOSING BATTLE','crossed-swords','continuing even though you probably won’t succeed',C.i7+0.4,"I'm fighting a losing battle trying to keep my inbox empty.","fighting a losing battle",C.i7e,'NO CHANCE!',`<div class="chip s3" style="left:470px;top:628px;padding:6px 18px 4px 10px;font-size:28px"><img src="icons/e-mail.svg" style="width:40px;height:40px">Deleted 10 · <span style="color:#E2262A">Received 12</span></div>`);
+V[V.length-1].steps.push(['.s3',C.inbox,'pop']);
+idiom(8,'i8',C.i9p,'plan','AGAINST<br>ALL ODDS','trophy','succeeding even though success was very unlikely',C.i8+0.5,"Against all odds, the team managed to win the championship.","Against all odds",C.i8e,'NO WAY!');
+idiom(9,'i9',C.i10p,'plan','GO DOWN<br>FIGHTING','person-fencing','to keep trying and not give up, even if you eventually lose',C.i9m,"The team knew they were unlikely to win, but they were determined to go down fighting.","go down fighting",C.i9e,'NEVER QUIT!',`<div class="chip s3" style="left:600px;top:256px;padding:6px 18px 4px 10px;font-size:24px">≠ fighting a losing battle</div>`);
+V[V.length-1].steps.push(['.s3',C.i9p+0.5,'pop']);
+idiom(10,'i10',C.covered,'plan','THE TABLES<br>HAVE TURNED','counterclockwise-arrows-button','the situation is reversed: the person who was losing is now winning',C.i10m,"Our competitors used to dominate the market, but since launching our new product, the tables have turned.","the tables have turned",C.i10e,'PLOT TWIST!');
+V.push({id:'quiz',t0:C.covered,t1:C.q1,theme:'quiz',burst:['QUIZ!',C.quiz],html:`<div class="big" style="top:120px">QUIZ TIME!</div><img class="abs qi" src="icons/brain.svg" style="left:445px;top:300px;width:150px;height:150px;filter:drop-shadow(6px 6px 0 #111)"><div class="chip q2" style="left:225px;top:500px">How many can you remember?</div>`,steps:[['.big',C.covered,'pop'],['.qi',C.covered+0.5,'pop'],['.q2',C.covered+1.2,'pop']]});
+function quizQ(n,key,next,q,ans,qq,aT){V.push({id:'q'+n,t0:C[key]-0.15,t1:next,theme:'quiz',burst:ans?['CORRECT!',aT]:null,
+ html:`<div class="badge" style="background:#FFE14D;color:#111">QUESTION ${n}/3</div><div class="q qa" style="top:140px">${q}</div><div class="q qb" style="top:330px;font:400 64px B;color:#fff;-webkit-text-stroke:3px #111;paint-order:stroke fill">WHICH IDIOM? <img src="icons/thinking-face.svg" style="width:70px;height:70px;vertical-align:-12px"></div><div class="big qc" style="top:470px;font-size:96px">${ans}</div>`,
+ steps:[['.qa',C[key],'rise'],['.qb',qq,'pop'],['.qc',aT,'pop']]})}
+quizQ(1,'q1',C.q2-0.15,'Someone is extremely talented, but has one particular weakness.','ACHILLES HEEL ✓',C.q1q,C.q1a);
+quizQ(2,'q2',C.q3-0.15,'You’re in a difficult negotiation, but you have a secret strategy that nobody knows about.','A TRICK UP YOUR SLEEVE ✓',C.q2+2.6,C.q2a);
+quizQ(3,'q3',C.score,'Nobody expects you to succeed, but somehow you manage it.','AGAINST ALL ODDS ✓',C.q3+2.0,C.q3a);
+V.push({id:'score',t0:C.score,t1:C.und,theme:'quiz',html:`<div class="big" style="top:150px">HOW MANY<br>DID YOU GET?</div><div class="big sc" style="top:420px;font-size:150px">? / 3</div>`,steps:[['.big',C.score,'pop'],['.sc',C.score+0.5,'pop']]});
+V.push({id:'tips',t0:C.und,t1:C.fav,theme:'end',html:`<div class="big" style="top:40px;font-size:92px">PASSIVE → ACTIVE</div>${['Choose 2 or 3 idioms','Create an example','Say it out loud','Use it in your next conversation'].map((s,i)=>`<div class="chip t${i}" style="left:70px;top:${190+i*112}px"><span style="font:400 40px B;color:#E2262A">${i+1}</span>${s}</div>`).join('')}`,
+ steps:[['.big',C.und,'pop'],['.t0',C.choose,'pop'],['.t1',C.choose+3.2,'pop'],['.t2',C.choose+4.6,'pop'],['.t3',C.choose+6.0,'pop']]});
+V.push({id:'cta',t0:C.fav,t1:9999,theme:'end',html:`<div class="big" style="top:60px;font-size:96px">YOUR FAVOURITE<br>IDIOM?</div><div class="chip k1" style="left:150px;top:330px"><img src="icons/speech-balloon.svg">Write your own example below</div><div class="chip k2" style="left:150px;top:450px;background:#FFE14D"><img src="icons/bell.svg">Subscribe</div><div class="chip k3" style="left:150px;top:570px"><img src="icons/globe-with-meridians.svg">phillipsenglish.com</div>`,steps:[['.big',C.fav,'pop'],['.k1',C.fav+1.5,'pop'],['.k2',C.sub,'pop'],['.k3',C.web,'pop']]});
+V.forEach(v=>{const e=document.createElement('div');e.className='view';e.innerHTML=v.html;$('#views').appendChild(e);v.el=e;v.steps=v.steps.map(([s,t,k])=>[[...e.querySelectorAll(s)],t,k])});
+
+// action lines
+(()=>{const g=document.getElementById('lg');let h='';for(let i=0;i<64;i++){const a=i/64*Math.PI*2+((i*53)%11)*0.01,w=0.018+((i*29)%7)*0.004,r0=430+((i*41)%9)*28;
+ const cx=960,cy=380,R=1500;const p=[[cx+Math.cos(a-w)*R,cy+Math.sin(a-w)*R],[cx+Math.cos(a)*r0,cy+Math.sin(a)*r0*0.78],[cx+Math.cos(a+w)*R,cy+Math.sin(a+w)*R]];
+ h+=`<polygon points="${p.map(q=>q.map(v=>v.toFixed(0)).join(',')).join(' ')}" fill="${i%5==0?'#FFE14D':'#fff'}" opacity="0.85"/>`}g.innerHTML=h})();
+document.getElementById('bpoly2').setAttribute('points',document.getElementById('bpoly').getAttribute('points'));
+const LT=['i1','i2','i3','i4','i5','i6','i7','i8','i9','i10','quiz','villains','likeme'].map(k=>C[k]).filter(x=>x!=null);
+function fx(t){const L=document.getElementById('lines');let best=null;LT.forEach(x=>{if(t>=x-0.05&&t<x+0.75)best=x});
+ if(best!=null){L.style.display='block';const a=t-best;L.style.opacity=(a<0.1?a/0.1:1-cl((a-0.4)/0.35))*0.9;L.style.transform=`scale(${1.08-0.08*eo(a/0.5)}) rotate(${(Math.floor(t*30)%2)*0.6}deg)`}else L.style.display='none';
+ const Wd=document.getElementById('wipe');let w=null;(D.SC||[]).forEach(x=>{if(t>=x-0.3&&t<x+0.32)w=x});
+ if(w!=null){Wd.style.display='block';const k=(t-(w-0.3))/0.62;const x=-3200+6400*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);Wd.style.transform=`translateX(${x}px) rotate(-14deg)`}else Wd.style.display='none'}
+
+
+window.renderHold=(T,ht)=>{window.renderAt(T);document.getElementById('cap').style.display='none';document.getElementById('lines').style.display='none';
+ const n=3-Math.floor(ht);const f=ht%1;const B=document.getElementById('bigcd');B.style.display='flex';document.getElementById('cdn').textContent=n>0?n:'';
+ const k=back(f/0.3);B.style.transform=`scale(${cl(k,0,1.3)*(1-0.06*f)}) rotate(${(n%2?3:-3)}deg)`;B.style.opacity=1-cl((f-0.85)/0.15)*0.6;
+ const th=document.getElementById('think');th.style.display='flex';const kk=back(ht/0.4);th.style.transform=`scale(${cl(kk,0,1.2)})`;};
+
+window.VIEWS=V.map(v=>({id:v.id,t0:v.t0,t1:v.t1}));
+const capt=$('#capt');let cur=-1;
+window.ready=(async()=>{for(const f of['40px B','600 34px L','700 42px L','800 34px L'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r})))})();
+window.renderAt=t=>{
+ fx(t);
+ // card
+ let act=null;V.forEach(v=>{if(t>=v.t0&&t<v.t1)act=v});
+ const card=$('#card');
+ if(!act){card.style.opacity=0}else{
+  card.style.opacity=1;V.forEach(v=>v.el.style.display=v===act?'block':'none');$('#pbg').style.background=THEMES[act.theme];
+  const a=t-act.t0;const k=back(a/0.35);$('#panel').style.transform=a<0.35&&(!V[V.indexOf(act)-1]||V[V.indexOf(act)-1].t1<act.t0-0.05)?`scale(${0.6+0.4*k})`:'none';
+  const nx=V[V.indexOf(act)+1];const gapAfter=!nx||nx.t0>act.t1+0.05;const out=gapAfter?cl((t-(act.t1-0.25))/0.25):0;card.style.opacity=1-out;
+  act.steps.forEach(([els,t0,kind])=>els.forEach(e=>{const x=t-t0;if(kind==='pop'){const kk=back(x/0.35);e.style.opacity=cl(x/0.08);e.style.transform=(e.classList.contains('badge')?'rotate(-3deg) ':'')+`scale(${cl(kk,0,1.25)})`}else{const kk=eo(x/0.4);e.style.opacity=kk;e.style.transform=`translateY(${(1-kk)*26}px)`}}));
+  const bu=$('#burst');if(act.burst){const x=t-act.burst[1];if(x>0&&x<1.9){bu.style.display='flex';$('#btxt').textContent=act.burst[0];const kk=back(x/0.3),o=1-cl((x-1.6)/0.3);bu.style.opacity=o;bu.style.transform=`scale(${cl(kk,0,1.3)}) rotate(${4+Math.sin(x*9)*2*(1-cl(x/0.6))}deg)`}else bu.style.display='none'}else bu.style.display='none';
+ }
+ // captions
+ let ci=-1;D.caps.forEach((g,i)=>{const s=g[0].s-0.08,n=D.caps[i+1],e=n?n[0].s-0.08:g[g.length-1].e+0.6;if(t>=s&&t<e)ci=i});
+ if(ci!==cur){cur=ci;capt.innerHTML='';if(ci>=0)D.caps[ci].forEach(w=>{const s=document.createElement('span');s.textContent=fix(w.w)+' ';capt.appendChild(s)})}
+ $('#cap').style.display=ci<0?'none':'block';
+ if(ci>=0){const g=D.caps[ci];[...capt.children].forEach((s,j)=>{s.style.color=(t>=g[j].s-0.03&&t<g[j].e+0.05)?'#FFE14D':'#fff'})}
+ // lower third + gags
+ const lt=$('#lt');const la=t-C.name+0.2,lb=t-(C.name+4.5);if(la>0&&lb<0.3){lt.style.display='flex';const k=back(la/0.4);lt.style.opacity=(1-cl(lb/0.3));lt.style.transform=`translateX(${(1-cl(k))*-300}px)`}else lt.style.display='none';
+ [['#g_like',C.likeme,C.likeme+2.4],['#g_pw',C.pw+0.3,C.i5-0.6]].forEach(([id,a,b])=>{const e=$(id);if(t<a||t>b+0.3){e.style.display='none';return}e.style.display=id==='#g_pw'?'block':'flex';const k=back((t-a)/0.35);e.style.opacity=cl((t-a)/0.08)*(1-cl((t-b)/0.3));e.style.transform=`scale(${cl(k,0,1.25)}) rotate(-3deg)`});
+ $('#pwx').style.width=(90*eo((t-C.pw2-0.4)/0.4))+'%';$('#pwn').style.opacity=eo((t-C.pw2-0.8)/0.3);
+};
+</script></body></html>

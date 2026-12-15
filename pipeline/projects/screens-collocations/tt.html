@@ -1,0 +1,20 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:L;src:url(fonts/lexend-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:B;src:url(fonts/archivo-black-latin-400-normal.woff2)}
+html,body{margin:0;width:1080px;height:1920px;background:transparent;overflow:hidden}
+#cap{position:absolute;left:50px;top:872px;width:980px;text-align:center}
+#capt{display:inline-block;font:700 52px/1.25 L;color:#fff;background:rgba(10,10,20,.82);padding:12px 28px 14px;border-radius:20px}
+#cta{position:absolute;left:0;top:380px;width:1080px;text-align:center;display:none}
+#cta div{display:inline-block;font:400 76px/1.05 B;color:#FF8A2A;-webkit-text-stroke:5px #111;paint-order:stroke fill;text-shadow:6px 6px 0 #111;background:#1B1D21;border:7px solid #FF7A1A;border-radius:22px;padding:22px 36px 14px;box-shadow:10px 10px 0 #111;transform:rotate(-3deg)}
+</style></head><body><div id="cap"><div id="capt"></div></div><div id="cta"><div id="ctat"></div></div>
+<script src="data.js"></script><script>
+const D=window.DATA,capt=document.getElementById('capt');let cur=-1;const fix=s=>s.replace(/'/g,'’');
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const back=x=>{x=cl(x);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+window.ready=(async()=>{await document.fonts.load('700 52px L');await document.fonts.load('76px B');await document.fonts.ready})();
+window.renderAt=(t,cta,ct)=>{let ci=-1;D.caps.forEach((g,i)=>{const s=g[0].s-0.08,n=D.caps[i+1],e=n?n[0].s-0.08:g[g.length-1].e+0.6;if(t>=s&&t<e)ci=i});
+ if(cta)ci=-1;
+ if(ci!==cur){cur=ci;capt.innerHTML='';if(ci>=0)D.caps[ci].forEach(w=>{const s=document.createElement('span');s.textContent=fix(w.w)+' ';capt.appendChild(s)})}
+ document.getElementById('cap').style.display=ci<0?'none':'block';
+ if(ci>=0){const g=D.caps[ci];[...capt.children].forEach((s,j)=>{s.style.color=(t>=g[j].s-0.03&&t<g[j].e+0.05)?'#FF8A2A':'#fff'})}
+ const c=document.getElementById('cta');if(cta){c.style.display='block';document.getElementById('ctat').innerHTML=cta;const k=back(ct/0.35);c.firstChild.style.transform=`rotate(-3deg) scale(${cl(k,0,1.25)})`}else c.style.display='none'};
+</script></body></html>

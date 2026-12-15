@@ -1,0 +1,144 @@
+<!doctype html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:A;src:url(fonts/archivo-black-latin-400-normal.woff2)}
+@font-face{font-family:M;src:url(fonts/permanent-marker-latin-400-normal.woff2)}
+@font-face{font-family:L;src:url(fonts/lexend-latin-500-normal.woff2);font-weight:500}
+@font-face{font-family:L;src:url(fonts/lexend-latin-600-normal.woff2);font-weight:600}
+@font-face{font-family:L;src:url(fonts/lexend-latin-700-normal.woff2);font-weight:700}
+@font-face{font-family:L;src:url(fonts/lexend-latin-800-normal.woff2);font-weight:800}
+html,body{margin:0;background:transparent;overflow:hidden}
+*{box-sizing:border-box}
+.abs{position:absolute}
+.cv{position:absolute;overflow:hidden}
+#ov{left:0;top:0;width:1920px;height:1080px}
+#wall{left:0;top:1080px;width:1380px;height:1300px}
+#s3L{left:1400px;top:1080px;width:1060px;height:400px}
+#s3R{left:1400px;top:1500px;width:1030px;height:460px}
+#s4C{left:0;top:2400px;width:1420px;height:806px}
+#s4L{left:1440px;top:2400px;width:570px;height:680px}
+#s4R{left:2030px;top:2400px;width:570px;height:680px}
+.it{position:absolute}
+/* marker wall */
+.mk{font:400 92px/1.05 M;color:#22262B;white-space:nowrap}
+.mk.o{color:#F26B0F}
+.mk.s{font-size:62px}
+/* LED screens */
+.led{position:absolute;left:0;width:100%;text-align:center;font:400 120px/1 A;color:#FFF;text-shadow:0 0 18px rgba(255,140,40,.55)}
+.led.o{color:#FF8A2A}
+.led.sm{font-size:70px}
+.strike{position:absolute;left:4%;top:50%;height:12px;background:#FF3B30;border-radius:6px;width:0}
+/* scene 4 screen */
+.qt{position:absolute;left:50px;top:36px;font:400 54px A;color:#FF8A2A;letter-spacing:.02em}
+.qr{position:absolute;left:60px;font:700 60px L;color:#fff;white-space:nowrap}
+.qr .b{display:inline-block;min-width:250px;border-bottom:6px solid #FF8A2A;text-align:center;color:#3DDC84;font-weight:800;margin-right:18px}
+/* overlay */
+#cap{position:absolute;left:260px;top:950px;width:1400px;text-align:center}
+#capt{display:inline-block;font:700 42px/1.25 L;color:#fff;background:rgba(18,20,24,.82);padding:10px 26px 12px;border-radius:14px}
+.blk{display:inline-flex;align-items:center;height:96px;padding:0 30px;font:400 50px A;border:5px solid #1B1D21;box-shadow:7px 7px 0 #1B1D21;white-space:nowrap}
+.blk.v{background:#FF7A1A;color:#1B1D21;border-radius:16px 0 0 16px}
+.blk.n{background:#fff;color:#1B1D21;border-radius:0 16px 16px 0;margin-left:-5px}
+.pair{position:absolute;display:flex}
+.stamp{position:absolute;font:400 64px A;color:#FF3B30;border:7px solid #FF3B30;border-radius:14px;padding:4px 18px;transform:rotate(-12deg);background:rgba(255,255,255,.85)}
+.card{position:absolute;background:#fff;border:5px solid #1B1D21;border-radius:20px;box-shadow:9px 9px 0 #1B1D21;padding:22px 28px}
+.tag{display:inline-block;font:400 30px A;color:#fff;background:#1B1D21;padding:8px 16px;border-radius:10px;letter-spacing:.06em}
+#wipe{position:absolute;left:-500px;top:-500px;width:2900px;height:2100px;display:none;background:repeating-linear-gradient(-45deg,#FF7A1A 0 70px,#1B1D21 70px 140px)}
+</style></head><body>
+<div id="ov" class="cv">
+ <div id="wipe"></div>
+ <div id="cap"><div id="capt"></div></div>
+ <!-- scene 1 -->
+ <div class="pair it" id="p1" style="left:70px;top:120px"><div class="blk v">do</div><div class="blk n">a decision</div></div>
+ <div class="pair it" id="p2" style="left:70px;top:250px"><div class="blk v">do</div><div class="blk n">a mistake</div></div>
+ <div class="pair it" id="p3" style="left:70px;top:380px"><div class="blk v">do</div><div class="blk n">a crime</div></div>
+ <div class="stamp it" id="x1" style="left:520px;top:110px">✗</div><div class="stamp it" id="x2" style="left:520px;top:240px">✗</div><div class="stamp it" id="x3" style="left:520px;top:370px">✗</div>
+ <div class="card it" id="c_gram" style="left:70px;top:540px;width:560px"><span class="tag">THE PROBLEM</span><div style="font:600 40px/1.25 L;margin-top:12px;color:#1B1D21"><s style="color:#999">grammar</s> &nbsp;→&nbsp; <b style="color:#F26B0F">collocations</b></div></div>
+ <div class="card it" id="c_make" style="left:70px;top:560px;width:560px"><div style="font:600 38px/1.3 L;color:#1B1D21">Just use <b>make</b> for everything? <img src="icons/cross-mark.svg" style="width:44px;height:44px;vertical-align:-10px"></div></div>
+ <div class="card it" id="c_def" style="left:60px;top:150px;width:640px"><span class="tag" style="background:#FF7A1A;color:#1B1D21">COLLOCATIONS</span><div style="font:600 40px/1.3 L;margin-top:14px;color:#1B1D21">words that <b style="color:#F26B0F">naturally go together</b></div>
+  <div class="pair" id="dp" style="position:relative;margin-top:26px;height:100px"><div class="blk v" id="dpv">make</div><div class="blk n" id="dpn">a decision</div></div></div>
+ <div class="card it" id="c_un" style="left:60px;top:560px;width:640px"><div style="font:600 36px/1.35 L;color:#1B1D21">✓ hundreds of words<br>✗ wrong combinations<br>= <b style="color:#F26B0F">unnatural English</b></div></div>
+ <div class="it" id="c_do" style="left:120px;top:200px;font:400 260px/1 A;color:#FF7A1A;-webkit-text-stroke:8px #1B1D21;paint-order:stroke fill;text-shadow:12px 12px 0 #1B1D21">DO</div>
+ <div class="stamp it" id="c_do2" style="left:150px;top:500px;font-size:56px;transform:rotate(-8deg)">OVERUSED!</div>
+ <!-- scene 3 side list -->
+ <div class="card it" id="c_part" style="left:60px;top:470px;width:470px;padding:18px 24px"><span class="tag">VERB PARTNERS</span>
+  <div id="pl" style="margin-top:12px;font:700 36px/1.55 L;color:#1B1D21"><div id="pl1"><b style="color:#F26B0F">commit</b> a crime</div><div id="pl2"><b style="color:#F26B0F">take</b> a photo</div><div id="pl3"><b style="color:#F26B0F">ask</b> a question</div><div id="pl4"><b style="color:#F26B0F">give</b> a speech</div></div></div>
+ <!-- countdown -->
+ <div id="cd" class="it" style="left:110px;top:240px;width:420px;height:420px;display:none;border-radius:50%;background:#FF7A1A;border:10px solid #1B1D21;box-shadow:12px 12px 0 #1B1D21;align-items:center;justify-content:center;flex-direction:column">
+  <div id="cdn" style="font:400 210px/1 A;color:#1B1D21">5</div><div style="font:400 40px A;color:#fff;letter-spacing:.08em">THINK!</div></div>
+</div>
+<!-- wall (scene 2) -->
+<div id="wall" class="cv">
+ <div class="it mk o" id="wDO" style="left:90px;top:60px;font-size:150px">DO</div>
+ <div class="it mk o" id="wMK" style="left:720px;top:60px;font-size:150px">MAKE</div>
+ <svg class="it" style="left:0;top:0" width="1380" height="1300"><path id="wline" d="M660 70 L655 820" stroke="#22262B" stroke-width="10" stroke-linecap="round" fill="none"/>
+  <path id="wu1" d="M70 245 C200 232 330 250 470 238" stroke="#F26B0F" stroke-width="10" stroke-linecap="round" fill="none"/><path id="wu2" d="M705 245 C860 232 1020 250 1180 238" stroke="#F26B0F" stroke-width="10" stroke-linecap="round" fill="none"/></svg>
+ <div class="it mk" id="wd1" style="left:70px;top:290px">homework</div><div class="it mk" id="wd2" style="left:70px;top:410px">research</div><div class="it mk" id="wd3" style="left:70px;top:530px">your best</div>
+ <div class="it mk s o" id="wdt" style="left:70px;top:680px">= tasks, work,<br>&nbsp;&nbsp;activities</div>
+ <div class="it mk" id="wm1" style="left:705px;top:290px">a decision</div><div class="it mk" id="wm2" style="left:705px;top:410px">a mistake</div><div class="it mk" id="wm3" style="left:705px;top:530px">progress</div>
+ <div class="it mk s o" id="wmt" style="left:705px;top:680px">= creating,<br>&nbsp;&nbsp;results</div>
+ <div class="it mk s" id="wex" style="left:70px;top:900px;color:#C0392B">⚠ exceptions!</div>
+ <div class="it" id="wph" style="left:60px;top:1030px;border:8px solid #22262B;border-radius:24px;padding:14px 30px;font:400 64px/1 M;color:#22262B">learn <span style="color:#F26B0F">complete phrases</span> ✓</div>
+</div>
+<!-- scene 3 screens -->
+<div id="s3L" class="cv"><div id="L3" class="led" style="top:140px"></div><div id="L3s" class="strike"></div></div>
+<div id="s3R" class="cv"><div id="R3" class="led o" style="top:160px"></div></div>
+<!-- scene 4 screens -->
+<div id="s4C" class="cv"><div id="q" class="it" style="inset:0"><div class="qt" id="qt">QUIZ · CHOOSE THE VERB</div>
+ <div class="qr" id="r1" style="top:140px"><span class="b" id="b1"></span>a decision</div><div class="qr" id="r2" style="top:262px"><span class="b" id="b2"></span>research</div>
+ <div class="qr" id="r3" style="top:384px"><span class="b" id="b3"></span>a question</div><div class="qr" id="r4" style="top:506px"><span class="b" id="b4"></span>a crime</div><div class="qr" id="r5" style="top:628px"><span class="b" id="b5"></span>progress</div></div>
+ <div id="tip" class="it" style="inset:0;display:none"><div class="qt">STUDY TIP</div>
+  <div class="qr" id="t1" style="top:150px;color:#999"><s>decision</s> <img src="icons/cross-mark.svg" style="width:56px;height:56px;vertical-align:-10px"></div>
+  <div class="qr" id="t2" style="top:270px"><b style="color:#FF8A2A">make</b> a decision <img src="icons/check-mark-button.svg" style="width:56px;height:56px;vertical-align:-10px"></div>
+  <div class="qr" id="t3" style="top:390px"><b style="color:#FF8A2A">make</b> progress <img src="icons/check-mark-button.svg" style="width:56px;height:56px;vertical-align:-10px"></div>
+  <div class="qr" id="t4" style="top:530px;font-size:50px;color:#3DDC84">+ your own example sentence</div></div>
+ <div id="art" class="it" style="inset:0;display:none"><div class="qt">MORE PRACTICE</div><div class="qr" style="top:200px;font-size:56px">Examples + exercises</div><div class="qr" style="top:320px;font-size:64px;color:#FF8A2A">phillipsenglish.com</div></div>
+</div>
+<div id="s4L" class="cv"><div id="L4" class="it" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font:400 64px A;color:#fff;text-align:center"></div></div>
+<div id="s4R" class="cv"><div id="R4" class="it" style="inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;font:400 64px A;color:#FF8A2A;text-align:center"></div></div>
+<script src="data.js"></script><script>
+const $=s=>document.querySelector(s),D=window.DATA,C=D.C,SC=D.SC;
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),eo=x=>1-Math.pow(1-cl(x),3);
+const back=x=>{x=cl(x);const c=1.8;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const fix=s=>s.replace(/'/g,'’');
+function pop(e,t,t0,t1=1e9,base=''){const a=t-t0;if(a<0||t>t1+0.3){e.style.opacity=0;return}const k=back(a/0.35);e.style.opacity=cl(a/0.08)*(1-cl((t-t1)/0.3));e.style.transform=`${base} scale(${cl(k,0,1.25)})`}
+function rise(e,t,t0,t1=1e9){const a=t-t0;if(a<0||t>t1+0.3){e.style.opacity=0;return}const k=eo(a/0.4);e.style.opacity=k*(1-cl((t-t1)/0.3));e.style.transform=`translateY(${(1-k)*24}px)`}
+function write(e,t,t0,d=0.5){const k=cl((t-t0)/d);e.style.opacity=k>0?1:0;e.style.clipPath=`inset(-20px ${100-100*k}% -20px -20px)`}
+function draw(p,t,t0,d=0.45){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L*(1-cl((t-t0)/d))}
+const capt=$('#capt');let cur=-1;
+window.ready=(async()=>{for(const f of['50px A','92px M','700 42px L','600 40px L'])await document.fonts.load(f);await document.fonts.ready;await Promise.all([...document.images].map(im=>im.complete?1:new Promise(r=>{im.onload=im.onerror=r})))})();
+function led(el,t,list){let txt='',t0=-9,o=null;list.forEach(([tt,s,opt])=>{if(t>=tt){txt=s;t0=tt;o=opt||{}}});el.innerHTML=txt;const k=eo((t-t0)/0.25);el.style.opacity=txt?k:0;el.style.transform=`translateY(${(1-k)*30}px)`;el.className='led'+(el.id[0]=='R'?' o':'')+((o&&o.sm)||txt.replace(/<[^>]+>/g,'').length>9?' sm':'');return o}
+window.renderAt=t=>{
+ // captions
+ let ci=-1;D.caps.forEach((g,i)=>{const s=g[0].s-0.08,n=D.caps[i+1],e=n?n[0].s-0.08:g[g.length-1].e+0.6;if(t>=s&&t<e)ci=i});
+ if(ci!==cur){cur=ci;capt.innerHTML='';if(ci>=0)D.caps[ci].forEach(w=>{const s=document.createElement('span');s.textContent=fix(w.w)+' ';capt.appendChild(s)})}
+ $('#cap').style.display=ci<0?'none':'block';if(ci>=0){const g=D.caps[ci];[...capt.children].forEach((s,j)=>{s.style.color=(t>=g[j].s-0.03&&t<g[j].e+0.05)?'#FF8A2A':'#fff'})}
+ // wipe
+ const W=$('#wipe');let w=null;SC.forEach(x=>{if(t>=x-0.3&&t<x+0.32)w=x});if(w!=null){W.style.display='block';const k=(t-(w-0.3))/0.62;const x=-3300+6600*(k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2);W.style.transform=`translateX(${x}px)`}else W.style.display='none';
+ // scene 1
+ const s1end=SC[0]-0.3;
+ [['#p1',C.h1],['#p2',C.h2],['#p3',C.h3]].forEach(([id,a])=>{const e=$(id);const x=t-a;if(x<0||t>C.def-0.3+0.3){e.style.opacity=0;return}const k=eo(x/0.35);e.style.opacity=k*(1-cl((t-(C.def-0.3))/0.3));e.style.transform=`translateX(${(1-k)*-80}px)`});
+ [['#x1',C.h1+0.55],['#x2',C.h2+0.55],['#x3',C.h3+0.55]].forEach(([id,a])=>pop($(id),t,a,C.def-0.3,'rotate(-12deg)'));
+ pop($('#c_gram'),t,C.gram,C.make0-0.2);pop($('#c_make'),t,C.make0,C.def-0.3);
+ const cd=$('#c_def');pop(cd,t,C.def,C.hund-0.2);{const k=back((t-C.nat)/0.4);$('#dpv').style.transform=`translateX(${(1-cl(k,0,1.2))*-120}px)`;$('#dpn').style.transform=`translateX(${(1-cl(k,0,1.2))*160}px)`}
+ pop($('#c_un'),t,C.hund,C.overuse-0.3);
+ pop($('#c_do'),t,C.overuse+0.5,s1end);pop($('#c_do2'),t,C.overuse+1.0,s1end,'rotate(-8deg)');
+ // scene 3 list
+ const ps=$('#c_part');rise(ps,t,C.cc,SC[2]-0.3);[['#pl1',C.cc],['#pl2',C.tp],['#pl3',C.aq],['#pl4',C.gs]].forEach(([id,a])=>{const e=$(id);const k=eo((t-a)/0.35);e.style.opacity=k;e.style.transform=`translateX(${(1-k)*30}px)`});
+ $('#cd').style.display='none';
+ // wall
+ write($('#wDO'),t,C.look+0.3);draw($('#wu1'),t,C.look+0.7);write($('#wd1'),t,C.d1);write($('#wd2'),t,C.d2);write($('#wd3'),t,C.d3);write($('#wdt'),t,C.dtask,0.8);
+ draw($('#wline'),t,C.cmp-0.4,0.5);write($('#wMK'),t,C.cmp);draw($('#wu2'),t,C.cmp+0.4);write($('#wm1'),t,C.m1);write($('#wm2'),t,C.m2);write($('#wm3'),t,C.m3);write($('#wmt'),t,C.mres,0.8);
+ write($('#wex'),t,C.exc,0.6);write($('#wph'),t,C.phr-0.2,0.8);
+ // scene 3 screens
+ const o=led($('#L3'),t,[[C.neither,'DO ✗'],[C.four,'4 PAIRS'],[C.dc,'<s style="text-decoration-color:#FF3B30;text-decoration-thickness:14px">do</s>'],[C.cc,'COMMIT'],[C.news,'NEWS'],[C.tp,'TAKE'],[C.aq,'ASK'],[C.gs,'GIVE'],[C.partner,'VERB +'],[C.uni0,'do'],[C.study,'STUDY AT',{sm:1}],[C.grad,'GRADUATE FROM',{sm:1}],[C.degree,'DO'],[C.notwrong,'do ✓?']]);
+ 
+ led($('#R3'),t,[[C.neither,'MAKE ✗'],[C.four,'NEW PARTNERS',{sm:1}],[C.dc,'a crime'],[C.cf,'fraud'],[C.co,'an offence'],[C.news,'VOCAB'],[C.tp,'a photo'],[C.aq,'a question'],[C.gs,'a speech'],[C.partner,'NOUN'],[C.uni0,'university?',{sm:1}],[C.study,'university',{sm:1}],[C.degree,'a degree ✓',{sm:1}],[C.notwrong,'context!']]);
+ // scene 4
+ const q=$('#q'),tip=$('#tip'),art=$('#art');const inQ=t<C.rec-0.2,inTip=t>=C.rec-0.2&&t<C.art-0.2;q.style.display=inQ?'block':'none';tip.style.display=inTip?'block':'none';art.style.display=t>=C.art-0.2?'block':'none';
+ rise($('#qt'),t,C.quiz);[1,2,3,4,5].forEach(i=>{rise($('#r'+i),t,C['qi'+i]-0.1);const b=$('#b'+i);const ans=['','make','do','ask','commit','make'][i];const a=C['a'+i];b.textContent=t>=a?ans:'';b.style.transform=t>=a?`scale(${cl(back((t-a)/0.3),0,1.2)})`:'none'});
+ rise($('#t1'),t,C.w1);rise($('#t2'),t,C.w1b);rise($('#t3'),t,C.w2b);rise($('#t4'),t,C.own);
+ const L4=$('#L4'),R4=$('#R4');
+ L4.innerHTML=t>=C.sub?'<img src="icons/bell.svg" style="width:150px;height:150px">SUBSCRIBE':(t>=C.q0&&t<C.rec?'<div style="font-size:40px;color:#FF8A2A">VERBS</div>DO<br>MAKE<br>ASK<br>COMMIT':(t>=C.rec&&t<C.art?'<img src="icons/memo.svg" style="width:170px;height:170px">WRITE<br>PHRASES':''));
+ R4.innerHTML=t>=C.art?'<img src="icons/globe-with-meridians.svg" style="width:150px;height:150px"><span style="font-size:46px">phillipsenglish<br>.com</span>':(t>=C.score&&t<C.rec?'<span style="font-size:150px">?/5</span><span style="font-size:40px;color:#fff">YOUR SCORE</span>':(t>=C.q0&&t<C.score?'<img src="icons/thinking-face.svg" style="width:180px;height:180px">':''));
+};
+window.renderHold=(T,ht)=>{window.renderAt(T);$('#cap').style.display='none';const c=$('#cd');c.style.display='flex';const n=5-Math.floor(ht);$('#cdn').textContent=n;const f=ht%1;c.style.transform=`scale(${cl(back(f/0.3),0,1.2)})`};
+</script></body></html>
