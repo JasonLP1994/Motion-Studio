@@ -25,6 +25,10 @@ Suggest these alongside the kit's 10 templates. Each has a guide, prompt.txt, wo
 - `templates/duppy-hype/`: freestyle-video hype edit over a talking head (grammar from GRM Daily's Daily Duppy; no GRM branding). Includes the cut/timing scripts and the lessons from the first edit.
 - `templates/epic-scale/`: tiny human vs colossal form, haze, god rays, dusk palette, slow parallax push (grammar from Beeple; never his characters or series names).
 - `templates/material-loop/`: one algorithmic tactile form on a bold colour field, beat accents, seamless loop, masked word (grammar from ManvsMachine).
+## Canva presentations
+
+For classroom slides, branded decks, presentation timing, design feedback or Canva edits, read [canva-presentations](.claude/skills/canva-presentations/SKILL.md) before starting. Use the relevant brand and verify the rendered pages before delivery.
+
 ## Specialist video-production skills (Claude Code; choose per task)
 - `.claude/skills/eye-contact-correction/SKILL.md`: optional **post-recording teleprompter eyeline correction** for Phillips English. Before compositing or extracting Shorts, check prerequisites, process a 10–15-second test with the local reversible upstream-based wrapper, compare original/corrected eye realism and audio sync, and use only if visibly better. MacBook Neo support is not yet verified. Never install dependencies without permission or store footage/renders on GitHub.
 - `.claude/skills/youtube-editing-pro/SKILL.md`: **start here for any edit.** The house playbook distilled from the best GitHub editing skills plus real Phillips English edits: cut planning and pacing by content type, punch-ins, take selection, voice chain (`scripts/voice_chain.py`), music/SFX levels, captions and face-safe graphics, retention, titles/thumbnails/chapters, Shorts, recording advice for sharp footage, export and QA.
