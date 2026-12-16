@@ -120,3 +120,8 @@ End every Phillips English YouTube description (including Shorts) with:
 - DO: Add every finished project (YouTube title + description with sign-off, each TikTok's text hook + caption, file names) to the Content Hub page: https://claude.ai/artifact/3GfpTbms44RKY5mbekLkSR (source: `pipeline/content-hub.html`; republish to the same URL).
 - DON'T: Rely on the chat for files. The Google Drive connector only uploads files under ~7 MB, so videos must go through the Drive-synced folder.
 - Reusable edit code lives in `pipeline/` (see its README). Start new projects from the closest example.
+
+## Titles and chapters (16 Dec 2026)
+- DO keep YouTube titles ≤ 60 characters with the search words in the first 40; run `youtube-channel/scripts/title_lint.py`. DON'T stack "|" and brackets (the old Detective/Coffee titles were 89/80 chars and got cut off).
+- DO give every YouTube video 1–3 words of thumbnail text that don't repeat the title.
+- DO run `chapters_check.py` with the final duration before handing over chapters.

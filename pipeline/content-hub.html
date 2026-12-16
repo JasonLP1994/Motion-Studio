@@ -38,10 +38,14 @@ label.posted input{width:22px;height:22px;accent-color:var(--ok)}
 .hook{font:600 18px/1.35 system-ui,sans-serif}
 button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 .empty{color:var(--mute);margin-top:30px}
+.item{transition:opacity .28s,transform .28s}.item.leaving{opacity:0;transform:translateX(24px)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);font:600 15px system-ui,sans-serif;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;transition:transform .25s;max-width:calc(100vw - 32px);z-index:9}.toast.on{transform:translate(-50%,0)}
+.undo{font:700 14px system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.item,.toast{transition:none}}
 </style>
 <header class="band">
  <h1>Phillips English content hub</h1>
- <p>Every finished video with its title, caption and text hook, in posting order. Tap Copy, paste into YouTube or TikTok, then tick Posted. The video file names match the downloads from the chat.</p>
+ <p>Every finished video with its title, caption and text hook, in posting order. Tap Copy, paste into YouTube or TikTok, then tick Posted and it disappears from your list (find it again under Posted). The video file names match the downloads from the chat.</p>
  <div class="bar"><input type="search" id="q" placeholder="Search titles, hooks, captions…" aria-label="Search"><div class="chips" id="f"></div></div>
 </header>
 <main class="band" id="list" style="padding-top:0"></main>
@@ -49,8 +53,49 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 {
 const SIGN="\n\n🌐 Lessons and courses: www.phillipsenglish.com\n📱 TikTok: @phillipsenglish\n📸 Instagram: @phillipsenglishclub";
 const P=[
+{id:"coffee",name:"Make a coffee in English (5 everyday verbs)",date:"15 Dec 2026",items:[
+ {k:"yt",title:"YouTube · 0:56",file:"Coffee_Verbs_YouTube_1440p.mp4",fields:[["Title",`Make a Coffee in English ☕ 5 Everyday Verbs`],["Thumbnail text",`FILL. BOIL. STIR.`],["Description",`Can you make a cup of coffee in English? Let's learn some everyday English while I make my morning coffee ☕
+
+📚 The 5 verbs:
+• fill – fill the kettle with water
+• boil – switch on and let the water boil
+• add – add a teaspoon of coffee / add a splash of milk
+• pour – pour in the hot water
+• stir – give it a good stir
+
+Bonus phrases: switch on (= turn on), a splash of (= a little bit), I can function now (= I can work properly)
+
+How do you take your coffee? Let me know in the comments!
+
+⏱️ Chapters
+0:00 Intro
+0:10 Fill and boil
+0:20 Add, pour and stir
+0:33 Review: 5 verbs
+
+🌐 Lessons and courses: www.phillipsenglish.com
+📱 TikTok: @phillipsenglish
+📸 Instagram: @phillipsenglishclub
+
+#learnenglish #everydayenglish #englishvocabulary #britishenglish #englishverbs`]]},
+ {k:"tt",title:"TikTok / Reels · 0:45",file:"Coffee_Verbs_TikTok.mp4",hook:`Make a coffee in English ☕`,cap:`Learn 5 everyday English verbs while I make my morning coffee ☕ Fill, boil, add, pour, stir. How do you take your coffee? Tell me in the comments 👇 #learnenglish #englishvocabulary #everydayenglish #englishverbs #esl #britishenglish #speakenglish #englishteacher #coffeetime #phillipsenglish`},
+ {k:"yt",title:"YouTube Short · 0:45",file:"Coffee_Verbs_TikTok.mp4",fields:[["Title",`Make a Coffee in English ☕ 5 Everyday Verbs #shorts`],["Description",`Learn 5 everyday English verbs while I make my morning coffee ☕
+
+1. fill – fill the kettle with water
+2. boil – switch on and let the water boil
+3. add – add a teaspoon of coffee / a splash of milk
+4. pour – pour in the hot water
+5. stir – give it a good stir
+
+How do you take your coffee? Let me know in the comments!
+
+🌐 Lessons and courses: www.phillipsenglish.com
+📱 TikTok: @phillipsenglish
+📸 Instagram: @phillipsenglishclub
+
+#shorts #learnenglish #everydayenglish #englishvocabulary #britishenglish`]]}]},
 {id:"detective",name:"The Mysterious Case of the Extra Syllable (-ed endings)",date:"14 Dec 2026",items:[
- {k:"yt",title:"YouTube · 6:39",file:"Detective_ED_Endings_YouTube_1440p.mp4",fields:[["Title",`The Mysterious Case of the Extra Syllable | How to Pronounce -ED Endings (/t/, /d/, /ɪd/)`],["Description",`Worked. Watched. Played. Three words, three different endings. If you're saying "work-id", "watch-id" and "play-id", we've got a pronunciation problem. 🕵️ Today we're investigating the mysterious case of the extra syllable: the three ways to pronounce -ED at the end of regular past tense verbs.
+ {k:"yt",title:"YouTube · 6:39",file:"Detective_ED_Endings_YouTube_1440p.mp4",fields:[["Title",`How to Pronounce -ED Endings (The Extra Syllable Mystery)`],["Thumbnail text",`WORK-ID? ❌`],["Description",`Worked. Watched. Played. Three words, three different endings. If you're saying "work-id", "watch-id" and "play-id", we've got a pronunciation problem. 🕵️ Today we're investigating the mysterious case of the extra syllable: the three ways to pronounce -ED at the end of regular past tense verbs.
 
 🔎 The three suspects:
 • /t/ after voiceless sounds (not t): watched, worked, helped, laughed
@@ -83,7 +128,7 @@ const P=[
  {k:"tt",title:"TikTok 6",file:"Detective_TikTok_6_Interrogation_Quiz.mp4",hook:`Can you crack all 6?`,cap:`The interrogation 🔦 /t/, /d/ or /ɪd/? Helped, called, decided, watched, cleaned, invited. Comment your detective score! #englishquiz #learnenglish #englishpronunciation #esl #britishenglish #pronunciation #englishtips #englishteacher #detective #phillipsenglish`},
  {k:"tt",title:"TikTok 7",file:"Detective_TikTok_7_Final_Evidence.mp4",hook:`3 sounds in one sentence`,cap:`The final evidence 📁 "I arrived, checked my emails and started work…" /d/, /t/ and /ɪd/ all in one sentence. Read it aloud! #learnenglish #englishpronunciation #pronunciation #esl #britishenglish #speakenglish #englishtips #englishteacher #pasttense #phillipsenglish`}]},
 {id:"collocations",name:"Collocations: do vs make",date:"13 Dec 2026",items:[
- {k:"yt",title:"YouTube · 4:29",file:"Collocations_YouTube_1440p.mp4",fields:[["Title",`Stop Saying "Do a Decision" | Do vs Make & English Collocations`],["Description",`"Do a decision", "do a mistake", "do a crime"? If you use expressions like these, your problem probably isn't grammar: it's collocations. In this lesson you'll learn when to use DO, when to use MAKE, and when neither is right.
+ {k:"yt",title:"YouTube · 4:29",file:"Collocations_YouTube_1440p.mp4",fields:[["Title",`Stop Saying "Do a Decision" | Do vs Make in English`],["Thumbnail text",`DO OR MAKE?`],["Description",`"Do a decision", "do a mistake", "do a crime"? If you use expressions like these, your problem probably isn't grammar: it's collocations. In this lesson you'll learn when to use DO, when to use MAKE, and when neither is right.
 
 📚 In this lesson:
 • DO = tasks, work, activities (do homework, do research, do your best)
@@ -111,7 +156,7 @@ const P=[
  {k:"tt",title:"TikTok 5",file:"Collocations_TikTok_5_Quiz.mp4",hook:`Can you get all 5 right?`,cap:`Collocation quiz 🧠 Choose the right verb: ___ a decision, ___ research, ___ a question, ___ a crime, ___ progress. Comment your score! #englishquiz #learnenglish #collocations #esl #englishvocabulary #domake #britishenglish #englishtips #englishteacher #phillipsenglish`},
  {k:"tt",title:"TikTok 6",file:"Collocations_TikTok_6_Study_Tip.mp4",hook:`Learn vocabulary the smart way`,cap:`Don't write "decision". Write "MAKE a decision" ✍️ Learn words with their partners and make your own example sentence. Small change, big difference! #learnenglish #studytips #collocations #esl #englishvocabulary #speakenglish #britishenglish #englishtips #englishteacher #phillipsenglish`}]},
 {id:"superhero",name:"10 superhero idioms",date:"13 Dec 2026",items:[
- {k:"yt",title:"YouTube · 6:54",file:"Superhero_Idioms_YouTube_1440p.mp4",fields:[["Title",`10 Superhero Idioms for Real English (Avengers: Doomsday Special)`],["Description",`With Avengers: Doomsday on the horizon, let's learn 10 English idioms inspired by superheroes and villains, and you can actually use them at work and in everyday conversation. Stay to the end for the quiz!
+ {k:"yt",title:"YouTube · 6:54",file:"Superhero_Idioms_YouTube_1440p.mp4",fields:[["Title",`10 Superhero Idioms for Real English (Avengers Special)`],["Thumbnail text",`SAVE THE DAY`],["Description",`With Avengers: Doomsday on the horizon, let's learn 10 English idioms inspired by superheroes and villains, and you can actually use them at work and in everyday conversation. Stay to the end for the quiz!
 
 📚 The 10 idioms:
 • save the day – solve a problem just before things go wrong
@@ -230,19 +275,22 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const TX=[];const reg=t=>(TX.push(t),TX.length-1);
 let filt='all';
 const F=document.getElementById('f');
-F.innerHTML=[['all','All'],['todo','Not posted'],...P.map(p=>[p.id,p.name.split(' (')[0].split(':')[0]])].map(([k,l])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+F.innerHTML=[['all','To post'],['posted','Posted'],...P.map(p=>[p.id,p.name.split(' (')[0].split(':')[0]])].map(([k,l])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
 const field=(label,text,big)=>`<div class="field"><div class="fl"><span>${esc(label)}</span><button class="copy" data-t="${reg(text)}">Copy</button></div><div class="txt${big?' hook':''}">${esc(text)}</div></div>`;
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();TX.length=0;
- const html=P.filter(p=>filt==='all'||filt==='todo'||filt===p.id).map(p=>{
-  const its=p.items.map((it,i)=>({it,key:p.id+':'+i})).filter(({it,key})=>(filt!=='todo'||!posted[key])&&(!q||JSON.stringify(it).toLowerCase().includes(q)||p.name.toLowerCase().includes(q)));
+ const html=P.filter(p=>filt==='all'||filt==='posted'||filt===p.id).map(p=>{
+  const its=p.items.map((it,i)=>({it,key:p.id+':'+i})).filter(({it,key})=>(filt==='posted'?!!posted[key]:!posted[key])&&(!q||JSON.stringify(it).toLowerCase().includes(q)||p.name.toLowerCase().includes(q)));
   if(!its.length)return'';const n=p.items.filter((it,i)=>posted[p.id+':'+i]).length;
   return `<section class="proj" id="${esc(p.id)}"><div class="ph"><h2>${esc(p.name)}</h2><span class="meta">${esc(p.date)} · ${n}/${p.items.length} posted</span></div><div class="prog"><i style="width:${100*n/p.items.length}%"></i></div>`+
    its.map(({it,key})=>`<div class="item${posted[key]?' done':''}"><div class="it"><div><h3><span class="tagl ${it.k}">${it.k==='yt'?'YouTube':'TikTok'}</span>${esc(it.title)}</h3><div class="file">🎬 ${esc(it.file)}</div></div><label class="posted"><input type="checkbox" data-key="${esc(key)}" ${posted[key]?'checked':''}>Posted</label></div>`+
     (it.fields?it.fields.map(([l,t])=>field(l,t)).join(''):field('On-screen text hook',it.hook,true)+field('Caption + hashtags',it.cap))+`</div>`).join('')+`</section>`}).join('');
- document.getElementById('list').innerHTML=html||'<p class="empty">Nothing matches. Clear the search or pick another filter.</p>'}
+ document.getElementById('list').innerHTML=html||(filt==='posted'?'<p class="empty">Nothing posted yet. Tick Posted on a video and it moves here.</p>':'<p class="empty">All caught up: everything here is posted. Untick a video under Posted to bring it back.</p>')}
+const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
+function showToast(k){toast.innerHTML='Posted, hidden from your list <button class="undo" data-u="'+esc(k)+'">Undo</button>';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5000)}
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(b){const t=TX[+b.dataset.t];try{await navigator.clipboard.writeText(t);b.textContent='Copied';b.classList.add('ok')}catch(err){const r=document.createRange();r.selectNodeContents(b.closest('.field').querySelector('.txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600);return}
  const c=e.target.closest('.chip');if(c){filt=c.dataset.k;F.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}});
-document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.key;if(k){if(e.target.checked)posted[k]=Date.now();else delete posted[k];save();render()}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.key;if(k){if(e.target.checked){posted[k]=Date.now();showToast(k)}else delete posted[k];save();const it=e.target.closest('.item');if(it){it.classList.add('leaving');setTimeout(render,280)}else render()}});
+document.addEventListener('click',e=>{const u=e.target.closest('.undo');if(u){delete posted[u.dataset.u];save();toast.classList.remove('on');render()}});
 document.getElementById('q').addEventListener('input',render);
 render();
 }
