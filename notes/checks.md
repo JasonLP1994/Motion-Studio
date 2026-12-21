@@ -141,8 +141,15 @@ End every Phillips English YouTube description (including Shorts) with:
 - DON'T use synthetic UI blips/clicks/"install" beeps or a sound on every graphic. Jason: "they sound like a weird machine".
 - DON'T remove everything either: the quiz countdown NEEDS sound.
 - DO keep effects few and purposeful (remove any sound you can't justify): dialogue first, music ducked under it, effects last.
-  - Quiz countdown: warm wooden clock tick-tock (0.5 s), ~-22 dB under voice peaks; music lifts slightly during the hold.
-  - Answer reveal / key fact: ONE soft bell (sine partials, natural decay) ~-21 dB; smaller bell (~-27 dB) when a new word "lands".
+  - Quiz countdown: ONE very soft wooden tick per second (~-31 dB under voice peaks). No tick-tock, no bells (Jason: "the beeping is annoying").
+  - No bells on answers or word reveals by default.
   - Whoosh only for real motion/time shifts (e.g. a background change), never on every cut or B-roll.
   - Nothing on sticky notes, B-roll cuts or "Number X" headings.
 - Generator: pipeline/projects/very-upgrades/v2/mix4.py (tick() and bell() are synthesised so they sound acoustic, not UI).
+
+## Music under lessons (21 Dec 2026, from Jason + research)
+- DO use soothing, relaxing, instrumental music: soft ambient pad / gentle piano, warm (little top end), steady loudness, no beat drops, no vocals. Current default: Mixkit #584 "Rest Now" (5:00, loops once with a 6 s crossfade).
+- DON'T use upbeat "corporate positive" tracks (Mixkit #634) under teaching: Jason found them annoying.
+- Level: ~22–28 dB under the voice while he speaks (if you can follow the music while he talks, it's too loud), rising a little in pauses and during quiz countdowns.
+- Pick tracks by measuring: loudness range under ~8 dB, low brightness, few transient peaks (see v2/mix5.py and the analysis in the very-upgrades README).
+- Sources: mubert.com/blog/background-music-for-videos-podcasts-levels, overseeros.com/blog/background-music-volume-under-voiceover, foximusic.com/blog/explainer-video-music-background, community.udemy.com.
