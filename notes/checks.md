@@ -136,3 +136,13 @@ End every Phillips English YouTube description (including Shorts) with:
 - DO keep the lesson visible during B-roll (a small word chip, captions continue).
 - DO move screen-locked graphics to a floating card when a close-up crops the screen out.
 - B-roll source: Mixkit Stock Video Free License clips (check the item's license is videoFree). Scripts: pipeline/projects/very-upgrades (p2: shots.py, base2.py, gfx2.py).
+
+## Sound effects: when, where, how (21 Dec 2026, from Jason + research)
+- DON'T use synthetic UI blips/clicks/"install" beeps or a sound on every graphic. Jason: "they sound like a weird machine".
+- DON'T remove everything either: the quiz countdown NEEDS sound.
+- DO keep effects few and purposeful (remove any sound you can't justify): dialogue first, music ducked under it, effects last.
+  - Quiz countdown: warm wooden clock tick-tock (0.5 s), ~-22 dB under voice peaks; music lifts slightly during the hold.
+  - Answer reveal / key fact: ONE soft bell (sine partials, natural decay) ~-21 dB; smaller bell (~-27 dB) when a new word "lands".
+  - Whoosh only for real motion/time shifts (e.g. a background change), never on every cut or B-roll.
+  - Nothing on sticky notes, B-roll cuts or "Number X" headings.
+- Generator: pipeline/projects/very-upgrades/v2/mix4.py (tick() and bell() are synthesised so they sound acoustic, not UI).
