@@ -141,8 +141,9 @@ End every Phillips English YouTube description (including Shorts) with:
 - DON'T use synthetic UI blips/clicks/"install" beeps or a sound on every graphic. Jason: "they sound like a weird machine".
 - DON'T remove everything either: the quiz countdown NEEDS sound.
 - DO keep effects few and purposeful (remove any sound you can't justify): dialogue first, music ducked under it, effects last.
-  - Quiz countdown: ONE very soft wooden tick per second (~-31 dB under voice peaks). No tick-tock, no bells (Jason: "the beeping is annoying").
-  - No bells on answers or word reveals by default.
+  - Rule (Jason): calm, tranquil, LOW music + sound effects that are NOTICEABLE but ONLY on important moments.
+  - Important moments = the key word/answer reveal (soft air swoosh into a real soft bell, ~-19 dB under voice peaks), quiz answers (soft bell ~-16 dB), the quiz countdown (one soft wooden tick per second ~-26 dB), new sections / background changes (soft low whoosh ~-20 dB).
+  - Nothing on B-roll cuts, notes, headings, captions or "Number X". Recorded sounds (fs-571513 bell, fs-169867 swoosh, fs-816262 quiet whoosh), not synthetic UI beeps. See v2/mix6.py.
   - Whoosh only for real motion/time shifts (e.g. a background change), never on every cut or B-roll.
   - Nothing on sticky notes, B-roll cuts or "Number X" headings.
 - Generator: pipeline/projects/very-upgrades/v2/mix4.py (tick() and bell() are synthesised so they sound acoustic, not UI).
