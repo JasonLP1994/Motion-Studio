@@ -13,3 +13,13 @@ Ideas were studied and rewritten in our own words for Phillips English; no files
 | [WyattBlue/auto-editor](https://github.com/WyattBlue/auto-editor) | Unlicense | Margin/threshold silence cutting; useful as a quick first pass, but cut from words for final edits |
 
 Inspected 2026-12-13.
+
+## Second wave (21 Dec 2026): sound, music, attention
+| Repo | Licence | What we learned |
+|---|---|---|
+| [mrpaidsocial/mrpaidsocial-video-editor-agent](https://github.com/mrpaidsocial/mrpaidsocial-video-editor-agent) | none stated (read only) | VO→SFX→bed hierarchy, bed ~19–20 dB under VO peaks, whooshes only on section cuts, hits on the exact word, verify in dB; 4-layer video QA |
+| [echris6/motion-video-kit](https://github.com/echris6/motion-video-kit) | MIT | Client-rejection lessons: synthesised SFX rejected, real recordings with HP/LP, per-event in-band levels with floors and caps, replace (don't delete) disliked sounds, offer 2–3 music options at equal loudness |
+| [Viprasol-Tech/claude-video-editing-skills](https://github.com/Viprasol-Tech/claude-video-editing-skills) | MIT | course-module pacing (slower for lessons, minimal music), longform-retention re-engagement beats |
+| [YildizDikme/claude-video-edit](https://github.com/YildizDikme/claude-video-edit) | MIT | No sound on transitions by default, music 18–22 dB under voice, client complaints about too-close faces/punch-ins/freezes |
+| [kevinbadi/open-edits](https://github.com/kevinbadi/open-edits) | MIT | Punches must be rare: one hero word per section |
+Distilled into references/sound-music-attention.md. No files copied except our own scripts.
