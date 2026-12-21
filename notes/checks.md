@@ -125,3 +125,7 @@ End every Phillips English YouTube description (including Shorts) with:
 - DO keep YouTube titles ≤ 60 characters with the search words in the first 40; run `youtube-channel/scripts/title_lint.py`. DON'T stack "|" and brackets (the old Detective/Coffee titles were 89/80 chars and got cut off).
 - DO give every YouTube video 1–3 words of thumbnail text that don't repeat the title.
 - DO run `chapters_check.py` with the final duration before handing over chapters.
+
+## Long videos (21 Dec 2026)
+- DON'T smooth audio envelopes with np.convolve and a 1 s kernel on long audio (O(N·K), hung for an hour). DO use a cumulative-sum moving average.
+- DO check each take for a virtual-background switch (sample a corner region over time) before placing screen-locked graphics.
