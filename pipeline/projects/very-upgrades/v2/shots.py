@@ -27,8 +27,8 @@ for ph,s,clip,cin in BR:
         if a<h1 and b>h0: b=min(b,h0)
     if b-a>=1.2: brolls.append(dict(a=round(a*FPS)/FPS,b=round(b*FPS)/FPS,clip=clip,cin=cin,ph=ph))
 # ---- shots: split items > 5 s at word gaps, assign framing
-SHOTS={'W':(1.0,1.03,0.45,0.30),'M':(1.17,1.19,0.45,0.30),'C':(1.32,1.32,0.45,0.28),'ZI':(1.0,1.15,0.45,0.29),'ZO':(1.22,1.0,0.45,0.29),'MR':(1.14,1.16,0.41,0.30)}
-PAT=['W','M','C','W','MR','C','M','ZI','W','C','M','W','MR','C','ZO','M']
+SHOTS={'W':(1.0,1.03,0.45,0.30),'M':(1.12,1.14,0.45,0.30),'C':(1.22,1.24,0.45,0.29),'ZI':(1.0,1.10,0.45,0.29),'ZO':(1.14,1.0,0.45,0.29),'MR':(1.10,1.12,0.42,0.30)}
+PAT=['W','M','W','C','M','W','ZI','MR','W','M','C','W','ZO','M']
 segs=[];pi=0;prev=None
 for k,it in enumerate(IT):
     o=it['o'];n=it['n']
@@ -40,7 +40,7 @@ for k,it in enumerate(IT):
     t=0;last=0
     for a_,b_ in zip(ws,ws[1:]):
         g0=(a_['e']-o);gap=b_['s']-a_['e']
-        if g0-last>=3.5 and gap>0.12 and (o+n/FPS)-(b_['s'])>1.8 and (g0-last>=5.5 or (gap>0.22 and g0-last>=4.0)) or (g0-last>=6.0 and (o+n/FPS)-(b_['s'])>1.5):
+        if g0-last>=4.0 and gap>0.12 and (o+n/FPS)-(b_['s'])>2.0 and (g0-last>=6.5 or (gap>0.25 and g0-last>=4.5)) or (g0-last>=7.5 and (o+n/FPS)-(b_['s'])>1.5):
             cut=round(((a_['e']+b_['s'])/2-o)*FPS)
             if cut-cuts[-1]>=45: cuts.append(cut);last=cut/FPS
     cuts.append(n)
