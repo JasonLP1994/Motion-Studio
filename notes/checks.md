@@ -129,3 +129,10 @@ End every Phillips English YouTube description (including Shorts) with:
 ## Long videos (21 Dec 2026)
 - DON'T smooth audio envelopes with np.convolve and a 1 s kernel on long audio (O(N·K), hung for an hour). DO use a cumulative-sum moving average.
 - DO check each take for a virtual-background switch (sample a corner region over time) before placing screen-locked graphics.
+
+## Keep attention at all times: camera + B-roll (21 Dec 2026, from Jason)
+- DO vary the framing: something should change on screen every few seconds. Cycle wide / medium / close-up with occasional slow push-ins and zoom-outs (punch-ins 1.0–1.32 on 4K, smooth eased zooms, not snaps). No single framing longer than ~6 s.
+- DO use B-roll SMARTLY, not on a timer: only on lines that paint a picture (a story, a joke, an example situation), roughly one every 30–60 s. Never during quiz questions/countdowns, never over the key teaching moment (the new word's reveal stays on Jason or the graphic).
+- DO keep the lesson visible during B-roll (a small word chip, captions continue).
+- DO move screen-locked graphics to a floating card when a close-up crops the screen out.
+- B-roll source: Mixkit Stock Video Free License clips (check the item's license is videoFree). Scripts: pipeline/projects/very-upgrades (p2: shots.py, base2.py, gfx2.py).

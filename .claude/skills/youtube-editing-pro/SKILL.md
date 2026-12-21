@@ -11,6 +11,8 @@ description: >-
 
 # YouTube editing, next level (Phillips English playbook)
 
+> **Jason's #1 goal: keep the audience's attention at all times.** Vary the camera (wide/medium/close, slow push-ins and zoom-outs, nothing static for more than ~6 s) and add B-roll *smartly* — only where a line paints a picture, about one cutaway every 30–60 s, never as an obvious timer. See notes/checks.md → "Keep attention at all times".
+
 **Priority order:** the user's own instructions for this video → `CLAUDE.md` / `notes/checks.md` → this skill →
 the specialist skills (caption-animation, kinetic-typography, short-form-video, longform-to-shorts, ...).
 
