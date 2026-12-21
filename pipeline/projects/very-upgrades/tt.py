@@ -48,11 +48,11 @@ def panel_content(fr,t,n):
         ov=Image.new('RGBA',(W,H),(0,0,0,0));scene1(ov,t);crop=ov.crop((1500,300,2560,1000)).resize((1060,700))
         fr.alpha_composite(crop,(10,130))
     elif s in(2,3):
-        im=screen_main(t,1000,600)
-        if im: fr.alpha_composite(im,(40,150))
+        im=screen_main(t,1000,490)
+        if im: fr.alpha_composite(im,(40,105))
         for k,(tt_,a_,b_) in NOTES.items():
             if tt_-0.1<=t<min(tt_+3.4,EV[k][3]):
-                nim=NOTEIM[k].resize((int(NOTEIM[k].width*0.9),int(NOTEIM[k].height*0.9)));fr.alpha_composite(nim,(int(540-nim.width/2),560))
+                nim=NOTEIM[k].resize((int(NOTEIM[k].width*0.76),int(NOTEIM[k].height*0.76)));fr.alpha_composite(nim,(int(540-nim.width/2),585))
     else:
         L_=screen_quiz(t,'L',1000,380);R_=screen_quiz(t,'R',1000,330)
         if L_: fr.alpha_composite(L_,(40,110))

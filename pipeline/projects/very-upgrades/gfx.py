@@ -65,7 +65,7 @@ for k,(old,new,mean,ex,exph) in enumerate(UP):
 for k in range(10):
     nxt=EV[k+1][0] if k<9 and k!=4 else None
     EV[k][3]=nxt-0.2 if nxt else (T('now think',EV[k][0],2)-0.1 if k==4 else T('now here',EV[k][0],3)-0.1)
-NOTES={0:(T('notice',EV[0][0]),'absolutely exhausted  ✓','very exhausted  ✗'),1:(T('am i actually',EV[1][0]),'Am I actually starving?','No. Just thinking about lunch!'),
+NOTES={0:(T('notice',EV[0][0]),'absolutely exhausted +','very exhausted -'),1:(T('am i actually',EV[1][0]),'Am I actually starving?','No. Just thinking about lunch!'),
  3:(T('be careful',EV[3][0]),'Only slightly annoyed?','"Furious" might be too strong'),8:(T('in a formal',EV[8][0]),'In a formal situation:','"extremely disappointing"')}
 Q=[('After working for 12 hours, I\'m','very tired.'),('I haven\'t eaten since breakfast. I\'m','very hungry.'),('I\'m','very happy that you passed your exam.'),('He was','very angry about the decision.'),('It\'s','very cold this morning.'),
  ('Meeting this deadline is','very important.'),('The company has made a','very big investment.'),('That was a','very good presentation.'),('The weather was','very bad.'),('I thought the documentary was','very interesting.')]
@@ -74,6 +74,10 @@ QT=[];a=ST['4']
 for k in range(10):
     tq=T('|'.join('number '+x for x in NUMW[k].split('|')),a,4) if k<9 else T('finally',a,4);ta=T('the answer',tq,4);QT.append((tq,ta));a=ta
 # ---------- drawing helpers ----------
+def mark(d,x,y,s,ok,col=None):
+    col=col or (GREEN if ok else RED);w=max(3,int(s*0.2))
+    if ok: d.line([(x,y+s*0.55),(x+s*0.36,y+s*0.9),(x+s,y+s*0.1)],fill=col,width=w,joint='curve')
+    else: d.line([(x,y+s*0.1),(x+s*0.85,y+s*0.95)],fill=col,width=w);d.line([(x+s*0.85,y+s*0.1),(x,y+s*0.95)],fill=col,width=w)
 def glass(w,h,r=26):
     im=Image.new('RGBA',(w,h),(0,0,0,0));d=ImageDraw.Draw(im)
     d.rounded_rectangle([0,0,w-1,h-1],r,fill=(10,10,14,236));return im,d
@@ -103,28 +107,38 @@ def screen_main(t,w,h):
     d.text((44*u,72*u),ot,font=fo,fill=(GREY if t>=tw-0.15 else WHITE)+(int(255*a),))
     if t>=tw-0.15:
         s_=ease((t-tw+0.15)/0.35);d.line([44*u,72*u+36*u,44*u+ow*s_,72*u+36*u],fill=RED,width=int(7*u))
-        p=ease((t-tw)/0.8);sz=int(118*u);fn=F(INB,sz)
+        p=ease((t-tw)/0.8);sz=int(112*u);fn=F(INB,sz);NC=(170,226,255) if new=='freezing' else GOLD
         while d.textlength(new.upper(),font=fn)>w-90*u: sz-=4;fn=F(INB,sz)
         sc=0.85+0.15*eback((t-tw)/0.35)
-        tmp=Image.new('RGBA',(int(w),int(150*u)),(0,0,0,0));td=ImageDraw.Draw(tmp);td.text((0,0),new.upper(),font=fn,fill=GOLD)
+        tmp=Image.new('RGBA',(int(w),int(150*u)),(0,0,0,0));td=ImageDraw.Draw(tmp);td.text((0,0),new.upper(),font=fn,fill=NC)
         if sc!=1: tmp=tmp.resize((int(tmp.width*sc),int(tmp.height*sc)),Image.BILINEAR)
-        tmp.putalpha(tmp.split()[3].point(lambda v:int(v*clamp((t-tw)/0.15))));im.alpha_composite(tmp,(int(44*u),int(140*u)))
-        fm=F(SERI,int(42*u));d.text((44*u,272*u),'= '+mean,font=fm,fill=WHITE)
-        bx=44*u;by=336*u;bw=w-88*u;fs=F(MONO,int(18*u))
-        d.rounded_rectangle([bx,by,bx+bw,by+10*u],5*u,fill=(50,50,56));d.rounded_rectangle([bx,by,bx+max(10*u,bw*p),by+10*u],5*u,fill=(GOLD if p<1 else GREEN))
-        d.text((bx+bw,by-26*u),('INSTALLING… ' if p<1 else 'UPGRADED ✓ ')+f'{int(p*100)}%',font=fs,fill=(GOLD if p<1 else GREEN),anchor='ra')
+        tmp.putalpha(tmp.split()[3].point(lambda v:int(v*clamp((t-tw)/0.15))));im.alpha_composite(tmp,(int(44*u),int(132*u)))
+        fm=F(SERI,int(46*u))
+        while d.textlength('= '+mean,font=fm)>w-80*u: fm=F(SERI,fm.size-2)
+        d.text((44*u,250*u),'= '+mean,font=fm,fill=WHITE)
+        bx=44*u;by=316*u;bw=w-88*u
+        d.rounded_rectangle([bx,by,bx+bw,by+8*u],4*u,fill=(50,50,56));d.rounded_rectangle([bx,by,bx+max(8*u,bw*p),by+8*u],4*u,fill=(NC if p<1 else GREEN))
+        if k==0:
+            q=ease((t-tw-0.2)/2.4);lv=1-0.96*q;x0=w-210*u;y0=84*u;col=GREEN if lv>0.5 else (GOLD if lv>0.22 else RED)
+            d.rounded_rectangle([x0,y0,x0+150*u,y0+62*u],10*u,outline=WHITE,width=int(5*u));d.rectangle([x0+152*u,y0+18*u,x0+162*u,y0+44*u],fill=WHITE)
+            if lv>0.1 or int(t*3)%2==0: d.rounded_rectangle([x0+10*u,y0+10*u,x0+10*u+max(8*u,130*u*lv),y0+52*u],5*u,fill=col)
     if t>=te-0.1:
-        a=clamp((t-te+0.1)/0.3);fe=F(SER,int(36*u));ls=wrap('“'+ex+'”',fe,w-100*u)
-        y=370*u
-        for j,l in enumerate(ls[:2]):
+        a=clamp((t-te+0.1)/0.3);sz=int(50*u);fe=F(SER,sz);ls=wrap('“'+ex+'”',fe,w-80*u)
+        while len(ls)*sz*1.12>(h-340*u-14*u): sz-=2;fe=F(SER,sz);ls=wrap('“'+ex+'”',fe,w-80*u)
+        y=340*u
+        for j,l in enumerate(ls):
             x=44*u
             for wd in l.split(' '):
                 key=new in wd.lower()
-                d.text((x,y+j*46*u),wd,font=fe,fill=(GOLD if key else (225,225,230))+(int(255*a),));x+=d.textlength(wd+' ',font=fe)
+                d.text((x,y+j*sz*1.12),wd,font=fe,fill=(NC if key else (235,235,240))+(int(255*a),));x+=d.textlength(wd+' ',font=fe)
     return im
 def note(a,b,w=720):
     f1=F(SER,56);f2=F(SERI,48);h=190;im=Image.new('RGBA',(w,h),(0,0,0,0));d=ImageDraw.Draw(im)
-    d.rounded_rectangle([0,0,w-1,h-1],28,fill=(255,214,90,250));d.text((36,30),a,font=f1,fill=INK);d.text((36,106),b,font=f2,fill=(70,50,10))
+    d.rounded_rectangle([0,0,w-1,h-1],28,fill=(255,214,90,250))
+    for tx_,y_,f_,c_ in ((a,30,f1,INK),(b,106,f2,(70,50,10))):
+        mk=tx_[-1] if tx_[-2:] in(' +',' -') else None;tx_=tx_[:-2] if mk else tx_
+        d.text((36,y_),tx_,font=f_,fill=c_)
+        if mk: mark(d,36+d.textlength(tx_,font=f_)+22,y_+8,44,mk=='+',(20,130,60) if mk=='+' else (200,30,40))
     return im.rotate(-2,expand=True,resample=Image.BICUBIC)
 NOTEIM={k:note(v[1],v[2]) for k,v in NOTES.items()}
 def screen_quiz(t,side,w,h):
@@ -144,7 +158,9 @@ def screen_quiz(t,side,w,h):
                 tt=[T('first word',tc,4),T('second word',tc,4),T('third word',tc,4)][j]
                 if t>=tt-0.1:
                     y=110*u+j*82*u;d.ellipse([40*u,y,92*u,y+52*u],fill=RED);d.text((66*u,y+26*u),a_,font=F(INB,int(30*u)),fill=WHITE,anchor='mm')
-                    d.text((110*u,y+26*u),b_,font=F(SER,int(36*u)),fill=WHITE,anchor='lm')
+                    fz=F(SER,int(44*u))
+                    while d.textlength(b_,font=fz)>w-130*u: fz=F(SER,fz.size-2)
+                    d.text((108*u,y+26*u),b_,font=fz,fill=WHITE,anchor='lm')
         else:
             tw_=T('write your three',tc,4);tu=T('phillipsenglish',tc,4) if True else 0
             if t>=tu-0.2:
@@ -154,10 +170,13 @@ def screen_quiz(t,side,w,h):
             else:
                 ex=['Yesterday I watched a fascinating documentary.','Today I\'m absolutely exhausted.','Tomorrow I have a crucial meeting.']
                 te=T('for example',tc,4);n=sum(1 for x in [te,T('today i',te,4),T('tomorrow',te,4)] if t>=x-0.1)
-                fe=F(SER,int(30*u));y=50*u
+                if n==0:
+                    d.text((36*u,30*u),'PICK 3 WORDS',font=F(INB,int(32*u)),fill=GOLD)
+                    for q_,up_ in enumerate(UP): d.text((36*u+(q_//5)*(w/2-20*u),92*u+(q_%5)*56*u),up_[1],font=F(SER,int(44*u)),fill=WHITE)
+                fe=F(SER,int(40*u));y=30*u
                 for s in ex[:n]:
-                    for l in wrap(s,fe,w-80*u): d.text((40*u,y),l,font=fe,fill=WHITE);y+=40*u
-                    y+=18*u
+                    for l in wrap(s,fe,w-80*u): d.text((36*u,y),l,font=fe,fill=WHITE);y+=44*u
+                    y+=14*u
         return im
     # halfway
     if k==4 and t>=ta+2.0:
@@ -166,13 +185,13 @@ def screen_quiz(t,side,w,h):
         return im
     if side=='L':
         d.text((36*u,30*u),f'QUESTION {k+1:02d} / 10',font=F(INB,int(32*u)),fill=GOLD)
-        a_,b_=Q[k];fq=F(SER,int(50*u));words=(a_+' '+b_).split(' ');na=len(a_.split(' '))
-        lines=wrap(a_+' '+b_,fq,w-70*u);y=96*u;idx=0
+        a_,b_=Q[k];fq=F(SER,int(58*u));words=(a_+' '+b_).split(' ');na=len(a_.split(' '))
+        lines=wrap(a_+' '+b_,fq,w-60*u);y=88*u;idx=0
         for l in lines:
             x=40*u
             for wd in l.split(' '):
                 d.text((x,y),wd,font=fq,fill=(RED if idx>=na and idx<na+2 else WHITE));x+=d.textlength(wd+' ',font=fq);idx+=1
-            y+=64*u
+            y+=66*u
     else:
         hi=[i for i,h_ in enumerate(HOLDS) if h_<=t<h_+HN[i]]
         if hi:
@@ -186,7 +205,7 @@ def screen_quiz(t,side,w,h):
             new=UP[k][1];s=0.7+0.3*eback((t-ta)/0.35);sz=int(96*u)
             while D0.textlength(new.upper(),font=F(INB,sz))>w*0.9: sz-=3
             fn=F(INB,max(8,int(sz*s)));d.text((w/2,h*0.46),new.upper(),font=fn,fill=GOLD,anchor='mm')
-            d.text((w/2,h*0.7),'✓ correct?',font=F(SER,int(34*u)),fill=GREEN,anchor='mm')
+            mark(d,w/2-30*u,h*0.64,60*u,True)
         else:
             d.text((w/2,h/2),'?',font=F(INB,int(160*u)),fill=(70,70,78),anchor='mm')
     return im
@@ -218,7 +237,7 @@ def scene1(ov,t):
         im.putalpha(im.split()[3].point(lambda v:int(v*a)));ov.alpha_composite(im,(X0,Y0+60))
     elif thol-0.3<=t<tnot-0.2:
         s=1.2-0.2*eback((t-thol+0.3)/0.35);im=Image.new('RGBA',(860,300),(0,0,0,0));d=ImageDraw.Draw(im);d.rounded_rectangle([0,0,859,299],150,fill=(255,214,90,250))
-        d.text((430,110),'"VERY"',font=F(INB,96),fill=INK,anchor='mm');d.text((430,215),'is going on holiday ✈',font=F(SERI,56),fill=(70,50,10),anchor='mm')
+        d.text((430,110),'"VERY"',font=F(INB,96),fill=INK,anchor='mm');d.text((430,215),'is going on holiday!',font=F(SERI,56),fill=(70,50,10),anchor='mm')
         im=im.rotate(4,expand=True,resample=Image.BICUBIC);im=im.resize((int(im.width*s),int(im.height*s)));ov.alpha_composite(im,(int(X0+430-im.width/2),int(Y0+200-im.height/2)))
     elif tnot-0.2<=t<end-0.2:
         im=Image.new('RGBA',(860,330),(0,0,0,0));d=ImageDraw.Draw(im);d.rounded_rectangle([0,0,859,329],34,fill=(10,10,14,228))

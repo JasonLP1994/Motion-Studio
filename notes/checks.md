@@ -154,3 +154,11 @@ End every Phillips English YouTube description (including Shorts) with:
 - Level: ~22–28 dB under the voice while he speaks (if you can follow the music while he talks, it's too loud), rising a little in pauses and during quiz countdowns.
 - Pick tracks by measuring: loudness range under ~8 dB, low brightness, few transient peaks (see v2/mix5.py and the analysis in the very-upgrades README).
 - Sources: mubert.com/blog/background-music-for-videos-podcasts-levels, overseeros.com/blog/background-music-volume-under-voiceover, foximusic.com/blog/explainer-video-music-background, community.udemy.com.
+
+## Before delivery: catch these (21 Dec 2026)
+- DON'T put ✓ ✗ ✈ in Caladea/serif text: they render as empty boxes. Draw them (`mark()` in very-upgrades/gfx.py) and zoom into a frame with every symbol before sending.
+- DO check every on-screen panel in every state for blank screens (e.g. between two lines of an example).
+- DO open with the strongest contrast in ~10–12 s, then the sting; the question/intro comes after.
+- DO give 3–4 items in a list lesson their own treatment (battery for exhausted, frost for freezing...) and add a silent quick-check card halfway.
+- DO make on-screen example text large enough for a phone (~50 px+ at 1440p).
+- DO apply sound changes to the TikToks too, not only the YouTube video.
