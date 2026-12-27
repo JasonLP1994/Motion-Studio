@@ -162,3 +162,9 @@ End every Phillips English YouTube description (including Shorts) with:
 - DO give 3–4 items in a list lesson their own treatment (battery for exhausted, frost for freezing...) and add a silent quick-check card halfway.
 - DO make on-screen example text large enough for a phone (~50 px+ at 1440p).
 - DO apply sound changes to the TikToks too, not only the YouTube video.
+
+## TikTok layout: FULL SCREEN of Jason (27 Dec 2026, from Jason)
+- DON'T use the half-graphics / half-Jason split screen. Jason: "this half and half isn't as effective as a full version of me".
+- DO fill the whole frame with Jason and design the graphics to sit OVER the shot, in the space above his head. Never on his face or the countdown on his face.
+- How: 1080x1660 crop of the 4K take placed at y=260; the background above his head is extended and softly blurred so the studio (not a black panel) shows behind graphics (y 120-480) and captions (y ~556). Big outlined words with no boxes where possible. Keep the bottom ~370 px free for TikTok's own text and buttons.
+- Code: pipeline/projects/very-upgrades/v3-fullscreen/ (vbase.py = vertical base, ttf.py = graphics).

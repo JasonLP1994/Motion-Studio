@@ -12,6 +12,7 @@ description: >-
 # YouTube editing, next level (Phillips English playbook)
 
 > **Jason's #1 goal: keep the audience's attention at all times.** Vary the camera (wide/medium/close, slow push-ins and zoom-outs, nothing static for more than ~6 s) and add B-roll *smartly* — only where a line paints a picture, about one cutaway every 30–60 s, never as an obvious timer. See notes/checks.md → "Keep attention at all times".
+> **TikToks are FULL SCREEN Jason** with graphics over the shot above his head; never the split-screen panel layout. See notes/checks.md → "TikTok layout".
 > **Sound effects:** few and acoustic (warm clock tick for countdowns, one soft bell for answers/key reveals, whoosh only for real motion). Never synthetic UI blips on every graphic. See notes/checks.md → "Sound effects: when, where, how" and **references/sound-music-attention.md** (research-backed rules + `scripts/sfx_check.py`).
 
 **Priority order:** the user's own instructions for this video → `CLAUDE.md` / `notes/checks.md` → this skill →
