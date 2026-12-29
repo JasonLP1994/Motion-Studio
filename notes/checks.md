@@ -168,3 +168,6 @@ End every Phillips English YouTube description (including Shorts) with:
 - DO fill the whole frame with Jason and design the graphics to sit OVER the shot, in the space above his head. Never on his face or the countdown on his face.
 - How: 1080x1660 crop of the 4K take placed at y=260; the background above his head is extended and softly blurred so the studio (not a black panel) shows behind graphics (y 120-480) and captions (y ~556). Big outlined words with no boxes where possible. Keep the bottom ~370 px free for TikTok's own text and buttons.
 - Code: pipeline/projects/very-upgrades/v3-fullscreen/ (vbase.py = vertical base, ttf.py = graphics).
+- When the footage shows his upper body (16:9 studio shots), follow the head: `track.py` finds it from skin colour, hair top lands at y~600, graphics y 110-560, captions on his chest at y~1345 (below the chin, above TikTok's own text). Code: pipeline/projects/noir-detective/v2-fullscreen/ (det.py, mixd.py).
+- Redone older TikToks also get the current sound rules (calm low music, real bell/clock only on key moments).
+- Bells go in the first real gap AFTER the answer word (mixd.py finds it); cap any effect ~8 dB under nearby voice peaks. A whoosh measured with too narrow a band came out almost as loud as his voice.
