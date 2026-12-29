@@ -266,7 +266,7 @@ def overlay(k,t,ta,tb,hold=None,tail=None):
     else:GF[k](g)
     return g.im
 # ---------- captions: Jason's words on a dark strip under his chin ----------
-CAPY=1345
+CAPY=1462
 CAPS=[[dict(w) for w in grp] for grp in D['caps']]
 for i in range(len(CAPS)-1):   # "final piece evidence. / of Read the" -> "final piece of evidence. / Read the"
     if CAPS[i][-1]['w']=='evidence.' and CAPS[i+1][0]['w']=='of':
