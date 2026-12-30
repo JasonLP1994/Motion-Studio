@@ -639,7 +639,7 @@
   {
    "id": "method",
    "t0": 24.0,
-   "t1": 27.4,
+   "t1": 27.7,
    "layers": [
     {
      "type": "label",
@@ -662,7 +662,7 @@
      "size": 96,
      "face": "grotesk",
      "rot": -2,
-     "at": 0.52,
+     "at": 0.4,
      "anim": "slide-l"
     },
     {
@@ -675,7 +675,7 @@
      "fg": "knock",
      "block": "tealDeep",
      "rot": 1.5,
-     "at": 0.94,
+     "at": 0.7,
      "anim": "slide-r"
     },
     {
@@ -686,7 +686,7 @@
      "size": 96,
      "face": "grotesk",
      "rot": -1,
-     "at": 1.36,
+     "at": 1.0,
      "anim": "slide-l"
     },
     {
@@ -699,7 +699,7 @@
      "fg": "knock",
      "block": "navy",
      "rot": 2,
-     "at": 1.78,
+     "at": 1.3,
      "anim": "slide-r"
     },
     {
@@ -710,7 +710,7 @@
      "size": 96,
      "face": "grotesk",
      "rot": -1.5,
-     "at": 2.2,
+     "at": 1.6,
      "anim": "slide-l"
     },
     {
@@ -723,14 +723,14 @@
      "fg": "knock",
      "block": "tealDeep",
      "rot": 1,
-     "at": 2.62,
+     "at": 1.9,
      "anim": "slide-r"
     }
    ]
   },
   {
    "id": "end",
-   "t0": 27.4,
+   "t0": 27.7,
    "t1": 31.0,
    "layers": [
     {
@@ -819,5 +819,5 @@
    ]
   }
  ],
- "audio": "pe-story/pe-story-sound-v3.wav"
+ "audio": "pe-story/pe-story-sound-v4.wav"
 }
