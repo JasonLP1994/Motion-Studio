@@ -5,6 +5,13 @@ Use for "write my next video", "script this", "what should I say about...". Read
 line what it needs to cover: the promise in the title, and a question the viewer can't answer yet. Offer the on-screen
 TEXT hook only (3–7 words). Never write him a spoken hook unless he asks for one in that message.
 
+**One idea carries the whole lesson.** Jason said a five-phrases-in-a-row draft "isn't the best". His own strongest scripts run on a
+single theme from first line to last (the -ED detective case, superheroes and villains). Before writing, read one of his transcripts and:
+- pick a theme that also EXPLAINS the grammar (polite requests = airline classes), keep it going into the quiz and sign-off;
+- one situation that develops, not a list; include a twist most lessons miss (e.g. being TOO polite);
+- his rhythm: full connected sentences, "Now...", "Imagine you're...", "Right, let's...", work and everyday examples, about 130 wpm;
+- three or four dry one-line jokes at most, after a teaching point, never instead of one. Don't invent stories about his life.
+
 Shape (YouTube):
 1. `[JASON'S OPENING]` then the 3 s sting (the edit adds it).
 2. One sentence on what the lesson does, then straight into it. No "before we start", no subscribe pitch.
