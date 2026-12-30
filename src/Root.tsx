@@ -27,6 +27,8 @@ import { RubyFilm } from "./ruby/RubyFilm";
 import { rubyConfig as rc } from "./ruby/config";
 import { Showreel, showreelTotal } from "./showreel/Showreel";
 import { MilitaryTitle } from "./military/Military";
+import { PeStory } from "./pe-story/PeStory";
+import peStoryCfg from "./pe-story/config.json";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -46,6 +48,7 @@ export const RemotionRoot: React.FC = () => {
       <Composition id="RubyFilm" component={RubyFilm} durationInFrames={rc.output.durationInFrames} fps={rc.output.fps} width={rc.output.width} height={rc.output.height} />
       <Composition id="Flat2D" component={Flat2D} durationInFrames={fc.output.durationInFrames} fps={fc.output.fps} width={fc.output.width} height={fc.output.height} />
       <Composition id="Showreel" component={Showreel} durationInFrames={showreelTotal} fps={30} width={1920} height={1080} />
+      <Composition id="PeStory" component={PeStory} durationInFrames={peStoryCfg.output.fps * peStoryCfg.output.seconds} fps={peStoryCfg.output.fps} width={peStoryCfg.output.width} height={peStoryCfg.output.height} />
       <Composition id="MilitaryTitle" component={MilitaryTitle} durationInFrames={1350} fps={30} width={1920} height={1080} />
       <Composition id="IonadeSting" component={IonadeSting} durationInFrames={ion.output.durationInFrames} fps={ion.output.fps} width={ion.output.width} height={ion.output.height} />
     </>
