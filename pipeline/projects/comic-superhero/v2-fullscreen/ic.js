@@ -1,0 +1,2 @@
+const {chromium}=require('playwright'),fs=require('fs');(async()=>{const b=await chromium.launch(),p=await b.newPage({viewport:{width:260,height:260}});const d=process.argv[2];fs.mkdirSync('ic',{recursive:true});
+for(const f of fs.readdirSync(d)){const s=fs.readFileSync(d+'/'+f).toString('base64');await p.setContent(`<body style="margin:0;background:transparent"><img style="width:260px;height:260px" src="data:image/svg+xml;base64,${s}">`);await p.waitForTimeout(30);await p.screenshot({path:'ic/'+f.replace('.svg','.png'),omitBackground:true})}await b.close()})()
