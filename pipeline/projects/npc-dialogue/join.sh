@@ -12,5 +12,6 @@ fit=lambda x,n:x[:n] if len(x)>=n else np.pad(x,((0,n-len(x)),(0,0)))
 y=L('a/yt_n.wav');h=fr('r/h00.mp4')*1600;a=np.concatenate([y[:h],fit(L('../v14/p2/sting.wav'),fr('r/y_s.mp4')*1600),y[h:],fit(L('../v14/p2/outro.wav'),fr('r/y_o.mp4')*1600)])
 w=wave.open('a/final.wav','wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(48000);w.writeframes(a.tobytes());w.close();print('audio s',len(a)/48000)
 P
-mkdir -p $O/masters; ffmpeg -v error -y -f concat -safe 0 -i r/cat.txt -i a/final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart $O/masters/NPC_YouTube_4K_master.mp4
+ffmpeg -v error -y -i a/final.wav -af "aresample=192000,alimiter=limit=0.82:attack=3:release=60:level=false,aresample=48000" a/final_l.wav
+mkdir -p $O/masters; ffmpeg -v error -y -f concat -safe 0 -i r/cat.txt -i a/final_l.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart $O/masters/NPC_YouTube_4K_master.mp4
 ffprobe -v error -show_entries stream=codec_type,nb_frames,duration,width -of csv=p=0 $O/masters/NPC_YouTube_4K_master.mp4; ls -la $O/masters/NPC*
