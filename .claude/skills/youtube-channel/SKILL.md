@@ -5,7 +5,7 @@ description: >-
   descriptions and tags, chapters that actually render, comment replies, the weekly upload plan and
   reading a retention export. Use for "title", "thumbnail", "description", "chapters", "hashtags",
   "reply to comments", "plan my week", "what should I post", "why do people stop watching",
-  "retention", or whenever a finished video needs its posting text. Always reads references/voice.md first.
+  "retention", "write my next video", "script", "audit my channel", or whenever a finished video needs its posting text. Always reads references/voice.md first.
 ---
 
 # YouTube channel (Phillips English)
@@ -75,3 +75,19 @@ python3 .claude/skills/youtube-channel/scripts/retention.py retention.csv --dura
 - **Slide** (steady middle bleed) → pacing; cut, don't rewrite.
 Name ONE biggest leak and one change. If hook and slide are healthy, the problem is packaging: go to section 1.
 Feed what we learn into `notes/checks.md` so the next edit uses it.
+
+## 8. Scripts
+"Write my next video" → `references/scripts.md`. His opening line stays his; we give the on-screen text hook.
+
+## 9. Ten titles and three thumbnails
+- Titles: ten, each from a different formula in `references/title-formulas.md`, linted and ranked. Show the top two and the other eight.
+- Thumbnails: make **three that differ in idea**, not colour (e.g. the mistake crossed out / Jason's reaction + 2 words / a question),
+  from real frames of him, unretouched face, 1280x720 under 2 MB, readable at 320 px wide. Look at all three at 320 px before sending.
+  He uploads them to YouTube's own thumbnail test, if his Studio offers it.
+
+## 10. Whole-channel check
+- With Claude in Chrome on his computer: `references/studio-in-chrome.md` (read only).
+- Without it: he exports the retention files and we run
+  `python3 .claude/skills/youtube-channel/scripts/channel_retention.py "Title=file.csv@399" ...`
+- Read the last ten titles as one list, thumbnails at feed size, and upload rhythm. End with ONE fix, what already works, and what to
+  leave alone for now. Never a list of twenty problems.
