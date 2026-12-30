@@ -19,7 +19,7 @@ When a video is uploaded or pointed to, first take a **quick look** (a frame con
 2. **"Words on screen?"** (multi-select, header `Words`)
    - `Kinetic captions` (`kinetic-typography` / `caption-animation`), `Duppy slam words` (`duppy-hype` grammar), `Clean subtitles` (`caption-animation`, calm), `No on-screen text`.
 3. **"Visuals and wow moments?"** (multi-select, header `Visuals`)
-   - `Images, emojis, icons` (from `inputs/`, emoji font/Twemoji, icon sets), `Motion b-roll cutaways` (`motion-broll`), `3D / C4D moment` (`threejs-*`, `particle-system`, `C4DMoGraph`), `Shader / particle moment` (`shader-art-coding`, `shader-glsl`, `particle-system`).
+   - `Images, emojis, icons` (from `inputs/`, emoji font/Twemoji, icon sets), `Motion b-roll cutaways` (`motion-broll`), `3D / C4D moment` (`threejs-*`, `particle-system`, `C4DMoGraph`), `Shader / particle moment` (`shader-art-coding`, `shader-glsl`, `particle-system`), `Code-drawn art / collage` (`claude-drawing`: 83 painted styles, Vox paper collage, drawn-on reveals), `Vox / Bang explainer look` (`vox-explainer` script + collage grammar, `bang-motion` anti-slide-deck rules).
 4. **"Polish?"** (multi-select, header `Polish`)
    - `Beat-synced cuts` (`beat-sync-editing`), `Custom transitions` (`remotion-transitions`), `Logo sting intro/outro` (`logo-animation`, `src/sting/`), `Sound effects` (`sound-effects`, -14 LUFS).
 
@@ -53,6 +53,7 @@ Rules: ticked items are commitments (include them unless they would break a rule
 | Mood, look consistency, mixed footage | `color-motion` | Palette, grade, colour transitions |
 | Any sound design | `sound-effects` | Hits tied to visible actions, levelled to about -14 LUFS |
 | Vertical deliverable / Shorts | `short-form-video`, `longform-to-shorts` | Hook, retention, 9:16 safe zones |
+| Explainer, video essay, documentary short | `vox-explainer` (script beats, collage grammar; free route), `claude-drawing` (frames), `bang-motion` (anti-PPT tests, explainer styles) | Narrated story, one world the camera travels, not a slide deck |
 | A style reference supplied | `motion-art-direction` + the matching learned template (`duppy-hype`, `epic-scale`, `material-loop`, kit styles) | Take the grammar, never the content |
 
 A typical stack has **4-8 skills**. Fewer only when the content is genuinely simple; more only when each extra layer clearly earns its place.

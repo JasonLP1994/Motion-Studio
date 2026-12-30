@@ -26,6 +26,9 @@ These skill documents were added to Motion Studio for Claude Code use. They **ex
 | `.claude/skills/threejs-loaders/` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | `skills/threejs-loaders/` |
 | `.claude/skills/threejs-postprocessing/` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | `skills/threejs-postprocessing/` |
 | `.claude/skills/threejs-react-three-fiber/` | [CloudAI-X/threejs-skills](https://github.com/CloudAI-X/threejs-skills) | `skills/threejs-react-three-fiber/` |
+| `.claude/skills/vox-explainer/` | [CK42BB/vox-explainer-skill](https://github.com/CK42BB/vox-explainer-skill) | repo root (`SKILL.md`, `references/`) |
+| `.claude/skills/claude-drawing/` | [cloveric/claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) | repo root (`SKILL.md`, `lib/`, `examples/*.py`, `docs/*.md`) |
+| `.claude/skills/bang-motion/` | [bangtutorial/bang-motion](https://github.com/bangtutorial/bang-motion) | repo root (`SKILL.md`, `references/`, `assets/`, `scripts/`) |
 
 Source branches: `main`. Inspected source revisions:
 - `iart-ai/tiktok-video-skills` — `2a775336b5a638cbf8a61dbd785f9a1b649be016`
@@ -35,6 +38,11 @@ Source branches: `main`. Inspected source revisions:
 - `gokayfem/shader-skills` — `a56e7738d3f22698e795f036b4919f0734ab621d` (MIT, © 2026 gokayfem)
 - `iart-ai/webgl-animation-skills` — `50697d659fbf70152f48f9f8aadf1efe78bbdde1` (MIT, © 2026 iart.ai)
 - `CloudAI-X/threejs-skills` — `0e181866f095b5f06d005133876e926515390d95` (MIT, © 2026 CloudAI-X)
+- `CK42BB/vox-explainer-skill` — `7003225dc3ed1dee9e2ef8b91b05b82c04691aa9` (MIT, © 2026 Kingsley)
+- `cloveric/claude-drawing-skill` — `6af36dc717b63d6ddafb54d2eaa120cacd99ab4d` (MIT, © 2026 cloveric)
+- `bangtutorial/bang-motion` — `2383b228dca8497b6d046f7c215ceeb969b79c8a` (v1.53.1, MIT, © 2026 Bang Tutorial)
+
+Added 2026-12-30 (from a TikTok the user shared): vox-explainer, claude-drawing, bang-motion. Read before copying: no network or shell calls in claude-drawing's `lib/` (numpy + Pillow only; tested with `newscollage_curiosity.py`, 5 s). Left out: claude-drawing's example JPG/GIF gallery and `docs/thumbs` (~160 MB; upstream link in its note), Chinese docs, bang-motion's `.claude-plugin/` and icon. vox-explainer's Stages 2–5 use paid Atlas Cloud APIs: ask first (free code-drawn route in its note). bang-motion is HTML + GSAP upstream: use as a craft reference and rebuild in Remotion; its scripts mention `npm i puppeteer`, `openai-whisper`, torch and NASA/Natural Earth downloads, none installed. Each SKILL.md has a Motion Studio integration note at the top.
 
 Added 2026-11-10 (shaders and 3D, the research report's second wave): shader-art-coding (incl. its standard-library-only `scripts/glsl_tools.py`; glslangValidator not installed), threejs-animation, particle-system, shader-glsl, and 7 of CloudAI-X's 13 three.js skills (fundamentals, geometry, materials, lighting, loaders, postprocessing, react-three-fiber). Not imported: CloudAI-X threejs-animation (name clash; iart's version is deterministic-first), threejs-interaction (mouse/touch), threejs-performance (real-time FPS), threejs-shaders and threejs-asset-pipeline (overlap); gokayfem's gallery, evals, tests and adapters; iart's repo-root scripts (`seek-shot.sh` runs `npx playwright`). Each SKILL.md has a Motion Studio integration note (frame-driven time, no `useFrame`/`setAnimationLoop`/rAF/CDN, `<ThreeCanvas>`, ask before installing three/@remotion/three).
 
