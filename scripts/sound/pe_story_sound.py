@@ -1,7 +1,5 @@
 """Sound for the Phillips English story Short (30 s), timed from src/pe-story/config.json + layers.json.
-Bed: a soft plucked arpeggio synthesised in numpy (100 bpm, C - G - Am - F), a sub on each bar, a quiet shaker.
-Hits: real recordings from the bundled CC0 library (.claude/skills/sound-effects/sfx), one per visible action:
-camera whips, paper slides, each ransom letter landing, pops, stamps, tape, the brand reveal.
+Follows notes/checks.md: calm warm pad + gentle piano (synthesised, no beat); recorded effects only on important\nmoments: a quiet whoosh when the camera travels to a new section, a soft swoosh into a soft bell on the 4 key reveals.
 Then loudness-normalised to about -14 LUFS with a true-peak-safe limiter.
 
   python3 scripts/sound/pe_story_sound.py public/pe-story/pe-story-sound-v1.wav
@@ -34,66 +32,58 @@ def place(x, t, gain_db, pan=0.0):
     mix[i:i + n, 0] += x[:n, 0] * g * lp * 1.414; mix[i:i + n, 1] += x[:n, 1] * g * rp * 1.414
 
 
-# ---------------- bed
-BPM = 100; beat = 60 / BPM
+# ---------------- bed: calm and warm (notes/checks.md: soft pad + gentle piano, no beat, little top end)
 NOTE = lambda n: 440 * 2 ** ((n - 69) / 12)
-chords = [[60, 64, 67, 72], [55, 62, 67, 71], [57, 60, 64, 69], [53, 57, 60, 65]]   # C G Am F
-roots = [36, 43, 45, 41]
+chords = [[48, 55, 60, 64], [43, 50, 55, 59], [45, 52, 57, 60], [41, 48, 53, 57]]   # C G Am F, low voicings
+bar = 3.6                                                                        # slow: one chord every 3.6 s
 t = np.arange(L) / SR
+pad = np.zeros(L)
+for i in range(int(DUR / bar) + 2):
+    t0 = i * bar; ch = chords[i % 4]
+    env = np.clip((t - t0) / 1.2, 0, 1) * np.clip((t0 + bar + 1.2 - t) / 1.2, 0, 1)   # slow cross-fade between chords
+    if env.max() == 0: continue
+    for n in ch:
+        f = NOTE(n)
+        pad += env * (np.sin(2 * np.pi * f * t) + 0.5 * np.sin(2 * np.pi * f * 1.003 * t + 1.0) + 0.15 * np.sin(2 * np.pi * 2 * f * t))
+pad *= 0.5 + 0.5 * np.clip(t / 1.5, 0, 1)                                          # gentle fade-in
+k = int(0.0025 * SR); pad = np.convolve(pad, np.ones(k) / k, mode="same")          # warm: roll off the top
+place(np.stack([pad, pad], 1) / 8, 0, -12)
 
 
-def pluck(f, dur=0.9, bright=1.0):
+def piano(f, dur=3.0):
     n = int(dur * SR); tt = np.arange(n) / SR
-    env = np.exp(-tt * 5.5) * np.clip(tt / 0.004, 0, 1)
-    s = sum((a * bright ** k) * np.sin(2 * np.pi * f * (k + 1) * tt) for k, a in enumerate([1, 0.42, 0.18, 0.08]))
-    return np.stack([s * env, s * env], 1)
+    env = np.exp(-tt * 1.6) * np.clip(tt / 0.008, 0, 1)
+    x = (np.sin(2 * np.pi * f * tt) + 0.3 * np.sin(2 * np.pi * 2 * f * tt) * np.exp(-tt * 3)) * env
+    return np.stack([x, x], 1)
 
 
-bars = int(DUR / (4 * beat)) + 1
-for b in range(bars):
-    ch = chords[b % 4]; t0 = b * 4 * beat
-    pattern = [ch[0], ch[1], ch[2], ch[3], ch[2], ch[1], ch[2], ch[3]]
-    for k, n in enumerate(pattern):
-        tk = t0 + k * beat / 2
-        if tk > DUR - 1.2: break
-        place(pluck(NOTE(n), 0.9, 0.9), tk, -21 + (2 if k == 0 else 0), pan=(-0.25 if k % 2 else 0.25))
-    if t0 < DUR - 1.2:                                                     # soft sub on the bar
-        n = int(4 * beat * SR); tt = np.arange(n) / SR
-        sub = np.sin(2 * np.pi * NOTE(roots[b % 4]) * tt) * np.exp(-tt * 0.9) * np.clip(tt / 0.02, 0, 1)
-        place(np.stack([sub, sub], 1), t0, -17)
-    for k in range(8):                                                     # shaker on the off-beats
-        tk = t0 + k * beat / 2 + beat / 4
-        if tk > DUR - 1.2: break
-        n = int(0.06 * SR); nz = rng.normal(0, 1, n) * np.exp(-np.arange(n) / SR * 60)
-        nz = np.diff(np.concatenate([[0], nz]))                            # brighter
-        place(np.stack([nz, nz], 1), tk, -38, pan=0.3)
-# final chord rings out under the brand
-for n in [48, 60, 64, 67, 72, 76]:
-    place(pluck(NOTE(n), 3.2, 0.85), DUR - 2.4, -19)
+mel = [72, 67, 69, 65, 72, 71, 69, 67]                                            # one soft note per chord + a reply
+for i in range(int(DUR / bar)):
+    t0 = i * bar
+    if t0 > DUR - 3: break
+    place(piano(NOTE(mel[i % 8])), t0 + 0.05, -20, pan=-0.15)
+    place(piano(NOTE(mel[(i + 3) % 8] - 12)), t0 + bar / 2, -25, pan=0.15)
+for n in [48, 60, 64, 67, 72]:                                                    # final chord under the logo
+    place(piano(NOTE(n), 3.5), DUR - 3.4, -19)
 
-# ---------------- hits
-swoosh = load("transition/fs-786514-swoosh-v2.ogg")
-slide = load("whoosh/fs-683101-quick-woosh.ogg")
-plop = load("pop/fs-447910-plop.ogg")
-tick = load("click/kenney-interface-tick-001.ogg")
-thud = load("impact/kenney-impact-impactsoft-heavy-000.ogg")
-chop = load("whoosh/fs-127197-fast-simple-chop-5-aif.ogg")
-ding = load("ding/fs-349504-triangle-open-04.ogg")
-for s in CFG["sections"][1:]:
-    place(swoosh, s["t0"] - CFG["camera"]["moveIn"] * 0.6, -14)
-letters = 0
-for l in MAN["layers"]:
-    a, tl = l["anim"], l["t"]
-    if a in ("slide-l", "slide-r"): place(slide, tl, -22, pan=(-0.4 if a == "slide-l" else 0.4))
-    elif a == "drop":
-        letters += 1
-        rate = 0.85 + 0.3 * rng.random()
-        place(load("pop/fs-447910-plop.ogg", rate) if letters % 2 else load("click/kenney-interface-tick-001.ogg", rate), tl + 0.09, -20)
-    elif a == "pop": place(plop, tl, -13)
-    elif a == "stamp": place(thud, tl, -9)
-    elif a == "tape": place(chop, tl, -24)
-end = [s for s in CFG["sections"] if s["id"] == "end"][0]
-place(ding, end["t0"] + 0.25, -14)
+# ---------------- effects: few and purposeful (recorded, never UI blips)
+quiet = load("transition/fs-816262-broomstick-whoosh-3-quiet-okm1.ogg")
+swoosh = load("whoosh/fs-169867-swoosh.ogg")
+bell = load("ding/fs-571513-soft-notifications-bell-ding-d.ogg")
+for s_ in CFG["sections"][1:]:                                                     # new section = the camera travels
+    place(quiet, s_["t0"] - CFG["camera"]["moveIn"] * 0.6, -14)
+# key reveals: soft air swoosh into a soft bell, when the last piece of the key word lands
+KEYS = [("hook", "1 TEACHER"), ("danang", "150+"), ("uk", "1,000+"), ("end", None)]
+for sid, text in KEYS:
+    sec = [x for x in CFG["sections"] if x["id"] == sid][0]
+    if text:
+        L_ = [l for l in sec["layers"] if l.get("text") == text][0]
+        n = len(text.replace(" ", "")) if L_["type"] == "ransom" else 1
+        tk = sec["t0"] + L_["at"] + (n - 1) * 0.07 + (0.12 if L_["type"] == "ransom" else 0.1)
+    else:
+        tk = sec["t0"] + [l for l in sec["layers"] if l["type"] == "photo"][0]["at"] + 0.1
+    place(swoosh, tk - 0.28, -19)
+    place(bell, tk, -10)
 
 mix[-int(0.4 * SR):] *= np.linspace(1, 0, int(0.4 * SR))[:, None]
 mix = mix[:int(DUR * SR)]
