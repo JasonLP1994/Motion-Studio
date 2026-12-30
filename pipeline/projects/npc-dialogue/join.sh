@@ -2,7 +2,7 @@
 cd /tmp/claude-0/s/749570254930/scratchpad/v17; set -e; O=/home/user/motion_graphics
 E="-an -vf scale=3840:2160:flags=lanczos:out_color_matrix=bt709:out_range=tv,format=yuv420p,setsar=1 -c:v libx264 -preset veryfast -crf 14 -r 30 -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -video_track_timescale 15360"
 ffmpeg -v error -y -i /home/user/motion-studio/renders/sting_4k.mp4 $E r/y_s.mp4 & ffmpeg -v error -y -i ../outro/outro.mp4 $E r/y_o.mp4 & wait
-(echo "file h00.mp4"; echo "file y_s.mp4"; for i in $(seq -w 0 13); do echo "file m$i.mp4"; done; echo "file y_o.mp4") > r/cat.txt
+(echo "file h00.mp4"; echo "file y_s.mp4"; for i in $(seq -w 0 13); do [ -f r/m${i}b.mp4 ] && echo "file m${i}b.mp4" || echo "file m$i.mp4"; done; echo "file y_o.mp4") > r/cat.txt
 python3 - <<'P'
 import numpy as np,wave,subprocess
 def L(f):

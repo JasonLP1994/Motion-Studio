@@ -6,6 +6,9 @@ FIX={24:"It means you're prepared and ready to start or leave.",25:"And finally,
 84:"Situation one."}
 def words(p):
     W=D[p]['words'];by={}
+    i=next((i for i,w in enumerate(W) if w['n']==42 and w['w']=='weekend,'),None)
+    if i:   # the transcript missed "wrong"
+        o=W[i-1]['s']-57.00;W[i-1]['e']=o+57.16;W[i]['s']=o+57.36;W.insert(i,dict(w='wrong',s=o+57.16,e=o+57.36,n=42))
     for w in W:by.setdefault(w['n'],[]).append(w)
     for n,t in FIX.items():
         if n in by:
