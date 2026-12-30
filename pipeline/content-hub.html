@@ -58,104 +58,8 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 <script>
 {
 const SIGN="\n\n🌐 Lessons and courses: www.phillipsenglish.com\n📱 TikTok: @phillipsenglish\n📸 Instagram: @phillipsenglishclub";
-const PLAN=[["2026-12-31","Thu 31 Dec",["detective:0","detective:6"]],["2027-01-01","Fri 1 Jan",["detective:7"]],["2027-01-02","Sat 2 Jan",["very:0","very:1"]],["2027-01-03","Sun 3 Jan",["week1:0"]],["2027-01-04","Mon 4 Jan",["very:6"]],["2027-01-05","Tue 5 Jan",["week1:1"]],["2027-01-06","Wed 6 Jan",["very:4"]],["2027-01-07","Thu 7 Jan",["week1:2"]],["2027-01-08","Fri 8 Jan",["superhero:8"]],["2027-01-09","Sat 9 Jan",["very:8"]]];
+const PLAN=[["2026-12-31","Thu 31 Dec",["detective:0","detective:6"]],["2027-01-01","Fri 1 Jan",["detective:7"]],["2027-01-02","Sat 2 Jan",["very:0","very:1"]],["2027-01-03","Sun 3 Jan",["very:2"]],["2027-01-04","Mon 4 Jan",["very:3"]],["2027-01-05","Tue 5 Jan",["very:4"]],["2027-01-06","Wed 6 Jan",["very:5"]],["2027-01-07","Thu 7 Jan",["very:6"]],["2027-01-08","Fri 8 Jan",["very:7"]],["2027-01-09","Sat 9 Jan",["very:8"]],["2027-01-10","Sun 10 Jan",["very:9"]],["2027-01-11","Mon 11 Jan",["superhero:8"]]];
 const P=[
-{id:"week1",name:"New scripts to film",date:"30 Dec 2026",items:[
- {k:"tt",title:"To film \u00b7 I am agree",file:"Not filmed yet",hook:`Stop saying "I am agree"`,cap:`I am agree ❌ I agree ✅ "Agree" is already the verb, so it doesn't need "am". Do you agree? 👇 #learnenglish #speakenglish #esl #britishenglish #englishtips #englishteacher #englishgrammar #englishmistakes #businessenglish #phillipsenglish`,script:`You're in a meeting, and your manager shares an idea.
-
-You like it, so you say, I am agree.
-
-Your manager understands you, but it isn't correct.
-
-In English, agree is already the verb.
-
-So it doesn't need any help from am.
-
-You wouldn't say, I am think.
-
-So don't say, I am agree.
-
-Just say, I agree.
-
-And if you don't like the idea, it's not, I'm not agree.
-
-It's, I don't agree.
-
-Or, if you'd like to keep your job, I'm not sure I agree.
-
-Right, your turn.
-
-How do you ask a friend if they have the same opinion?
-
-Do you agree?
-
-Not, are you agree.
-
-Now write one thing you don't agree with in the comments.`},
- {k:"tt",title:"To film \u00b7 Forgot the word",file:"Not filmed yet",hook:`Forgot the word? Say this`,cap:`Your mind goes blank in English? Don't go silent. Describe it instead! And it's "What do you call it?", not "How do you call it?" ✅ #learnenglish #speakenglish #esl #britishenglish #englishtips #englishteacher #fluency #englishspeaking #englishvocabulary #phillipsenglish`,script:`Imagine you're in a shop, and you need one of these.
-
-But the word has completely disappeared from your head.
-
-Don't panic, and don't go silent.
-
-Say, I can't remember the word, but it's a thing you use to open wine.
-
-Now you're still speaking English, and the other person can help you.
-
-You can also say, it's a bit like a key, but it's for bottles.
-
-Or simply ask, what do you call the thing that opens wine?
-
-Be careful with that one.
-
-It's what do you call it, not how do you call it.
-
-The word, by the way, is corkscrew.
-
-And honestly, native speakers do this all the time.
-
-We just say, you know, the thingy.
-
-So, let's test you.
-
-Describe something in your kitchen in the comments, but don't tell us the word.
-
-Let's see who can guess it.`},
- {k:"tt",title:"To film \u00b7 Polite, or secretly annoyed?",file:"Not filmed yet",hook:`Is this email secretly angry?`,cap:`"Just a gentle reminder…" Polite, or secretly annoyed? 📧 It depends on the situation, but here's how to read it, and what to write instead. #learnenglish #speakenglish #esl #britishenglish #englishtips #englishteacher #businessenglish #emailtips #britishculture #phillipsenglish`,script:`You've just opened an email from a British colleague.
-
-It looks very polite.
-
-But are they actually annoyed with you?
-
-Let's read it together.
-
-As I mentioned in my last email.
-
-That often means, you didn't read my last email.
-
-Just a gentle reminder.
-
-This one can be perfectly friendly.
-
-But if it's the third gentle reminder, it isn't gentle any more.
-
-I look forward to your prompt reply.
-
-That means, please answer me today.
-
-Now, these phrases aren't always angry.
-
-It depends on the situation, and on how late you are.
-
-So if you want to sound friendly, try this instead.
-
-I know you're busy, but could you have a look at this when you get a chance?
-
-It's the same request, but nobody needs to hide under their desk.
-
-Which one have you received?
-
-Tell me in the comments.`}]},
 {id:"very",name:"Stop saying very: 10 vocabulary upgrades",date:"21 Dec 2026",items:[
  {k:"yt",title:"YouTube · 9:07",file:"Very_Upgrades_YouTube_v8_1440p.mp4",fields:[["Title",`Stop Saying VERY: 10 Better English Words`],["Thumbnail image",`Very_Thumbnail_A.jpg`],["Description",`Does your English sound basic even though you've been studying for years? In this lesson you'll learn 10 vocabulary upgrades to use instead of "very", how to use them naturally, and then test yourself in the vocabulary challenge.
 
@@ -455,7 +359,7 @@ let filt='all';
 const F=document.getElementById('f');
 F.innerHTML=[['all','To post'],['posted','Posted'],...P.map(p=>[p.id,p.name.split(' (')[0].split(':')[0]])].map(([k,l])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
 const look=k=>{const [a,i]=k.split(':');const p=P.find(x=>x.id===a);return{p,it:p.items[+i]}};
-const planHTML=()=>{const n=new Date(),t=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');return '<section class="plan"><h2>Your posting plan</h2><p>Tap a video to jump to its title, hook and caption.</p>'+PLAN.map(([d,l,ks])=>'<div class="day'+(d===t?' now':'')+'"><b>'+esc(l)+(d===t?' · Today':'')+'</b><div>'+ks.map(k=>{const{p,it}=look(k);const nm=it.fields?it.fields[0][1]:it.hook;return '<button class="go'+(posted[k]?' did':'')+'" data-go="'+k+'">'+(posted[k]?'✓ Posted: ':it.script?'🎥 Film + post: ':it.k==='yt'?'YouTube: ':'TikTok: ')+'<u>'+esc(nm)+'</u></button>'}).join('')+'</div></div>').join('')+'</section>'};
+const planHTML=()=>{const n=new Date(),t=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');return '<section class="plan"><h2>Your posting plan</h2><p>Tap a video to jump to its title, hook and caption.</p>'+PLAN.map(([d,l,ks])=>'<div class="day'+(d===t?' now':'')+'"><b>'+esc(l)+(d===t?' · Today':'')+'</b><div>'+ks.map(k=>{const{p,it}=look(k);const nm=it.fields?it.fields[0][1]:it.hook;return '<button class="go'+(posted[k]?' did':'')+'" data-go="'+k+'">'+(posted[k]?'✓ Posted: ':it.k==='yt'?'YouTube: ':'TikTok: ')+'<u>'+esc(nm)+'</u></button>'}).join('')+'</div></div>').join('')+'</section>'};
 const field=(label,text,big)=>`<div class="field"><div class="fl"><span>${esc(label)}</span><button class="copy" data-t="${reg(text)}">Copy</button></div><div class="txt${big?' hook':''}">${esc(text)}</div></div>`;
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();TX.length=0;
  const html=P.filter(p=>filt==='all'||filt==='posted'||filt===p.id).map(p=>{
@@ -463,7 +367,7 @@ function render(){const q=document.getElementById('q').value.trim().toLowerCase(
   if(!its.length)return'';const n=p.items.filter((it,i)=>posted[p.id+':'+i]).length;
   return `<section class="proj" id="${esc(p.id)}"><div class="ph"><h2>${esc(p.name)}</h2><span class="meta">${esc(p.date)} · ${n}/${p.items.length} posted</span></div><div class="prog"><i style="width:${100*n/p.items.length}%"></i></div>`+
    its.map(({it,key})=>`<div class="item${posted[key]?' done':''}" data-item="${esc(key)}"><div class="it"><div><h3><span class="tagl ${it.k}">${it.k==='yt'?'YouTube':'TikTok'}</span>${esc(it.title)}</h3><div class="file">🎬 ${esc(it.file)}</div></div><label class="posted"><input type="checkbox" data-key="${esc(key)}" ${posted[key]?'checked':''}>Posted</label></div>`+
-    (it.fields?it.fields.map(([l,t])=>field(l,t)).join(''):field('On-screen text hook',it.hook,true)+field('Caption + hashtags',it.cap)+(it.script?field('Teleprompter script (add your own opening line)',it.script):''))+`</div>`).join('')+`</section>`}).join('');
+    (it.fields?it.fields.map(([l,t])=>field(l,t)).join(''):field('On-screen text hook',it.hook,true)+field('Caption + hashtags',it.cap))+`</div>`).join('')+`</section>`}).join('');
  document.getElementById('list').innerHTML=(filt==='all'&&!q?planHTML():'')+(html||(filt==='posted'?'<p class="empty">Nothing posted yet. Tick Posted on a video and it moves here.</p>':'<p class="empty">All caught up: everything here is posted. Untick a video under Posted to bring it back.</p>'))}
 const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
 function showToast(k){toast.innerHTML='Posted, hidden from your list <button class="undo" data-u="'+esc(k)+'">Undo</button>';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5000)}
