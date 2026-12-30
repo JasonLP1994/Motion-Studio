@@ -35,6 +35,7 @@ python3 .claude/skills/youtube-channel/scripts/title_lint.py titles.txt   # one 
 ```
 
 ## 2. Description, tags, hashtags
+- If Jason mentions an article on the website, find it and link it above the sign-off (notes/checks.md → "Website article links").
 - **First two lines are all most people see** (above "…more" and the search snippet): say what the learner gets,
   in the words they would type. Then the lesson list, then chapters, then the sign-off from voice.md.
 - Write the **three search queries** the video should win; the title and first two lines must contain their words.
