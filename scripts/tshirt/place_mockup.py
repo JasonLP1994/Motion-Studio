@@ -79,7 +79,9 @@ des = des.crop(des.getchannel('A').getbbox())
 dw = round(pw * 4)
 des = des.resize((dw, round(des.height * dw / des.width)), Image.LANCZOS)
 dx, dy = int(centre * 4 - dw / 2), int(top * 4)
-d = np.array(des).astype(np.float32)
+MG = 40  # clear margin so the displacement never drags edge pixels
+d = np.pad(np.array(des).astype(np.float32), ((MG, MG), (MG, MG), (0, 0)))
+dx -= MG; dy -= MG
 hh, ww = d.shape[:2]
 hh = min(hh, big.shape[0] - dy)
 d = d[:hh]
@@ -87,9 +89,9 @@ region = big[dy:dy + hh, dx:dx + ww].copy()
 L = region.mean(2)  # shirt luminance under the print
 
 # 1) displacement map (Photoshop Filter > Distort > Displace): blurred greyscale shirt
-dmap = np.array(Image.fromarray(np.clip(L, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(10))).astype(np.float32)
+dmap = np.array(Image.fromarray(np.clip(L, 0, 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))).astype(np.float32)
 dmap = (dmap - dmap.mean()) / max(dmap.std(), 1e-3)
-AMT = 9.0  # px at 4x
+AMT = 4.0  # px at 4x (subtle: strong warps tear lettering)
 yy, xx = np.mgrid[0:hh, 0:ww].astype(np.float32)
 sx = np.clip(xx - dmap * AMT, 0, ww - 1.001); sy = np.clip(yy - dmap * AMT, 0, hh - 1.001)
 x0 = sx.astype(np.int32); y0 = sy.astype(np.int32); fx = (sx - x0)[..., None]; fy = (sy - y0)[..., None]
