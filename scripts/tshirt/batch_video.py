@@ -249,8 +249,8 @@ def scene_a(f):
     return img
 
 
-MOCKS = ['seated.png', 'woman.png', 'flatlay.png', 'product.png']
-SEG = [0, 30, 60, 90]
+MOCKS = ['woman.png', 'seated.png', 'product.png']
+SEG = [0, 40, 80]
 MIMG = None
 
 

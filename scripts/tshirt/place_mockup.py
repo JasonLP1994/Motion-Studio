@@ -2,7 +2,7 @@
 Finds the shirt (colour mask), its collar and chest width, upscales x4, then prints the
 design at Printful's standard chest size, following the fabric's folds.
 
-usage: python3 -I scripts/tshirt/place_mockup.py <blank.png> <design.png> <out.png> [width_frac] [drop_frac] [top_px]
+usage: python3 -I scripts/tshirt/place_mockup.py <blank.png> <design.png> <out.png> [width_frac] [drop_frac or -centre_frac] [collar_px]
 """
 import sys
 import numpy as np
@@ -53,9 +53,13 @@ for y in ys:
     widths.append((rr - l, (l + rr) / 2))
 chest, centre = sorted(widths)[len(widths) // 2]
 pw = chest * WF
+hem = best[1] + best[0]  # bottom of the shirt down the centre
+if len(sys.argv) > 6:  # manual collar (mock-up pixels) when the neck opening can't be seen
+    collar = float(sys.argv[6])
 top = collar + chest * DROP
-if len(sys.argv) > 6:  # manual print top (mock-up pixels) when the collar can't be seen
-    top = float(sys.argv[6])
+if DROP < 0:  # centre mode: print centred between collar and hem, at |DROP| of the way down
+    ph = pw * (des_h_ratio := (lambda im_: im_.height / im_.width)(Image.open(DES).crop(Image.open(DES).getchannel('A').getbbox())))
+    top = collar + (hem - collar) * abs(DROP) - ph / 2
 
 # upscale x4
 sess = ort.InferenceSession('tools/models/esrgan/model.onnx', providers=['CPUExecutionProvider'])
