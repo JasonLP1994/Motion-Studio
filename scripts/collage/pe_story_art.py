@@ -18,7 +18,7 @@ from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.join(ROOT, ".claude/skills/claude-drawing/lib"))
 os.environ.setdefault("INKPAINT_FONT_BRAND", os.path.join(ROOT, "public/fonts/Inter-Bold.otf"))
-from newscollage import NewsCollage, Photo, Sheet, PAPER, NEWS, INK, PAPER_CORE, font, text_width  # noqa: E402
+from newscollage import NewsCollage, Photo, Sheet, PAPER, NEWS, INK, PAPER_CORE, font, text_width, halftone  # noqa: E402
 
 CFG = json.load(open(os.path.join(ROOT, "src/pe-story/config.json")))
 COL = CFG["colours"]
@@ -116,6 +116,32 @@ def brand(nc, x, y, w, h, rot):
     nc.paste(s, x, y, rot, 1.1)
 
 
+def photo_print(nc, L):
+    """one of the user's own photos (inputs/website, read only) printed on photo paper with a white border:
+    'halftone' = newspaper dots in one ink, 'colour' = a straight colour print. Cropped to w x h around focus."""
+    im = Image.open(os.path.join(ROOT, L["src"])).convert("RGB")
+    w, h, b = int(L["w"]), int(L["h"]), int(L.get("border", 14))
+    iw, ih = w - 2 * b, h - 2 * b
+    fx, fy = L.get("focus", [0.5, 0.4]); zoom = L.get("zoom", 1.0)
+    sc = max(iw / im.width, ih / im.height) * zoom
+    rw, rh = int(im.width * sc + 0.5), int(im.height * sc + 0.5)
+    im = im.resize((rw, rh), Image.LANCZOS)
+    x0 = int(np.clip(fx * rw - iw / 2, 0, rw - iw)); y0 = int(np.clip(fy * rh - ih / 2, 0, rh - ih))
+    a = np.asarray(im.crop((x0, y0, x0 + iw, y0 + ih)), np.float32) / 255
+    s = Sheet(w, h, L.get("paper", "#f4f1e8"), nc._seed(), PAPER_CORE, "photo")
+    if L.get("mode", "halftone") == "colour":
+        s.rgb[b:b + ih, b:b + iw] = a
+    else:
+        tone = 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
+        tone = np.clip((tone - 0.5) * L.get("contrast", 1.25) + 0.52 + L.get("lift", 0.0), 0, 1)
+        full = np.ones((h, w), np.float32); full[b:b + ih, b:b + iw] = tone
+        cov = halftone(full, L.get("cell", 5.0), 45.0, 0.06, nc._seed(), 0.4)
+        s.ink(cov, col(L.get("ink", "ink")), 0.95, spread=0, mottle=0.1)
+    if L.get("tear"): s.tear(L["tear"], depth=8, rim=6)
+    s.cut_rect(1.2, 2.2)
+    nc.paste(s, L["x"], L["y"], L.get("rot", 0), 1.2)
+
+
 def draw_layer(C, L, idx):
     nc = C.nc; t = L["type"]
     if t == "news":
@@ -148,6 +174,8 @@ def draw_layer(C, L, idx):
         C.cap(f); return 1
     if t == "badge":
         C.cap(lambda: badge(nc, L["x"], L["y"], L["size"], L["text"])); return 1
+    if t == "photo":
+        C.cap(lambda: photo_print(nc, L)); return 1
     if t == "brand":
         C.cap(lambda: brand(nc, L["x"], L["y"], L["w"], L["h"], L.get("rot", 0))); return 1
     raise ValueError(t)

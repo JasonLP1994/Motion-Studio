@@ -4,7 +4,7 @@
   "width": 1080,
   "height": 1920,
   "fps": 30,
-  "seconds": 30
+  "seconds": 31
  },
  "colours": {
   "navy": "#1A232D",
@@ -24,7 +24,7 @@
  "sections": [
   {
    "id": "hook",
-   "t0": 0.0,
+   "t0": 0,
    "t1": 4.2,
    "layers": [
     {
@@ -37,6 +37,21 @@
      "tear": "rtb",
      "at": 0.0,
      "anim": "slide-l"
+    },
+    {
+     "type": "photo",
+     "src": "inputs/website/jason-phillips-55620d.webp",
+     "x": 770,
+     "y": 360,
+     "w": 330,
+     "h": 420,
+     "rot": 5,
+     "focus": [
+      0.5,
+      0.3
+     ],
+     "at": 0.1,
+     "anim": "slide-r"
     },
     {
      "type": "disc",
@@ -99,6 +114,14 @@
      "rot": 7,
      "colour": "ink",
      "at": 2.5
+    },
+    {
+     "type": "tape",
+     "x": 790,
+     "y": 160,
+     "len": 150,
+     "rot": -6,
+     "at": 0.3
     }
    ]
   },
@@ -119,6 +142,21 @@
      "rot": -2,
      "at": 0.15,
      "anim": "slide-l"
+    },
+    {
+     "type": "photo",
+     "src": "inputs/website/jason-phillips-with-a-teaching-team-in-vietnam-a75a61.webp",
+     "x": 810,
+     "y": 300,
+     "w": 330,
+     "h": 330,
+     "rot": -4,
+     "focus": [
+      0.5,
+      0.45
+     ],
+     "at": 2.3,
+     "anim": "slide-r"
     },
     {
      "type": "news",
@@ -230,8 +268,8 @@
     },
     {
      "type": "stamp",
-     "x": 790,
-     "y": 330,
+     "x": 190,
+     "y": 1150,
      "lines": [
       [
        "13+",
@@ -248,13 +286,21 @@
      "rot": -8,
      "colour": "tealDeep",
      "at": 2.9
+    },
+    {
+     "type": "tape",
+     "x": 830,
+     "y": 140,
+     "len": 140,
+     "rot": 8,
+     "at": 2.5
     }
    ]
   },
   {
    "id": "hanoi",
    "t0": 8.6,
-   "t1": 12.8,
+   "t1": 12.6,
    "layers": [
     {
      "type": "news",
@@ -321,8 +367,8 @@
   },
   {
    "id": "danang",
-   "t0": 12.8,
-   "t1": 17.8,
+   "t0": 12.6,
+   "t1": 16.6,
    "layers": [
     {
      "type": "disc",
@@ -405,26 +451,112 @@
      "rot": 2,
      "at": 2.7,
      "anim": "slide-r"
+    }
+   ]
+  },
+  {
+   "id": "tv",
+   "t0": 16.6,
+   "t1": 20.4,
+   "layers": [
+    {
+     "type": "ransom",
+     "text": "ON NATIONAL TV",
+     "x": 90,
+     "y": 330,
+     "size": 110,
+     "at": 0.1,
+     "split": true
+    },
+    {
+     "type": "photo",
+     "src": "inputs/website/immersive-projection-dome-learning-experience-at-star-language-edd57e.webp",
+     "x": 440,
+     "y": 700,
+     "w": 720,
+     "h": 480,
+     "rot": -3,
+     "focus": [
+      0.5,
+      0.5
+     ],
+     "at": 0.8,
+     "anim": "slide-l",
+     "lift": 0.16,
+     "contrast": 1.15
     },
     {
      "type": "label",
-     "text": "on national TV in Vietnam",
-     "x": 150,
-     "y": 1450,
-     "size": 50,
+     "text": "Star Language's projection dome",
+     "x": 100,
+     "y": 1000,
+     "size": 40,
      "face": "typewriter_bold",
+     "rot": -1,
+     "at": 1.4,
+     "anim": "slide-l"
+    },
+    {
+     "type": "photo",
+     "src": "inputs/website/jason-phillips-being-interviewed-by-vtv-in-vietnam-afe47b.webp",
+     "x": 290,
+     "y": 1290,
+     "w": 380,
+     "h": 470,
+     "rot": -4,
+     "focus": [
+      0.55,
+      0.45
+     ],
+     "at": 1.9,
+     "anim": "slide-r"
+    },
+    {
+     "type": "label",
+     "text": "VTV interview",
+     "x": 530,
+     "y": 1190,
+     "size": 56,
+     "face": "grotesk",
      "fg": "knock",
      "block": "navy",
-     "rot": -2,
-     "at": 3.2,
+     "rot": 2,
+     "at": 2.5,
      "anim": "slide-l"
+    },
+    {
+     "type": "tape",
+     "x": 180,
+     "y": 480,
+     "len": 160,
+     "rot": -20,
+     "at": 1.0
+    },
+    {
+     "type": "tape",
+     "x": 300,
+     "y": 1060,
+     "len": 150,
+     "rot": -10,
+     "at": 2.1
+    },
+    {
+     "type": "label",
+     "text": "Vietnam",
+     "x": 560,
+     "y": 1300,
+     "size": 48,
+     "face": "typewriter_bold",
+     "rot": -1.5,
+     "at": 2.8,
+     "anim": "slide-r"
     }
    ]
   },
   {
    "id": "uk",
-   "t0": 17.8,
-   "t1": 21.8,
+   "t0": 20.4,
+   "t1": 24.0,
    "layers": [
     {
      "type": "news",
@@ -436,6 +568,21 @@
      "tear": "rtb",
      "at": 0.0,
      "anim": "slide-l"
+    },
+    {
+     "type": "photo",
+     "src": "inputs/website/phillips-english-business-portrait.webp",
+     "x": 810,
+     "y": 330,
+     "w": 300,
+     "h": 380,
+     "rot": 6,
+     "focus": [
+      0.5,
+      0.35
+     ],
+     "at": 1.0,
+     "anim": "slide-r"
     },
     {
      "type": "ransom",
@@ -457,11 +604,11 @@
     },
     {
      "type": "tape",
-     "x": 820,
-     "y": 380,
+     "x": 830,
+     "y": 150,
      "len": 180,
-     "rot": 20,
-     "at": 0.4
+     "rot": -8,
+     "at": 1.2
     },
     {
      "type": "label",
@@ -491,8 +638,8 @@
   },
   {
    "id": "method",
-   "t0": 21.8,
-   "t1": 26.2,
+   "t0": 24.0,
+   "t1": 27.4,
    "layers": [
     {
      "type": "label",
@@ -515,7 +662,7 @@
      "size": 96,
      "face": "grotesk",
      "rot": -2,
-     "at": 0.4,
+     "at": 0.52,
      "anim": "slide-l"
     },
     {
@@ -528,7 +675,7 @@
      "fg": "knock",
      "block": "tealDeep",
      "rot": 1.5,
-     "at": 0.85,
+     "at": 0.94,
      "anim": "slide-r"
     },
     {
@@ -539,7 +686,7 @@
      "size": 96,
      "face": "grotesk",
      "rot": -1,
-     "at": 1.3,
+     "at": 1.36,
      "anim": "slide-l"
     },
     {
@@ -552,7 +699,7 @@
      "fg": "knock",
      "block": "navy",
      "rot": 2,
-     "at": 1.75,
+     "at": 1.78,
      "anim": "slide-r"
     },
     {
@@ -576,15 +723,15 @@
      "fg": "knock",
      "block": "tealDeep",
      "rot": 1,
-     "at": 2.65,
+     "at": 2.62,
      "anim": "slide-r"
     }
    ]
   },
   {
    "id": "end",
-   "t0": 26.2,
-   "t1": 30.0,
+   "t0": 27.4,
+   "t1": 31.0,
    "layers": [
     {
      "type": "news",
@@ -598,11 +745,20 @@
      "anim": "slide-l"
     },
     {
-     "type": "brand",
-     "x": 520,
+     "type": "photo",
+     "src": "inputs/website/phillips-english-logo-link-preview.png",
+     "mode": "colour",
+     "x": 530,
      "y": 760,
-     "w": 820,
-     "h": 430,
+     "w": 880,
+     "h": 470,
+     "border": 10,
+     "paper": "#0b1a2c",
+     "zoom": 1.0,
+     "focus": [
+      0.5,
+      0.5
+     ],
      "rot": -2.5,
      "at": 0.25,
      "anim": "pop"
@@ -663,5 +819,5 @@
    ]
   }
  ],
- "audio": "pe-story/pe-story-sound-v1.wav"
+ "audio": "pe-story/pe-story-sound-v2.wav"
 }
