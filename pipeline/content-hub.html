@@ -39,8 +39,14 @@ label.posted input{width:22px;height:22px;accent-color:var(--ok)}
 button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid var(--blue);outline-offset:2px}
 .empty{color:var(--mute);margin-top:30px}
 .item{transition:opacity .28s,transform .28s}.item.leaving{opacity:0;transform:translateX(24px)}
-.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);font:600 15px system-ui,sans-serif;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;transition:transform .25s;max-width:calc(100vw - 32px);z-index:9}.toast.on{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,140%);background:var(--ink);color:var(--bg);font:600 15px system-ui,sans-serif;padding:10px 12px 10px 16px;border-radius:12px;display:flex;gap:12px;align-items:center;visibility:hidden;transition:transform .25s,visibility .25s;max-width:calc(100vw - 32px);z-index:9}.toast.on{transform:translate(-50%,0);visibility:visible}
 .undo{font:700 14px system-ui,sans-serif;min-height:40px;padding:6px 12px;border-radius:8px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.plan{border:2px solid var(--ink);border-radius:14px;padding:16px;margin-top:8px}.plan h2{font-size:24px;line-height:1.15;margin:0 0 4px;font-weight:600}.plan p{margin:0 0 8px;color:var(--mute);font:14px/1.45 system-ui,sans-serif}
+.day{display:grid;grid-template-columns:104px 1fr;gap:4px 14px;border-top:1px solid var(--line);padding:8px 0;align-items:start}.day>b{font:600 14px/1.3 system-ui,sans-serif;padding-top:12px}.day.now>b{color:var(--red)}
+.go{display:block;width:100%;text-align:left;min-height:44px;padding:8px 0;border:0;background:none;color:var(--ink);font:15px/1.4 system-ui,sans-serif;cursor:pointer}.go u{text-decoration-color:var(--blue);text-underline-offset:3px}.go.did{color:var(--mute)}.go.did u{text-decoration:line-through}
+.item{scroll-margin-top:16px}
+@media(max-width:640px){.chips{flex-wrap:nowrap;overflow-x:auto;max-width:100%;padding-bottom:6px}.chip{flex:none}}
+@media(max-width:480px){.day{grid-template-columns:1fr}.day>b{padding-top:4px}}
 @media (prefers-reduced-motion:reduce){.item,.toast{transition:none}}
 </style>
 <header class="band">
@@ -52,7 +58,104 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 <script>
 {
 const SIGN="\n\n🌐 Lessons and courses: www.phillipsenglish.com\n📱 TikTok: @phillipsenglish\n📸 Instagram: @phillipsenglishclub";
+const PLAN=[["2026-12-31","Thu 31 Dec",["very:0","very:1"]],["2027-01-01","Fri 1 Jan",["very:6"]],["2027-01-02","Sat 2 Jan",["very:4"]],["2027-01-03","Sun 3 Jan",["week1:0"]],["2027-01-04","Mon 4 Jan",["detective:0","detective:1"]],["2027-01-05","Tue 5 Jan",["week1:1"]],["2027-01-06","Wed 6 Jan",["week1:2"]]];
 const P=[
+{id:"week1",name:"New scripts to film",date:"30 Dec 2026",items:[
+ {k:"tt",title:"To film \u00b7 I am agree",file:"Not filmed yet",hook:`Stop saying "I am agree"`,cap:`I am agree ❌ I agree ✅ "Agree" is already the verb, so it doesn't need "am". Do you agree? 👇 #learnenglish #speakenglish #esl #britishenglish #englishtips #englishteacher #englishgrammar #englishmistakes #businessenglish #phillipsenglish`,script:`You're in a meeting, and your manager shares an idea.
+
+You like it, so you say, I am agree.
+
+Your manager understands you, but it isn't correct.
+
+In English, agree is already the verb.
+
+So it doesn't need any help from am.
+
+You wouldn't say, I am think.
+
+So don't say, I am agree.
+
+Just say, I agree.
+
+And if you don't like the idea, it's not, I'm not agree.
+
+It's, I don't agree.
+
+Or, if you'd like to keep your job, I'm not sure I agree.
+
+Right, your turn.
+
+How do you ask a friend if they have the same opinion?
+
+Do you agree?
+
+Not, are you agree.
+
+Now write one thing you don't agree with in the comments.`},
+ {k:"tt",title:"To film \u00b7 Forgot the word",file:"Not filmed yet",hook:`Forgot the word? Say this`,cap:`Your mind goes blank in English? Don't go silent. Describe it instead! And it's "What do you call it?", not "How do you call it?" ✅ #learnenglish #speakenglish #esl #britishenglish #englishtips #englishteacher #fluency #englishspeaking #englishvocabulary #phillipsenglish`,script:`Imagine you're in a shop, and you need one of these.
+
+But the word has completely disappeared from your head.
+
+Don't panic, and don't go silent.
+
+Say, I can't remember the word, but it's a thing you use to open wine.
+
+Now you're still speaking English, and the other person can help you.
+
+You can also say, it's a bit like a key, but it's for bottles.
+
+Or simply ask, what do you call the thing that opens wine?
+
+Be careful with that one.
+
+It's what do you call it, not how do you call it.
+
+The word, by the way, is corkscrew.
+
+And honestly, native speakers do this all the time.
+
+We just say, you know, the thingy.
+
+So, let's test you.
+
+Describe something in your kitchen in the comments, but don't tell us the word.
+
+Let's see who can guess it.`},
+ {k:"tt",title:"To film \u00b7 Polite, or secretly annoyed?",file:"Not filmed yet",hook:`Is this email secretly angry?`,cap:`"Just a gentle reminder…" Polite, or secretly annoyed? 📧 It depends on the situation, but here's how to read it, and what to write instead. #learnenglish #speakenglish #esl #britishenglish #englishtips #englishteacher #businessenglish #emailtips #britishculture #phillipsenglish`,script:`You've just opened an email from a British colleague.
+
+It looks very polite.
+
+But are they actually annoyed with you?
+
+Let's read it together.
+
+As I mentioned in my last email.
+
+That often means, you didn't read my last email.
+
+Just a gentle reminder.
+
+This one can be perfectly friendly.
+
+But if it's the third gentle reminder, it isn't gentle any more.
+
+I look forward to your prompt reply.
+
+That means, please answer me today.
+
+Now, these phrases aren't always angry.
+
+It depends on the situation, and on how late you are.
+
+So if you want to sound friendly, try this instead.
+
+I know you're busy, but could you have a look at this when you get a chance?
+
+It's the same request, but nobody needs to hide under their desk.
+
+Which one have you received?
+
+Tell me in the comments.`}]},
 {id:"very",name:"Stop saying very: 10 vocabulary upgrades",date:"21 Dec 2026",items:[
  {k:"yt",title:"YouTube · 9:07",file:"Very_Upgrades_YouTube_v8_1440p.mp4",fields:[["Title",`Stop Saying VERY: 10 Better English Words`],["Thumbnail image",`Very_Thumbnail_A.jpg`],["Description",`Does your English sound basic even though you've been studying for years? In this lesson you'll learn 10 vocabulary upgrades to use instead of "very", how to use them naturally, and then test yourself in the vocabulary challenge.
 
@@ -349,19 +452,22 @@ const TX=[];const reg=t=>(TX.push(t),TX.length-1);
 let filt='all';
 const F=document.getElementById('f');
 F.innerHTML=[['all','To post'],['posted','Posted'],...P.map(p=>[p.id,p.name.split(' (')[0].split(':')[0]])].map(([k,l])=>`<button class="chip" data-k="${esc(k)}" aria-pressed="${k==='all'}">${esc(l)}</button>`).join('');
+const look=k=>{const [a,i]=k.split(':');const p=P.find(x=>x.id===a);return{p,it:p.items[+i]}};
+const planHTML=()=>{const n=new Date(),t=n.getFullYear()+'-'+String(n.getMonth()+1).padStart(2,'0')+'-'+String(n.getDate()).padStart(2,'0');return '<section class="plan"><h2>This week</h2><p>Tap a video to jump to its title, hook and caption.</p>'+PLAN.map(([d,l,ks])=>'<div class="day'+(d===t?' now':'')+'"><b>'+esc(l)+(d===t?' · Today':'')+'</b><div>'+ks.map(k=>{const{p,it}=look(k);const nm=it.fields?it.fields[0][1]:it.hook;return '<button class="go'+(posted[k]?' did':'')+'" data-go="'+k+'">'+(posted[k]?'✓ Posted: ':it.script?'🎥 Film + post: ':it.k==='yt'?'YouTube: ':'TikTok: ')+'<u>'+esc(nm)+'</u></button>'}).join('')+'</div></div>').join('')+'</section>'};
 const field=(label,text,big)=>`<div class="field"><div class="fl"><span>${esc(label)}</span><button class="copy" data-t="${reg(text)}">Copy</button></div><div class="txt${big?' hook':''}">${esc(text)}</div></div>`;
 function render(){const q=document.getElementById('q').value.trim().toLowerCase();TX.length=0;
  const html=P.filter(p=>filt==='all'||filt==='posted'||filt===p.id).map(p=>{
   const its=p.items.map((it,i)=>({it,key:p.id+':'+i})).filter(({it,key})=>(filt==='posted'?!!posted[key]:!posted[key])&&(!q||JSON.stringify(it).toLowerCase().includes(q)||p.name.toLowerCase().includes(q)));
   if(!its.length)return'';const n=p.items.filter((it,i)=>posted[p.id+':'+i]).length;
   return `<section class="proj" id="${esc(p.id)}"><div class="ph"><h2>${esc(p.name)}</h2><span class="meta">${esc(p.date)} · ${n}/${p.items.length} posted</span></div><div class="prog"><i style="width:${100*n/p.items.length}%"></i></div>`+
-   its.map(({it,key})=>`<div class="item${posted[key]?' done':''}"><div class="it"><div><h3><span class="tagl ${it.k}">${it.k==='yt'?'YouTube':'TikTok'}</span>${esc(it.title)}</h3><div class="file">🎬 ${esc(it.file)}</div></div><label class="posted"><input type="checkbox" data-key="${esc(key)}" ${posted[key]?'checked':''}>Posted</label></div>`+
-    (it.fields?it.fields.map(([l,t])=>field(l,t)).join(''):field('On-screen text hook',it.hook,true)+field('Caption + hashtags',it.cap))+`</div>`).join('')+`</section>`}).join('');
- document.getElementById('list').innerHTML=html||(filt==='posted'?'<p class="empty">Nothing posted yet. Tick Posted on a video and it moves here.</p>':'<p class="empty">All caught up: everything here is posted. Untick a video under Posted to bring it back.</p>')}
+   its.map(({it,key})=>`<div class="item${posted[key]?' done':''}" data-item="${esc(key)}"><div class="it"><div><h3><span class="tagl ${it.k}">${it.k==='yt'?'YouTube':'TikTok'}</span>${esc(it.title)}</h3><div class="file">🎬 ${esc(it.file)}</div></div><label class="posted"><input type="checkbox" data-key="${esc(key)}" ${posted[key]?'checked':''}>Posted</label></div>`+
+    (it.fields?it.fields.map(([l,t])=>field(l,t)).join(''):field('On-screen text hook',it.hook,true)+field('Caption + hashtags',it.cap)+(it.script?field('Teleprompter script (add your own opening line)',it.script):''))+`</div>`).join('')+`</section>`}).join('');
+ document.getElementById('list').innerHTML=(filt==='all'&&!q?planHTML():'')+(html||(filt==='posted'?'<p class="empty">Nothing posted yet. Tick Posted on a video and it moves here.</p>':'<p class="empty">All caught up: everything here is posted. Untick a video under Posted to bring it back.</p>'))}
 const toast=document.createElement('div');toast.className='toast';toast.setAttribute('role','status');document.body.appendChild(toast);let tt;
 function showToast(k){toast.innerHTML='Posted, hidden from your list <button class="undo" data-u="'+esc(k)+'">Undo</button>';toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),5000)}
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(b){const t=TX[+b.dataset.t];try{await navigator.clipboard.writeText(t);b.textContent='Copied';b.classList.add('ok')}catch(err){const r=document.createRange();r.selectNodeContents(b.closest('.field').querySelector('.txt'));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Selected'}setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600);return}
  const c=e.target.closest('.chip');if(c){filt=c.dataset.k;F.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===c));render()}});
+document.addEventListener('click',e=>{const g=e.target.closest('.go');if(!g)return;const k=g.dataset.go;document.getElementById('q').value='';filt=posted[k]?'posted':k.split(':')[0];F.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.k===filt));render();const el=document.querySelector('[data-item="'+k+'"]');if(el)el.scrollIntoView({block:'start'})});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.key;if(k){if(e.target.checked){posted[k]=Date.now();showToast(k)}else delete posted[k];save();const it=e.target.closest('.item');if(it){it.classList.add('leaving');setTimeout(render,280)}else render()}});
 document.addEventListener('click',e=>{const u=e.target.closest('.undo');if(u){delete posted[u.dataset.u];save();toast.classList.remove('on');render()}});
 document.getElementById('q').addEventListener('input',render);
