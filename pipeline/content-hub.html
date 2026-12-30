@@ -58,7 +58,7 @@ button:focus-visible,input:focus-visible,label:focus-within{outline:3px solid va
 <script>
 {
 const SIGN="\n\n🌐 Lessons and courses: www.phillipsenglish.com\n📱 TikTok: @phillipsenglish\n📸 Instagram: @phillipsenglishclub";
-const PLAN=[["2026-12-31","Thu 31 Dec",["detective:0","detective:1"]],["2027-01-01","Fri 1 Jan",["detective:2"]],["2027-01-02","Sat 2 Jan",["detective:3"]],["2027-01-03","Sun 3 Jan",["detective:4"]],["2027-01-04","Mon 4 Jan",["detective:5"]],["2027-01-05","Tue 5 Jan",["detective:6"]],["2027-01-06","Wed 6 Jan",["detective:7"]],["2027-01-07","Thu 7 Jan",["very:0","very:1"]],["2027-01-08","Fri 8 Jan",["week1:0"]],["2027-01-09","Sat 9 Jan",["very:6"]],["2027-01-10","Sun 10 Jan",["week1:1"]],["2027-01-11","Mon 11 Jan",["very:4"]],["2027-01-12","Tue 12 Jan",["week1:2"]],["2027-01-13","Wed 13 Jan",["very:8"]]];
+const PLAN=[["2026-12-31","Thu 31 Dec",["detective:0","detective:6"]],["2027-01-01","Fri 1 Jan",["detective:7"]],["2027-01-02","Sat 2 Jan",["very:0","very:1"]],["2027-01-03","Sun 3 Jan",["week1:0"]],["2027-01-04","Mon 4 Jan",["very:6"]],["2027-01-05","Tue 5 Jan",["week1:1"]],["2027-01-06","Wed 6 Jan",["very:4"]],["2027-01-07","Thu 7 Jan",["week1:2"]],["2027-01-08","Fri 8 Jan",["superhero:8"]],["2027-01-09","Sat 9 Jan",["very:8"]]];
 const P=[
 {id:"week1",name:"New scripts to film",date:"30 Dec 2026",items:[
  {k:"tt",title:"To film \u00b7 I am agree",file:"Not filmed yet",hook:`Stop saying "I am agree"`,cap:`I am agree ❌ I agree ✅ "Agree" is already the verb, so it doesn't need "am". Do you agree? 👇 #learnenglish #speakenglish #esl #britishenglish #englishtips #englishteacher #englishgrammar #englishmistakes #businessenglish #phillipsenglish`,script:`You're in a meeting, and your manager shares an idea.
@@ -447,6 +447,8 @@ I'm Jason from Phillips English. I've been teaching English for 14 years. Subscr
 ];
 const LS='pe-hub-posted';let posted={};try{posted=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 const save=()=>{try{localStorage.setItem(LS,JSON.stringify(posted))}catch(e){}};
+// Already live on TikTok/YouTube on 30 Dec 2026 (Jason's profile screenshots); applied once per device.
+const SEED=["detective:1","detective:2","detective:3","detective:4","detective:5","coffee:1","collocations:0","collocations:1","collocations:2","collocations:3","collocations:4","collocations:5","collocations:6","xmas:1","xmas:2","xmas:3","superhero:0","superhero:1","superhero:2","superhero:3","superhero:4","superhero:5","superhero:6","superhero:7","superhero:9","ing:0","ing:1","ing:2","mistakes:0","mistakes:1","mistakes:2","slowmotivation:0","slowmotivation:1","walk:1"];try{if(!localStorage.getItem('pe-hub-seed-1')){SEED.forEach(k=>{posted[k]=posted[k]||1});localStorage.setItem('pe-hub-seed-1','1');save()}}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const TX=[];const reg=t=>(TX.push(t),TX.length-1);
 let filt='all';
