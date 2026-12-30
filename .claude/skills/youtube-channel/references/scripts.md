@@ -18,4 +18,13 @@ Check every example sentence for grammar and naturalness in British English. Fla
 Mark 4–8 self-contained beats as `[TIKTOK n]` with a text hook each: they are filmed for full-screen vertical, so keep his head
 centred with space above it.
 
-Hand back: title + thumbnail pair, the script, runtime, TikTok list.
+## Always hand over a voice-controlled teleprompter version (Jason, 30 Dec 2026)
+His teleprompter scrolls by listening, so ANY word on it that he doesn't say makes it stop. The script he gets is a plain .txt with
+only the spoken words, in order:
+- No headings, numbers, brackets, ON SCREEN / camera / TikTok / countdown notes, emoji, arrows, symbols, IPA, bold or slashes.
+- One short sentence per line, blank line between. Write what he says aloud: "phillips english dot com", "number one", "ten".
+- Quiz: question on one line, answer on the next. He pauses about five seconds; the prompter waits for his voice.
+- No placeholder for his opening: tell him in chat to paste his own at the top.
+Graphics, camera, B-roll and TikTok notes go in a separate list for the edit, never in the script.
+
+Hand back: the teleprompter .txt, then title + thumbnail pair, runtime, and the separate edit notes.
