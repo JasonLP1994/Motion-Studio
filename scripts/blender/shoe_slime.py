@@ -3,7 +3,7 @@
 # Story: an original sneaker made of black "venom" slime warps and waves (a C4D-style displacer field sweeps through it),
 # liquifies and bursts apart -> close-ups of each part being pulled back together by slime tendrils -> whole -> it SETS
 # into a solid object -> a glowing wipe colours it into a black-and-white design -> hero orbit.
-# Plan: notes/shoe-slime/plan.md. Grammar from references/shoe-slime/ (no reference brands or logos).
+# Plan: notes/plans/shoe-slime.md. Grammar from references/shoe-slime/ (no reference brands or logos).
 import bpy, bmesh, math, random, os, sys
 from mathutils import Vector, Euler
 from mathutils.bvhtree import BVHTree

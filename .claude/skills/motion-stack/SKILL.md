@@ -29,7 +29,7 @@ The user can add a skill or effect at any point: in the first message, in the pi
 2. Fit it into the existing stack under the same art direction: adjust or replace overlapping layers rather than piling two systems on one job (e.g. swap caption styles, don't double them).
 3. Keep everything already approved; only re-plan the affected seconds. Show new stills for the changed moments only.
 4. Re-render as a new version (never overwrite), re-run the checks, and say what changed.
-If the requested skill isn't installed, say so and offer the closest installed option or to add it (research report: `reports/`).
+If the requested skill isn't installed, say so and offer the closest installed option or to add it (research report: `notes/research/`).
 
 Rules: ticked items are commitments (include them unless they would break a rule in `notes/checks.md`, and then say why). Unticked items in `Auto` modes may still be added if the content calls for them. Format, length and feeling are asked in the usual `CLAUDE.md` brief only if still unknown (keep it to one more card at most). Record the picks at the top of the job's plan.
 

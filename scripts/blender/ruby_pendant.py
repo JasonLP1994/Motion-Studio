@@ -1,5 +1,5 @@
 # Ruby pendant (rose gold, diamond centre, ruby halo) on a black set with one steel-blue spotlight pool.
-# Grammar from references/jewelry/ruby-ref-v1.mp4 (never its brand or design). Plan: notes/ruby/plan.md.
+# Grammar from references/jewelry/ruby-ref-v1.mp4 (never its brand or design). Plan: notes/plans/ruby.md.
 # Units: 1 Blender unit = 1 cm. Every timing / colour / size lives in CFG.
 # Usage: blender -b --factory-startup -P scripts/blender/ruby_pendant.py -- <out.blend>
 import bpy, bmesh, math, sys, os
@@ -35,7 +35,7 @@ CFG = {
     # the drop (rigid-body dynamics, C4D-style): pendant + chain fall onto the floor on the last bar and settle
     "drop": 289, "gravity": -14.0, "nudge": (281, 289),
     # cameras: name, first frame, (pos start, pos end), (target start, target end), lens, f-stop, interpolation
-    "cams": [   # v4 "premium" pass: piece fills the frame, low grazing angles, parts crop the edges, slow arcs (notes/ruby/plan.md)
+    "cams": [   # v4 "premium" pass: piece fills the frame, low grazing angles, parts crop the edges, slow arcs (notes/plans/ruby.md)
         ("MAC", 1, ((0.9, -1.1, 2.3), (-0.4, -1.3, 2.1)), ((0, -0.1, 0.18), (0, -0.1, 0.18)), 100, 2.8, "LINEAR"),
         ("TOP", 37, ((0.3, -0.15, 5.2), (0.0, 0.15, 15.0)), ((0.3, -0.1, 0.0), (0.0, 0.25, -0.4)), 85, 8, "EXPO"),
         ("TQ", 109, ((-5.32, -7.39, 4.63), (-3.6, -12.9, 7.5)), ((0, 0.2, -0.3), (0, 0.5, 0.05)), 85, 11, "LINEAR"),

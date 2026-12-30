@@ -2,7 +2,7 @@
 # Usage: blender -b --factory-startup -P scripts/blender/ionade_pour.py -- <out.blend> [preview|farm]
 # Story: ice drops into a fluted glass -> an IONADE can pours orange soda -> foam, bubbles, the ice floats ->
 # an orange slice lands on the rim. The logo swipe is added afterwards in Remotion (src/ionade/), so the logo's brand
-# colours stay exact. Plan: notes/ionade/plan.md. Grammar from references/ionade/ (no reference brands).
+# colours stay exact. Plan: notes/plans/ionade.md. Grammar from references/ionade/ (no reference brands).
 import bpy, bmesh, math, random, os, sys
 from mathutils import Vector, Matrix, Euler
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)

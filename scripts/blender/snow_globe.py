@@ -3,7 +3,7 @@
 # A connected clay-toy mini town (flush rounded tiles, a winding icy path, a town square with the tree, three houses)
 # in ONE blue colour family with a single warm accent, inside a glass snow globe on a soft snow mound. Snow drifts
 # down, the lights twinkle, the camera orbits the globe once. Everything loops seamlessly. Infinite soft pastel-blue backdrop.
-# Plan: notes/snow-globe/plan.md. Style grammar from references/snow-globe/ (no copied content).
+# Plan: notes/plans/snow-globe.md. Style grammar from references/snow-globe/ (no copied content).
 # Props: Kenney Holiday Kit (CC0) from inputs/models/kenney-holiday-kit/ (local only), rounded off and recoloured.
 import bpy, bmesh, math, random, os, sys, colorsys
 from mathutils import Vector, Matrix

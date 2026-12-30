@@ -51,7 +51,7 @@ Never their brand, logo, or their exact stud design.
 ## v2 direction (user): use a real model instead of building the pendant
 Searched Objaverse (allenai/objaverse on Hugging Face, LVIS categories necklace / jewelry / jewel / gemstone). Shortlist, all
 jewellery CAD by **CADtrends**, CC-BY 4.0 (credit needed if posted), ~0.2-1 M faces, one material, stones are separate loose parts
-(classify by shape to give them diamond / ruby materials). Picture: notes/ruby/model-options-v1.jpg.
+(classify by shape to give them diamond / ruby materials). Picture: notes/plans/ruby-model-options-v1.jpg.
 | Option | Model | Sketchfab uid |
 |---|---|---|
 | A (recommended) | Denali Emily RndPndt: round centre + pave halo, bail, chain | 325769d4c1dd4b10ba63679c2064d144 |
@@ -115,7 +115,7 @@ of the frame, centred, with the chain dominating.
   RUBYRED wordmark rises under it. No extra captions (the user gave no other words).
 - v14 (user: "more saturation"): AgX Punchy was tested and rejected (greyed the white studio, darkened stones). Instead: vivid ruby
   glass (1, 0.16, 0.2) + absorption density 18 (was 30) so rubies glow red not maroon, richer rose gold, compositor saturation 1.3.
-  Full render: ruby-v14.blend, frames renders/frames/ruby-real-frames-v14.txt -> renders/frames/ruby-full-v14, then scripts/ruby_finish.sh.
+  Full render: ruby-v14.blend, frames renders/frames/ruby-real-frames-v14.txt -> renders/frames/ruby-full-v14, then scripts/post/ruby_finish.sh.
 
 ## Film v1 review (renders/rubyred-film-v1.mp4, 15 s, 1080p30, -14.0 LUFS, peak -2.6 dBFS)
 Score 8.5/10: layout 9, timing 9, readability 9, polish 8.
