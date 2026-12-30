@@ -70,7 +70,7 @@ s,_,_=lb('','Textbooks do it too','Textbooks',a4,'note',62,560);tadd('hook',H(6)
 TQ=[]
 for i,(a,b_,opt,ans,sit,opts,key) in enumerate(QZ):
     acc=ACC['1'];t0=M(a);t1=L((88,91,94,97)[i])-.02;hd=HOLDS[ans]['o']/30;ta=M(ans,"I'm good") if i==0 else M(ans,"i'll") if i==1 else M(ans)
-    s,z_,_=lb('',sit,None,acc,'note',52,W1);tadd('main',t0+.3,t1,96,s,'slide');y=96+z_[1]+10
+    s,z_,_=lb('',sit if i!=1 else 'You’re offered a job, but need time to decide.',None,acc,'note',52 if i!=1 else 50,W1);assert i>1 or z_[1]<100,z_;tadd('main',t0+.3,t1,96,s,'slide');y=96+z_[1]+10
     if opts:
         for j,o in enumerate(opts):
             tx=(o[0].upper()+o[1:]).replace("'",'’');s,sz,_=lb('ABC'[j],tx,None,acc,'them',54,640);t=M(opt,o);yy=y+j*(sz[1]+8)
