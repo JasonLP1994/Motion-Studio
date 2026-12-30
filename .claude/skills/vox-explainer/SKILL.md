@@ -4,9 +4,9 @@ description: End-to-end pipeline for producing Vox-style explainer videos from a
 ---
 
 > **Motion Studio integration note (read first; these workspace rules win).**
-> - Stages 2–5 call **paid** Atlas Cloud models (~$3–8 per 60 s). CLAUDE.md: never generate paid images, video or audio without asking. Quote the cost and get a yes first; no API key is stored here, so ask with `request_credential` for the Atlas host, never in chat.
-> - **Free route (default):** keep Stage 1 (the Vox script + beats) and the style guide, then build the paper-collage look in code: frames with the `claude-drawing` skill (`newscollage`, `papercut`, `sticker` styles), motion in Remotion (slow push, layer parallax, paper slides in), the user's own voiceover (or ask), music/SFX from `audio/` or the sound-effects skill's bundled CC0 sounds.
-> - Assembly: our loudness rule is about **-14 LUFS**, true peak ≤ -4 dB, measured on the MP4. Captions use the user's exact words (local Whisper). Never overwrite renders (v1, v2…); finished films go to `renders/`, never GitHub.
+> - **User rule: never pay, free only.** Never call Atlas Cloud or any paid model (Seedream, Omni Flash, xAI TTS, MiniMax); ignore Stages 2–5's API steps and `references/atlas-cloud-api.md`. Use this skill only as the **visual system**: Stage 1 (the Vox script in beats) + `references/vox-style-guide.md` (paper-collage grammar, motion vocabulary, captions).
+> - Frames: draw them in code with `claude-drawing` (`newscollage`, `papercut`, `sticker`, `editorial` styles), one style anchor reused for every beat. Motion: Remotion (slow 2D push, layer parallax, paper slides in and settles, one element moves while the rest holds).
+> - Audio: our own systems (the user's voice, `audio/`, the sound-effects skill's bundled sounds), timed to the beats; about -14 LUFS, true peak ≤ -4 dB on the MP4. Captions use the user's exact words (local Whisper). Never overwrite renders; finished films go to `renders/`, never GitHub.
 
 # Vox-Style Explainer Video Pipeline
 

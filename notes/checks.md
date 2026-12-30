@@ -162,3 +162,4 @@ End every Phillips English YouTube description (including Shorts) with:
 - DO give 3–4 items in a list lesson their own treatment (battery for exhausted, frost for freezing...) and add a silent quick-check card halfway.
 - DO make on-screen example text large enough for a phone (~50 px+ at 1440p).
 - DO apply sound changes to the TikToks too, not only the YouTube video.
+- DON'T: use any paid generation service (Atlas Cloud, Seedream, xAI TTS, MiniMax or similar), not even with a quote. Free tools only; we have our own audio systems. From the Vox skill use only the script and visual system (frames drawn with claude-drawing, motion in Remotion).
