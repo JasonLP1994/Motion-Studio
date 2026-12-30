@@ -11,6 +11,7 @@ copy the closest one into a new working folder and adapt it. Read `.claude/skill
 | `comic-superhero` | Superhero idioms | Comic book | Full screen (`v2-fullscreen`) |
 | `screens-collocations` | Collocations | Graphics on the studio screens | Split screen (old) |
 | `christmas-podcast` | Christmas films | Podcast | Split screen (old) |
+| `npc-dialogue` | 12 natural expressions | Open-world game dialogue | Full screen (`tt.py`) |
 | `coffee-verbs` | Coffee-making verbs | Voiceover on phone footage | Vertical footage with a face card |
 
 `common/`: shared sound scripts. `content-hub.html`: the page with every title, description and caption.
