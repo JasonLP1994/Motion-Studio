@@ -18,8 +18,8 @@ copy the closest one into a new working folder and adapt it. Read `.claude/skill
 8. **Quiz countdown**: insert a 3–5 s freeze hold before answers (`renderHold`), with ticks.
 9. **mix.py**: `scripts/voice_chain.py` voice → music bed by content type (ducked) → SFX relative to voice peak →
    `common/norm.py` two-pass loudnorm (-14 LUFS) to a separate WAV → mux.
-10. **YouTube**: hook → intro sting (LogoSting, 3 s) → lesson → brand outro. **TikToks**: `ttcomp.py` (panel on top,
-    captions on the seam, face-tracked crop below), `common/ttaud.py` for audio, CTA end card.
+10. **YouTube**: hook → intro sting (LogoSting, 3 s) → lesson → brand outro. **TikToks**: full-screen Jason with graphics
+    over the shot (the `v*-fullscreen` folders in `projects/`). `ttcomp.py` in older projects is the retired split-screen layout.
 11. **Deliver**: final files into the Google Drive–synced folder (see notes/checks.md) and add the project's titles,
     descriptions, hooks and captions to the Content Hub page.
 

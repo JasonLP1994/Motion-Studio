@@ -9,6 +9,8 @@ A Remotion workspace set up for making motion graphics by chatting with Claude.
 - `mia-motion-graphics/`: the kit's skill (`SKILL.md`), media tools and terms.
 - `.claude/skills/`: Remotion skills, plus the motion-graphics pack (motion B-roll, object separation, three explainer styles, sound effects).
 - `notes/craft.md`: motion craft rules (eases, beat grids, titles, transitions, captions, sound, review), learned from HyperFrames' references in `notes/craft/hyperframes/`.
+- `pipeline/`: the code from each Phillips English edit (YouTube and full-screen TikToks) and the Content Hub page.
+- `notes/checks.md`: every correction so far. `notes/plans/`: old plans. `notes/research/`: research reports.
 - `src/`: the code: the Phillips English intro (`src/intro/`), the Duppy-style edit (`src/duppy/`) and the style demos (`src/styles/`).
 - `scripts/`: cut-and-timing tools for talking-head edits. `transcribe.mjs`: local Whisper transcription with word timings.
 - **New video specialist skills:** `.claude/skills/longform-to-shorts/` (four Shorts from one existing video); `short-form-video/` (vertical storytelling); `caption-animation/` (word-synchronised captions); `motion-art-direction/` (per-video creative treatment); and `shot-composition/` (framing / aspect ratios).

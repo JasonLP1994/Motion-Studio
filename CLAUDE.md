@@ -17,8 +17,10 @@ Ask before installing anything outside this folder.
 - `audio/`: voice, music, sound effects
 - `renders/`: finished videos
 - `notes/`: notes, plus `notes/checks.md` (DO / DON'T corrections)
+- `notes/plans/`: plans from finished pieces; `notes/research/`: research reports
+- `pipeline/`: working code from each Phillips English edit, and the Content Hub page
 - `notes/frames/`: frames and audio pulled from videos
-- `mia-motion-graphics/`: the skill. `templates/`: 10 styles. `KIT-README.md`: kit guide
+- `mia-motion-graphics/`: the skill. `templates/`: 10 styles. `templates/KIT-README.md`: kit guide
 
 ## Learned styles (templates added in this workspace)
 Suggest these alongside the kit's 10 templates. Each has a guide, prompt.txt, working code, preview.mp4 and poster.jpg.

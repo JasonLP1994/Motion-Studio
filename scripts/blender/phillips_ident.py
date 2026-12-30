@@ -2,7 +2,7 @@
 # Usage: blender -b --factory-startup -P scripts/blender/phillips_ident.py -- <out.blend> [preview|farm]
 # Story: an old CRT TV flickers on with static -> the camera rushes in, the glass shatters -> we fly down a street
 # of falling code -> glyphs swarm into PHILLIPS DIGITAL -> neon flickers on -> hard cut to black.
-# Colours: phillipsdigital.net (forest-black, lime, cream). Plan: notes/philips-digital/plan.md
+# Colours: phillipsdigital.net (forest-black, lime, cream). Plan: notes/plans/philips-digital.md
 import bpy, bmesh, math, random, os, sys
 from mathutils import Vector, Matrix, Quaternion, Euler
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
