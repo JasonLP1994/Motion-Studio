@@ -12,21 +12,34 @@ Ask before installing anything outside this folder.
 - No automatic upload to other services or paid storage. Sending or scheduling content outside this local handoff requires the user's explicit approval.
 
 ## Folders
+**Your files (not stored on GitHub)**
 - `inputs/`: the user's images, layers and clips (originals: never move or edit)
 - `references/`: style images and videos the user likes
 - `audio/`: voice, music, sound effects
 - `renders/`: finished videos
-- `notes/`: notes, plus `notes/checks.md` (DO / DON'T corrections)
-- `notes/plans/`: plans from finished pieces; `notes/research/`: research reports
-- `pipeline/`: working code from each Phillips English edit, and the Content Hub page
-- `notes/frames/`: frames and audio pulled from videos
-- `mia-motion-graphics/`: the skill. `templates/`: 10 styles. `templates/KIT-README.md`: kit guide
+
+**Phillips English edits**
+- `pipeline/`: working code from each edit (index in its README) and the Content Hub page
+
+**Notes**
+- `notes/checks.md`: DO / DON'T corrections (part 1 lessons, part 2 delivery, part 3 motion pieces)
+- `notes/craft.md`, `notes/portfolio-learnings.md`: motion craft rules, and what each finished video taught us
+- `notes/ai-enhance.md`, `notes/render-farm.md`: upscaling recipe and render-farm guide
+- `notes/plans/`, `notes/research/`, `notes/brand/`: old plans, research reports, brand reference images
+- `notes/frames/`: frames and audio pulled from videos (not on GitHub). A job in progress uses `notes/plan.md` and `notes/shots.md`; move them to `notes/plans/<name>.md` when it's finished.
+
+**Motion graphics**
+- `src/`: Remotion code, one folder per piece. `public/`: the files it uses. `luts/`: colour grades
+- `scripts/`: helper tools (index in its README)
+- `templates/`: 13 styles. `templates/KIT-README.md`: kit guide. `mia-motion-graphics/`: the kit's skill
+- `.claude/skills/`: skills (`.agents/skills/` holds the Remotion ones it links to; `skills-lock.json` tracks them)
 
 ## Learned styles (templates added in this workspace)
 Suggest these alongside the kit's 10 templates. Each has a guide, prompt.txt, working code, preview.mp4 and poster.jpg.
 - `templates/duppy-hype/`: freestyle-video hype edit over a talking head (grammar from GRM Daily's Daily Duppy; no GRM branding). Includes the cut/timing scripts and the lessons from the first edit.
 - `templates/epic-scale/`: tiny human vs colossal form, haze, god rays, dusk palette, slow parallax push (grammar from Beeple; never his characters or series names).
 - `templates/material-loop/`: one algorithmic tactile form on a bold colour field, beat accents, seamless loop, masked word (grammar from ManvsMachine).
+
 ## Canva presentations
 
 For classroom slides, branded decks, presentation timing, design feedback or Canva edits, read [canva-presentations](.claude/skills/canva-presentations/SKILL.md) before starting. Use the relevant brand and verify the rendered pages before delivery.
@@ -55,6 +68,8 @@ For classroom slides, branded decks, presentation timing, design feedback or Can
   - `.claude/skills/bang-motion/SKILL.md` (Indonesian): rules for motion that moves like video, not a slide deck (mechanical anti-PPT tests), seven explainer styles, openers and talking-head edits. Upstream is HTML + GSAP: use its rules and rebuild in Remotion.
 
 - `.claude/skills/blender-farm-render/SKILL.md`: render-engine quality 3D in **Blender Cycles**. Build the scene from the project's three.js code, check it with quick local renders, estimate the farm cost and hand the user **one packed farm-ready `.blend`** (`renders/farm/`, never GitHub). The user uploads and pays on the farm; the beginner guide is `notes/render-farm.md`. Frames come back to `inputs/farm/` for sound and checks.
+- `.claude/skills/camera-cinematography/SKILL.md`: camera framing, lenses and movement in Blender.
+- **Remotion reference:** the `remotion-*` skills (captions, markup, maps, multimedia, render, studio and others) are Remotion's own guides. Read the one that matches the job.
 - **Denoiser (local previews):** this Blender has no built-in denoiser, so render previews with `scripts/denoise/oidn_render.py` (Intel Open Image Denoise, Apache-2.0, installed in the git-ignored `tools/oidn-py` by `bash scripts/denoise/setup_oidn.sh`). Never use ffmpeg median/nlmeans smoothing to hide render noise: it smears detail and darkens the image.
 
 ## Extra skills (from the user's motion-graphics pack, MIT, in .claude/skills/)

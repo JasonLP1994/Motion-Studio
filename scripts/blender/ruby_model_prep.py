@@ -40,7 +40,7 @@ centre = max(stones, key=lambda t: t[1]) if stones else None
 zs = sorted(t[4].z for t in info)
 # the pendant body's top: the highest stone; chain = metal parts clearly above it
 top = max(t[4].z + t[5].z / 2 for t in stones) if stones else zs[len(zs) // 2]
-BAIL_Y = -1.0   # model space (mm): body y > -1, bail y < -1, chain below -10 (measured, see notes/ruby/plan.md)
+BAIL_Y = -1.0   # model space (mm): body y > -1, bail y < -1, chain below -10 (measured, see notes/plans/ruby.md)
 cols = {}
 for n in ("CENTRE", "PAVE", "METAL", "PAVE_BAIL", "METAL_BAIL", "CHAIN"):
     c = bpy.data.collections.new(n); bpy.context.scene.collection.children.link(c); cols[n] = c

@@ -1,4 +1,23 @@
-# Motion Studio video quality helpers
+# Scripts
+
+| Folder or file | What it does |
+|---|---|
+| `ai/` | Upscaling, in-between frames, picture to 3D model |
+| `blender/` | 3D scenes and renders (one script per piece) |
+| `collage/` | Draws the newspaper-collage artwork |
+| `denoise/` | Cleans noise from Blender renders |
+| `grade/` | Colour grades and LUTs |
+| `logo/`, `split-logo.py` | Logo masks and pieces |
+| `mech/`, `post/` | Final assembly and finishing passes for motion pieces |
+| `pathtrace/` | Exports 3D scenes from Remotion to Blender |
+| `showreel/` | Surveys and joins finished videos for a showreel |
+| `sound/` | One soundtrack script per motion piece |
+| `textures/` | Finds free materials |
+| `build-timeline.mjs`, `refine-timing.mjs`, `verify-anchors.mjs`, `transcribe-chunks.mjs` | Word timing for talking-head edits |
+| `decimate-stl.mjs` | Makes heavy 3D models lighter |
+| `contact-sheet.sh`, `probe-mp4.sh` | Video checks (below) |
+
+## Video checks
 
 These lightweight scripts support the installed short-form/caption skills.
 
