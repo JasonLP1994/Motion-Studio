@@ -2,7 +2,7 @@
 Finds the old print, rebuilds the fabric under it (pyramid fill from the surrounding
 fabric), upscales x4, then prints the new design into the fabric.
 
-usage: python3 -I scripts/tshirt/swap_mockup.py <mockup.png> <design.png> <out.png> [scale] [bx0 by0 bx1 by1]
+usage: python3 -I scripts/tshirt/swap_mockup.py <mockup.png> <design.png> <out.png> [scale] [bx0 by0 bx1 by1] [nudge_down]
 """
 import sys
 import numpy as np
@@ -33,6 +33,8 @@ box[y0:y1, x0:x1] = True
 # only the old print's own pixels (+ margin) are rebuilt, so real fabric folds stay elsewhere
 pm = Image.fromarray((cand & box).astype(np.uint8) * 255).filter(ImageFilter.MaxFilter(31))
 hole = (np.array(pm) > 0) & box
+if len(sys.argv) > 8:
+    hole &= keep  # never rebuild outside the rough box (protects necks, hair, arms)
 
 
 def pyramid_fill(img, known):
@@ -54,7 +56,8 @@ def pyramid_fill(img, known):
     return np.where(known[..., None], img, up)
 
 
-clean = pyramid_fill(rgb.copy(), ~hole)
+fabric = (mx > 170) & (sat < 0.15) & (al > 200)  # rebuild only from real shirt fabric, never hair or skin
+clean = pyramid_fill(rgb.copy(), ~hole & fabric)
 soft = np.array(Image.fromarray(hole.astype(np.uint8) * 255).filter(ImageFilter.GaussianBlur(4))).astype(np.float32)[..., None] / 255
 rgb2 = rgb * (1 - soft) + clean * soft
 noise = np.random.default_rng(1).normal(0, 1.6, rgb2.shape[:2])[..., None] * soft
@@ -81,7 +84,8 @@ des = des.crop(des.getchannel('A').getbbox())
 bw = (x1 - x0 - 2 * pad + 20) * 4 * SCALE
 des = des.resize((round(bw), round(des.height * bw / des.width)), Image.LANCZOS)
 dx = int(((x0 + x1) / 2) * 4 - des.width / 2)
-dy = int((y0 + pad) * 4 - (des.width * 0.02))
+DYOFF = float(sys.argv[9]) if len(sys.argv) > 9 else 0.0  # nudge down, in mock-up pixels
+dy = int((y0 + pad + DYOFF) * 4 - (des.width * 0.02))
 d = np.array(des).astype(np.float32)
 hh, ww = d.shape[:2]
 region = big[dy:dy + hh, dx:dx + ww]
