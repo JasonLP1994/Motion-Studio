@@ -85,6 +85,11 @@ End every Phillips English YouTube description (including Shorts) with:
 ```
 (Instagram handle read from a cropped screenshot. Confirm with Jason if unsure.)
 
+## Website article links (30 Dec 2026, from Jason)
+- DO: whenever Jason says there's an article on the website (on camera or in chat), find it and put the full link in the YouTube description, on its own line just above the sign-off: `📖 Read the article: https://www.phillipsenglish.com/blog/...`
+- How: list the pages in https://www.phillipsenglish.com/sitemap.xml, read the likely ones in full and match the lesson's actual content, then check the link opens. Always the full https:// address.
+- DO call it "Related article" when it covers a nearby topic, not the same lesson. DON'T add a weak match or guess an address: if the article isn't live yet, tell Jason.
+
 ## Before delivery: catch these (21 Dec 2026)
 - DON'T put ✓ ✗ ✈ in Caladea/serif text: they render as empty boxes. Draw them (`mark()` in very-upgrades/gfx.py) and zoom into a frame with every symbol before sending.
 - DO check every on-screen panel in every state for blank screens (e.g. between two lines of an example).
